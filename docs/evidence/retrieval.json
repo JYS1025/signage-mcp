@@ -1,0 +1,76 @@
+{
+  "matches": [
+    {
+      "id": "dental-vector-test",
+      "source": "fixture",
+      "score": 90,
+      "components": {
+        "category": 40,
+        "aspect": 25,
+        "text": 10,
+        "logo": 5,
+        "palette": 5,
+        "liveText": 5,
+        "visual": null
+      }
+    },
+    {
+      "id": "proof-ebd7a20fc977",
+      "source": "local-fontkit",
+      "score": 90,
+      "components": {
+        "category": 40,
+        "aspect": 25,
+        "text": 10,
+        "logo": 5,
+        "palette": 5,
+        "liveText": 5,
+        "visual": null
+      }
+    },
+    {
+      "id": "dental-outline-test",
+      "source": "fixture",
+      "score": 61,
+      "components": {
+        "category": 40,
+        "aspect": 21,
+        "text": 0,
+        "logo": 0,
+        "palette": 0,
+        "liveText": 0,
+        "visual": null
+      }
+    },
+    {
+      "id": "academy-type-test",
+      "source": "fixture",
+      "score": 27,
+      "components": {
+        "category": 0,
+        "aspect": 12,
+        "text": 10,
+        "logo": 0,
+        "palette": 0,
+        "liveText": 5,
+        "visual": null
+      }
+    }
+  ],
+  "recordCount": 4,
+  "candidateReview": {
+    "drafts": [],
+    "counts": {
+      "unreviewed": 0,
+      "wrongSource": 4,
+      "noMeasuredTitle": 0,
+      "duplicate": 0,
+      "eligible": 0
+    },
+    "minSamples": 3,
+    "automaticApplication": false
+  },
+  "styleRules": [],
+  "reviewRequired": true,
+  "automaticApplication": false
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "dental-vector-test",
+    "provenance": "fixture",
+    "artboardPt": [1120, 252],
+    "workingScale": 0.1,
+    "truncated": false,
+    "declaredCount": 4,
+    "layers": [
+      {
+        "name": "상호",
+        "items": [
+          {
+            "type": "TextFrame",
+            "name": "name",
+            "contents": "예시미소치과",
+            "font": "Pretendard-ExtraBold",
+            "fontSize": 140,
+            "tracking": 10,
+            "bounds": [299, 54, 735, 140],
+            "fill": { "type": "rgb", "hex": "#112F54" }
+          }
+        ]
+      },
+      {
+        "name": "벡터",
+        "layers": [
+          {
+            "name": "로고",
+            "items": [
+              {
+                "name": "심볼",
+                "type": "GroupItem",
+                "children": [
+                  {
+                    "name": "로고",
+                    "type": "PathItem",
+                    "bounds": [100, 45, 148, 152],
+                    "fill": { "type": "rgb", "hex": "#009D99" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "바탕",
+        "items": [
+          {
+            "name": "Background",
+            "type": "PathItem",
+            "bounds": [0, 0, 1120, 252],
+            "fill": { "type": "rgb", "hex": "#FFFFFF" }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-type-test",
+    "provenance": "fixture",
+    "artboardPt": [960, 310],
+    "workingScale": null,
+    "truncated": false,
+    "declaredCount": 2,
+    "layers": [
+      {
+        "name": "문구",
+        "items": [
+          {
+            "type": "TextFrame",
+            "name": "",
+            "contents": "가상수학학원",
+            "font": "ExampleFont",
+            "fontSize": 126,
+            "tracking": -20,
+            "bounds": [105, 29, 700, 115],
+            "fill": { "type": "cmyk", "c": 75, "m": 37, "y": 12, "k": 4 }
+          },
+          {
+            "type": "TextFrame",
+            "name": "",
+            "contents": "02-0000-0000",
+            "font": "ExampleFont",
+            "fontSize": 52,
+            "bounds": [250, 198, 465, 54],
+            "fill": { "type": "spot", "spot": "TEST", "tint": 65 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental-outline-test",
+    "provenance": "fixture",
+    "category": "dental_clinic",
+    "artboardPt": [890, 220],
+    "workingScale": null,
+    "truncated": false,
+    "declaredCount": 1,
+    "layers": [
+      {
+        "name": "곡선",
+        "items": [
+          {
+            "name": "외곽선 예시",
+            "type": "CompoundPathItem",
+            "bounds": [90, 36, 660, 135],
+            "fill": { "type": "cmyk", "c": 70, "m": 20, "y": 2, "k": 4 }
+          }
+        ]
+      }
+    ]
+  }
+]

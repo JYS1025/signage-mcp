@@ -1,0 +1,39 @@
+{
+  "viewports": [
+    {
+      "width": 1366,
+      "colorScheme": "light",
+      "links": 20,
+      "violations": 0
+    },
+    {
+      "width": 1060,
+      "colorScheme": "dark",
+      "links": 20,
+      "violations": 0
+    },
+    {
+      "width": 768,
+      "colorScheme": "light",
+      "links": 20,
+      "violations": 0
+    },
+    {
+      "width": 375,
+      "colorScheme": "dark",
+      "links": 20,
+      "violations": 0
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "links": 20,
+      "violations": 0
+    }
+  ],
+  "pages": 10,
+  "layout": "A4",
+  "images": 10,
+  "external": 0,
+  "errors": []
+}

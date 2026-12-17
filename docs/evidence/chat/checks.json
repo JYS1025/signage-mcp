@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-16",
+  "workspace": {
+    "platform": "macOS 15.2 arm64",
+    "codexCli": "0.177.4",
+    "temporaryProfiles": true,
+    "untrustedProjectVisible": false,
+    "trustedProjectVisible": true,
+    "rootAndPackagedFlowMatch": true,
+    "userConfigModified": false
+  },
+  "claudeCode": {
+    "version": "2.1.348",
+    "projectPendingBeforeApproval": true,
+    "projectConnectedInTestHome": true,
+    "realModelUsed": false
+  },
+  "antigravity": {
+    "versions": [
+      "1.0.13",
+      "1.5.31"
+    ],
+    "pluginConfigValidated": true,
+    "servers": 1,
+    "interactiveProjectVerified": false
+  },
+  "pngSha256": {
+    "before.png": "e98c736d50e6473bcf302a80857a0cdf2d34b50773df5ddbf1cd384e86808ad6",
+    "after.png": "856133a7813bef0ddbae45fdc0e8095348407fb41c8cbb567f6421af52d7da93",
+    "new.png": "70a7c05c941c849c97f83eb0ee0471f4e675f930ba0b502d627c73f374af33db",
+    "reference.png": "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+  },
+  "timing": {
+    "node": "23.10.0",
+    "tool": "signage_plan_new",
+    "fixture": "치과 4000 × 900 mm, 전화번호 없음",
+    "returnPng": false,
+    "illustrator": false,
+    "model": false,
+    "method": "실행 경로별 14회씩 2회 측정했다. 각 회의 첫 두 요청을 제외하고 측정 시간을 밀리초 단위로 반올림했다.",
+    "studio-0.4.0": {
+      "milliseconds": [
+        73,
+        153,
+        92,
+        50,
+        43,
+        44,
+        40,
+        38,
+        39,
+        38,
+        38,
+        38,
+        42,
+        41,
+        42,
+        40,
+        42,
+        43,
+        38,
+        37,
+        37,
+        38,
+        37,
+        37
+      ],
+      "median": 40.0
+    },
+    "chat": {
+      "milliseconds": [
+        21,
+        21,
+        21,
+        21,
+        23,
+        24,
+        21,
+        20,
+        19,
+        19,
+        18,
+        18,
+        23,
+        21,
+        21,
+        21,
+        22,
+        24,
+        19,
+        18,
+        19,
+        19,
+        18,
+        18
+      ],
+      "median": 21.0
+    }
+  },
+  "verification": {
+    "node": [
+      "22.14.0",
+      "23.10.0"
+    ],
+    "projectPassedPerNode": 137,
+    "upstreamPassedPerNode": 140,
+    "failed": 0,
+    "skipped": 0,
+    "rootStdioTools": 8,
+    "legacyDesktopChecks": 10,
+    "repeatBuildSameHash": true
+  }
+}

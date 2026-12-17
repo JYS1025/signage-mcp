@@ -1,0 +1,14 @@
+diff --git a/src/utils/paths.ts b/src/utils/paths.ts
+--- a/src/utils/paths.ts
++++ b/src/utils/paths.ts
+@@ -24,6 +24,10 @@ export class PathPolicy {
+     if (input.startsWith("\\\\") || input.startsWith("//")) {
+       throw new McpDesignError("PATH_NOT_ALLOWED", "Network (UNC) paths are not allowed");
+     }
++    // POSIX treats a Windows drive and backslashes as literal characters in a relative filename.
++    if (process.platform !== "win32" && (/^[a-z]:/i.test(input) || input.includes("\\"))) {
++      throw new McpDesignError("PATH_NOT_ALLOWED", "Foreign path format is outside the allowed directories. Use native paths.");
++    }
+     const full = normalize(isAbsolute(input) ? resolve(input) : resolve(this.roots[0]!, input));
+     const inside = this.roots.some((root) => {
+       const rel = relative(root, full);

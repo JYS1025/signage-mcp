@@ -1,0 +1,1848 @@
+{
+  "source": "synthetic",
+  "simulation": true,
+  "realCustomers": 0,
+  "applied": false,
+  "productionApproved": false,
+  "examples": 20,
+  "counts": {
+    "dental_clinic": 8,
+    "academy": 6,
+    "hospital": 3,
+    "shop": 3
+  },
+  "hasVision": true,
+  "vision": [
+    {
+      "revision": 2,
+      "dimensions": 768,
+      "count": 20
+    }
+  ],
+  "checks": [
+    {
+      "category": "dental_clinic",
+      "ocrEstimated": "dental_clinic",
+      "ocrNameLength": 6,
+      "retrieval": [
+        {
+          "example": "연습-맑은하늘치과.png",
+          "category": "dental_clinic",
+          "score": 98,
+          "parts": {
+            "category": 34,
+            "aspect": 22,
+            "tint": 12,
+            "background": 6,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 11,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-라온미소치과.png",
+          "category": "dental_clinic",
+          "score": 95,
+          "parts": {
+            "category": 34,
+            "aspect": 21,
+            "tint": 12,
+            "background": 6,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-늘푸른솔치과.png",
+          "category": "dental_clinic",
+          "score": 94,
+          "parts": {
+            "category": 34,
+            "aspect": 20,
+            "tint": 12,
+            "background": 6,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        }
+      ]
+    },
+    {
+      "category": "academy",
+      "ocrEstimated": "academy",
+      "ocrNameLength": 6,
+      "retrieval": [
+        {
+          "example": "연습-푸른미술학원.png",
+          "category": "academy",
+          "score": 88,
+          "parts": {
+            "category": 34,
+            "aspect": 22,
+            "tint": 8,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 11,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-새봄입시학원.png",
+          "category": "academy",
+          "score": 85,
+          "parts": {
+            "category": 34,
+            "aspect": 21,
+            "tint": 8,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-하늘영어학원.png",
+          "category": "academy",
+          "score": 85,
+          "parts": {
+            "category": 34,
+            "aspect": 21,
+            "tint": 8,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        }
+      ]
+    },
+    {
+      "category": "hospital",
+      "ocrEstimated": "hospital",
+      "ocrNameLength": 5,
+      "retrieval": [
+        {
+          "example": "연습-한마음병원.png",
+          "category": "hospital",
+          "score": 82,
+          "parts": {
+            "category": 34,
+            "aspect": 20,
+            "tint": 0,
+            "background": 6,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-우리들내과.png",
+          "category": "hospital",
+          "score": 82,
+          "parts": {
+            "category": 34,
+            "aspect": 21,
+            "tint": 0,
+            "background": 6,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 8,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-햇살의원.png",
+          "category": "hospital",
+          "score": 73,
+          "parts": {
+            "category": 34,
+            "aspect": 22,
+            "tint": 0,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 4,
+            "visual": 5,
+            "review": 3
+          },
+          "usesPrint": true
+        }
+      ]
+    },
+    {
+      "category": "shop",
+      "ocrEstimated": "shop",
+      "ocrNameLength": 4,
+      "retrieval": [
+        {
+          "example": "연습-오후상점.png",
+          "category": "shop",
+          "score": 78,
+          "parts": {
+            "category": 34,
+            "aspect": 22,
+            "tint": 0,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 9,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-나무카페.png",
+          "category": "shop",
+          "score": 72,
+          "parts": {
+            "category": 34,
+            "aspect": 21,
+            "tint": 0,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 4,
+            "review": 3
+          },
+          "usesPrint": true
+        },
+        {
+          "example": "연습-초록문구.png",
+          "category": "shop",
+          "score": 71,
+          "parts": {
+            "category": 34,
+            "aspect": 20,
+            "tint": 0,
+            "background": 0,
+            "logo": 5,
+            "nameLength": 5,
+            "visual": 4,
+            "review": 3
+          },
+          "usesPrint": true
+        }
+      ]
+    }
+  ],
+  "discovery": {
+    "origin": "demo",
+    "suggestions": [
+      {
+        "scope": {
+          "source": "demo",
+          "category": "dental_clinic"
+        },
+        "label": "치과",
+        "id": "4942d9967962564b7226cd913d0d66309064fb861757ef18fd7b17709250074c",
+        "count": 8,
+        "missing": 0,
+        "passed": [
+          "상호 너비",
+          "상호 높이",
+          "상호 세로 중심",
+          "좌우 바깥 여백",
+          "전경 비율",
+          "로고 위치"
+        ],
+        "why": "업종 전체에서 반복되는 특성을 확인합니다.",
+        "status": "simulation"
+      },
+      {
+        "scope": {
+          "source": "demo",
+          "category": "dental_clinic",
+          "kind": "wall"
+        },
+        "label": "치과 · 벽면 간판",
+        "id": "8a4eedfa3f12adc3667fdc2338487a9cc102e3b3d7a69bcc6f3958c62fb41879",
+        "count": 5,
+        "missing": 0,
+        "passed": [
+          "상호 너비",
+          "상호 높이",
+          "상호 세로 중심",
+          "좌우 바깥 여백",
+          "전경 비율",
+          "로고 위치",
+          "배경 밝기",
+          "주요 색상 계열",
+          "반복 색상 조합",
+          "분위기"
+        ],
+        "why": "업종 전체와 다른 경향 · 배경 밝기, 주요 색상 계열, 반복 색상 조합, 분위기",
+        "status": "simulation"
+      },
+      {
+        "scope": {
+          "source": "demo",
+          "category": "academy"
+        },
+        "label": "학원",
+        "id": "2cb07c4e127368093a42adfc817f611abd191841b7997315cf943afd79dc8b06",
+        "count": 6,
+        "missing": 0,
+        "passed": [
+          "상호 너비",
+          "상호 높이",
+          "상호 세로 중심",
+          "좌우 바깥 여백",
+          "전경 비율",
+          "로고 위치"
+        ],
+        "why": "업종 전체에서 반복되는 특성을 확인합니다.",
+        "status": "simulation"
+      },
+      {
+        "scope": {
+          "source": "demo",
+          "category": "hospital"
+        },
+        "label": "병원",
+        "id": "c9de286ed7eb207c2c2f7c6fa3221ad2cb09e0fae1efcfdc6c8f243762e8ae17",
+        "count": 3,
+        "missing": 2,
+        "passed": [],
+        "why": "검토한 원본이 더 필요합니다.",
+        "status": "simulation"
+      },
+      {
+        "scope": {
+          "source": "demo",
+          "category": "shop"
+        },
+        "label": "매장",
+        "id": "24a685beffb8973f2b90d6196c06dc1deccc01a201e423f3e43111cbb180f24e",
+        "count": 3,
+        "missing": 2,
+        "passed": [],
+        "why": "검토한 원본이 더 필요합니다.",
+        "status": "simulation"
+      }
+    ],
+    "steps": [
+      "치과 · 근거 8건, 반복 6개",
+      "치과 · 벽면 간판 · 5건을 별도 확인",
+      "학원 · 근거 6건, 반복 6개",
+      "병원 · 근거 3건, 반복 0개",
+      "매장 · 근거 3건, 반복 0개"
+    ],
+    "published": false
+  },
+  "study": {
+    "id": "4942d9967962564b7226cd913d0d66309064fb861757ef18fd7b17709250074c",
+    "scope": {
+      "source": "demo",
+      "category": "dental_clinic"
+    },
+    "label": "치과",
+    "dataset": "791f4c10d48df2bf0c327d69f60e03dd35257659f6b27e9f052c75e0fcb06d73",
+    "ratio": {
+      "min": 4.270462633451957,
+      "median": 4.528559832528731,
+      "max": 4.780876494023905
+    },
+    "trace": [
+      {
+        "stage": "범위 설정",
+        "note": "치과 · 연습 자료 · 가로세로비 2.8~7"
+      },
+      {
+        "stage": "근거 확인",
+        "note": "업종 사례 8건 중 사용 가능 8건. 미확인·사용 제외 0건, 중복 0건, 다른 조건 0건, 규격 제외 0건, 연습 중복 0건."
+      },
+      {
+        "stage": "나누기",
+        "note": "서로 다른 원본 6건으로 가설을 만들고 2건은 검증용으로 남겼습니다."
+      },
+      {
+        "stage": "가설 만들기",
+        "note": "확인된 상호 영역과 픽셀 특성으로 10개 항목의 중앙값 또는 최빈값을 구했습니다."
+      },
+      {
+        "stage": "반례 검사",
+        "note": "별도 사례에서 검증한 뒤 반복성이 부족한 4개 항목을 제외했습니다."
+      },
+      {
+        "stage": "판정",
+        "note": "연습 결과는 실제 스킬로 등록할 수 없습니다."
+      }
+    ],
+    "counts": {
+      "category": 8,
+      "unconfirmed": 0,
+      "otherScope": 0,
+      "outside": 0,
+      "duplicate": 0,
+      "example": 0
+    },
+    "minimum": 5,
+    "count": 8,
+    "evidence": [
+      {
+        "id": "demo-004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552-1",
+        "digest": "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "split": "검증"
+      },
+      {
+        "id": "demo-02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250-1",
+        "digest": "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250",
+        "split": "검증"
+      },
+      {
+        "id": "demo-072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5-1",
+        "digest": "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+        "split": "분석"
+      },
+      {
+        "id": "demo-411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972-1",
+        "digest": "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+        "split": "분석"
+      },
+      {
+        "id": "demo-449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3-1",
+        "digest": "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+        "split": "분석"
+      },
+      {
+        "id": "demo-50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133-1",
+        "digest": "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "split": "분석"
+      },
+      {
+        "id": "demo-6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af-1",
+        "digest": "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "split": "분석"
+      },
+      {
+        "id": "demo-f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637-1",
+        "digest": "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "split": "분석"
+      }
+    ],
+    "status": "simulation",
+    "rules": [
+      {
+        "key": "width",
+        "title": "상호 너비",
+        "target": 0.652,
+        "display": "65.2% ± 9.5%p",
+        "band": 0.095,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "height",
+        "title": "상호 높이",
+        "target": 0.5046,
+        "display": "50.5% ± 7.5%p",
+        "band": 0.075,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "middle",
+        "title": "상호 세로 중심",
+        "target": 0.5,
+        "display": "50% ± 6%p",
+        "band": 0.06,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "margin",
+        "title": "좌우 바깥 여백",
+        "target": 0.0822,
+        "display": "8.2% ± 6%p",
+        "band": 0.06,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "density",
+        "title": "전경 비율",
+        "target": 0.1768,
+        "display": "17.7% ± 7.5%p",
+        "band": 0.075,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "logo",
+        "title": "로고 위치",
+        "target": "left",
+        "display": "왼쪽 로고",
+        "band": null,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "tone",
+        "title": "배경 밝기",
+        "target": "light",
+        "display": "밝은 배경",
+        "band": null,
+        "train": 4,
+        "trainTotal": 6,
+        "check": 1,
+        "checkTotal": 2,
+        "support": [
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552"
+        ],
+        "exceptions": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "pass": false,
+        "reason": "사례별 차이가 큼"
+      },
+      {
+        "key": "tint",
+        "title": "주요 색상 계열",
+        "target": "blue",
+        "display": "파랑·남색",
+        "band": null,
+        "train": 4,
+        "trainTotal": 6,
+        "check": 1,
+        "checkTotal": 2,
+        "support": [
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552"
+        ],
+        "exceptions": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "pass": false,
+        "reason": "사례별 차이가 큼"
+      },
+      {
+        "key": "palette",
+        "title": "반복 색상 조합",
+        "target": "#FFFFFF #112F54 #009D99",
+        "display": "#FFFFFF #112F54 #009D99",
+        "band": null,
+        "train": 4,
+        "trainTotal": 6,
+        "check": 1,
+        "checkTotal": 2,
+        "support": [
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552"
+        ],
+        "exceptions": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "pass": false,
+        "reason": "사례별 차이가 큼"
+      },
+      {
+        "key": "mood",
+        "title": "분위기",
+        "target": "clean",
+        "display": "깔끔한",
+        "band": null,
+        "train": 4,
+        "trainTotal": 6,
+        "check": 1,
+        "checkTotal": 2,
+        "support": [
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552"
+        ],
+        "exceptions": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "pass": false,
+        "reason": "사례별 차이가 큼"
+      }
+    ],
+    "passed": [
+      {
+        "key": "width",
+        "title": "상호 너비",
+        "target": 0.652,
+        "display": "65.2% ± 9.5%p",
+        "band": 0.095,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "height",
+        "title": "상호 높이",
+        "target": 0.5046,
+        "display": "50.5% ± 7.5%p",
+        "band": 0.075,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "middle",
+        "title": "상호 세로 중심",
+        "target": 0.5,
+        "display": "50% ± 6%p",
+        "band": 0.06,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "margin",
+        "title": "좌우 바깥 여백",
+        "target": 0.0822,
+        "display": "8.2% ± 6%p",
+        "band": 0.06,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "density",
+        "title": "전경 비율",
+        "target": 0.1768,
+        "display": "17.7% ± 7.5%p",
+        "band": 0.075,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "logo",
+        "title": "로고 위치",
+        "target": "left",
+        "display": "왼쪽 로고",
+        "band": null,
+        "train": 6,
+        "trainTotal": 6,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5",
+          "411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      }
+    ],
+    "canPublish": false
+  },
+  "wallStudy": {
+    "id": "8a4eedfa3f12adc3667fdc2338487a9cc102e3b3d7a69bcc6f3958c62fb41879",
+    "scope": {
+      "source": "demo",
+      "category": "dental_clinic",
+      "kind": "wall"
+    },
+    "label": "치과 · 벽면 간판",
+    "dataset": "dc230b43838ebe60a23d53f3730f3852b1bf9a3106dc3e988d68a8314d6f129b",
+    "ratio": {
+      "min": 4.270462633451957,
+      "median": 4.428044280442805,
+      "max": 4.562737642585551
+    },
+    "trace": [
+      {
+        "stage": "범위 설정",
+        "note": "치과 · 벽면 간판 · 연습 자료 · 가로세로비 2.8~7"
+      },
+      {
+        "stage": "근거 확인",
+        "note": "업종 사례 8건 중 사용 가능 5건. 미확인·사용 제외 0건, 중복 0건, 다른 조건 3건, 규격 제외 0건, 연습 중복 0건."
+      },
+      {
+        "stage": "나누기",
+        "note": "서로 다른 원본 3건으로 가설을 만들고 2건은 검증용으로 남겼습니다."
+      },
+      {
+        "stage": "가설 만들기",
+        "note": "확인된 상호 영역과 픽셀 특성으로 10개 항목의 중앙값 또는 최빈값을 구했습니다."
+      },
+      {
+        "stage": "반례 검사",
+        "note": "별도 사례에서 검증한 뒤 반복성이 부족한 0개 항목을 제외했습니다."
+      },
+      {
+        "stage": "판정",
+        "note": "연습 결과는 실제 스킬로 등록할 수 없습니다."
+      }
+    ],
+    "counts": {
+      "category": 8,
+      "unconfirmed": 0,
+      "otherScope": 3,
+      "outside": 0,
+      "duplicate": 0,
+      "example": 0
+    },
+    "minimum": 5,
+    "count": 5,
+    "evidence": [
+      {
+        "id": "demo-004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552-1",
+        "digest": "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "split": "검증"
+      },
+      {
+        "id": "demo-449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3-1",
+        "digest": "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+        "split": "검증"
+      },
+      {
+        "id": "demo-50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133-1",
+        "digest": "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "split": "분석"
+      },
+      {
+        "id": "demo-6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af-1",
+        "digest": "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "split": "분석"
+      },
+      {
+        "id": "demo-f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637-1",
+        "digest": "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "split": "분석"
+      }
+    ],
+    "status": "simulation",
+    "rules": [
+      {
+        "key": "width",
+        "title": "상호 너비",
+        "target": 0.645,
+        "display": "64.5% ± 9.5%p",
+        "band": 0.095,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "height",
+        "title": "상호 높이",
+        "target": 0.4808,
+        "display": "48.1% ± 7.5%p",
+        "band": 0.075,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "middle",
+        "title": "상호 세로 중심",
+        "target": 0.5,
+        "display": "50% ± 6%p",
+        "band": 0.06,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "margin",
+        "title": "좌우 바깥 여백",
+        "target": 0.0822,
+        "display": "8.2% ± 6%p",
+        "band": 0.06,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "density",
+        "title": "전경 비율",
+        "target": 0.1641,
+        "display": "16.4% ± 7.5%p",
+        "band": 0.075,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "logo",
+        "title": "로고 위치",
+        "target": "left",
+        "display": "왼쪽 로고",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "tone",
+        "title": "배경 밝기",
+        "target": "light",
+        "display": "밝은 배경",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "tint",
+        "title": "주요 색상 계열",
+        "target": "blue",
+        "display": "파랑·남색",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "palette",
+        "title": "반복 색상 조합",
+        "target": "#FFFFFF #112F54 #009D99",
+        "display": "#FFFFFF #112F54 #009D99",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "mood",
+        "title": "분위기",
+        "target": "clean",
+        "display": "깔끔한",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      }
+    ],
+    "passed": [
+      {
+        "key": "width",
+        "title": "상호 너비",
+        "target": 0.645,
+        "display": "64.5% ± 9.5%p",
+        "band": 0.095,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "height",
+        "title": "상호 높이",
+        "target": 0.4808,
+        "display": "48.1% ± 7.5%p",
+        "band": 0.075,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "middle",
+        "title": "상호 세로 중심",
+        "target": 0.5,
+        "display": "50% ± 6%p",
+        "band": 0.06,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "margin",
+        "title": "좌우 바깥 여백",
+        "target": 0.0822,
+        "display": "8.2% ± 6%p",
+        "band": 0.06,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "density",
+        "title": "전경 비율",
+        "target": 0.1641,
+        "display": "16.4% ± 7.5%p",
+        "band": 0.075,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "logo",
+        "title": "로고 위치",
+        "target": "left",
+        "display": "왼쪽 로고",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "tone",
+        "title": "배경 밝기",
+        "target": "light",
+        "display": "밝은 배경",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "tint",
+        "title": "주요 색상 계열",
+        "target": "blue",
+        "display": "파랑·남색",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "palette",
+        "title": "반복 색상 조합",
+        "target": "#FFFFFF #112F54 #009D99",
+        "display": "#FFFFFF #112F54 #009D99",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      },
+      {
+        "key": "mood",
+        "title": "분위기",
+        "target": "clean",
+        "display": "깔끔한",
+        "band": null,
+        "train": 3,
+        "trainTotal": 3,
+        "check": 2,
+        "checkTotal": 2,
+        "support": [
+          "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+          "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+          "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+          "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+          "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+        ],
+        "exceptions": [],
+        "pass": true,
+        "reason": "분리한 사례에서도 반복됨"
+      }
+    ],
+    "canPublish": false
+  },
+  "registered": 0,
+  "sqliteSha256": "4da1e6d163995f786eec521872070d5f782613ea650d54c0b02f183237a5699d",
+  "files": [
+    {
+      "id": "demo-04339168ff6ff9d0e03df9ca55a5b53cfaa1bb064f7f4e0e84f43015329fc131-1",
+      "name": "오후상점",
+      "category": "매장",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "밝은 배경",
+      "tint": "빨강·분홍",
+      "logo": "왼쪽 로고",
+      "ratio": 4.43,
+      "colors": {
+        "background": "#FBF1DE",
+        "primary": "#552E24",
+        "accent": "#AD4833"
+      },
+      "role": [
+        0.3327633404454262,
+        0.21062503936152888,
+        0.5036190477523635,
+        0.5787499212769422
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-5a7f2a24eb263efbd697a3995714d02259ebf65c5848d52e5a1d6ccee9de69aa-1",
+      "name": "나무카페",
+      "category": "매장",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.35,
+      "colors": {
+        "background": "#183F35",
+        "primary": "#FFF8DA",
+        "accent": "#FFBC70"
+      },
+      "role": [
+        0.32945894433175565,
+        0.21169999999999997,
+        0.5075188929456842,
+        0.5766
+      ],
+      "tags": [
+        "연습",
+        "카페"
+      ]
+    },
+    {
+      "id": "demo-4bf0f7c1fed9e1db678f991cc56734042f8106ae6cf90416ef81aadb018e8c23-1",
+      "name": "초록문구",
+      "category": "매장",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.27,
+      "colors": {
+        "background": "#183F35",
+        "primary": "#FFF8DA",
+        "accent": "#FFBC70"
+      },
+      "role": [
+        0.3219295169744541,
+        0.21480000000000002,
+        0.5197773296874554,
+        0.5704
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-14520c416a165a2269503b6457c3c015b88df407d5a94169aabb089459b14faa-1",
+      "name": "햇살의원",
+      "category": "병원",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.43,
+      "colors": {
+        "background": "#143A4C",
+        "primary": "#FFFFFF",
+        "accent": "#8DE6C5"
+      },
+      "role": [
+        0.3308166892287524,
+        0.21060744240700915,
+        0.5075123501857112,
+        0.5787851151859817
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-d976b62d2e1a013f56162f1d7c2325a09861e738d348eadf747064e5de9af194-1",
+      "name": "우리들내과",
+      "category": "병원",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "청록",
+      "logo": "왼쪽 로고",
+      "ratio": 4.35,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#024B56",
+        "accent": "#258966"
+      },
+      "role": [
+        0.2607114942528736,
+        0.21296035846579206,
+        0.6450137931034483,
+        0.5740792830684158
+      ],
+      "tags": [
+        "연습",
+        "내과"
+      ]
+    },
+    {
+      "id": "demo-21b0daf7697c7d93b7bf673a668fd4747bc3913395b5d4681dca1f4da2322a71-1",
+      "name": "한마음병원",
+      "category": "병원",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "청록",
+      "logo": "왼쪽 로고",
+      "ratio": 4.27,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#024B56",
+        "accent": "#258966"
+      },
+      "role": [
+        0.2614909090909091,
+        0.21525169701815805,
+        0.6406545454545455,
+        0.5694966059636839
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-cf04471ff70e9402a8a9f124fd702f5e709c45f0ff42d33947aec0628d8e97fb-1",
+      "name": "두빛과학학원",
+      "category": "학원",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.63,
+      "colors": {
+        "background": "#41305A",
+        "primary": "#FFFBED",
+        "accent": "#FEBA58"
+      },
+      "role": [
+        0.2507093413173653,
+        0.2408896413403713,
+        0.6546531736526946,
+        0.5182207173192575
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-1247544edc47dec7844500f9d2d817b188c5712cb787314fedc8295faf217c5f-1",
+      "name": "배움독서학원",
+      "category": "학원",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.56,
+      "colors": {
+        "background": "#41305A",
+        "primary": "#FFFBED",
+        "accent": "#FEBA58"
+      },
+      "role": [
+        0.2515532846715329,
+        0.24302830209886622,
+        0.6501781021897811,
+        0.5139433958022676
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-5e380dc58113e9e76cacd4186ccb4a35483a30bc25ca5e83d0d1a9a87b020c3e-1",
+      "name": "새봄입시학원",
+      "category": "학원",
+      "kind": "벽면 간판",
+      "mood": "친근한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.49,
+      "colors": {
+        "background": "#FFF9EF",
+        "primary": "#343461",
+        "accent": "#C0591E"
+      },
+      "role": [
+        0.25897342398022255,
+        0.24572493925386515,
+        0.6538207663782447,
+        0.5085501214922697
+      ],
+      "tags": [
+        "연습",
+        "입시"
+      ]
+    },
+    {
+      "id": "demo-e904d4ef2beec48b63e5cd52d7bd1d118446caa54a961b8169b365bc63d605c3-1",
+      "name": "푸른미술학원",
+      "category": "학원",
+      "kind": "벽면 간판",
+      "mood": "친근한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.43,
+      "colors": {
+        "background": "#FFF9EF",
+        "primary": "#343461",
+        "accent": "#C0591E"
+      },
+      "role": [
+        0.25987135678391965,
+        0.25444123475252384,
+        0.649403015075377,
+        0.4911175304949524
+      ],
+      "tags": [
+        "연습",
+        "미술"
+      ]
+    },
+    {
+      "id": "demo-f46597bf7c4a74a918fa3898dda68c1370ff4c9ad5247af6517053c5f9f56757-1",
+      "name": "하늘영어학원",
+      "category": "학원",
+      "kind": "벽면 간판",
+      "mood": "친근한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.35,
+      "colors": {
+        "background": "#FFF9EF",
+        "primary": "#343461",
+        "accent": "#C0591E"
+      },
+      "role": [
+        0.2607114942528736,
+        0.25843174956952136,
+        0.6450137931034483,
+        0.4831365008609573
+      ],
+      "tags": [
+        "연습",
+        "영어"
+      ]
+    },
+    {
+      "id": "demo-c7c10d5b57ac39f6879ffd614d2297a168df7c77abd7fa7bb7315a9f9fc95ba7-1",
+      "name": "바른수학학원",
+      "category": "학원",
+      "kind": "벽면 간판",
+      "mood": "친근한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.27,
+      "colors": {
+        "background": "#FFF9EF",
+        "primary": "#343461",
+        "accent": "#C0591E"
+      },
+      "role": [
+        0.2614909090909091,
+        0.26135848641605924,
+        0.6406545454545455,
+        0.47728302716788146
+      ],
+      "tags": [
+        "연습",
+        "수학"
+      ]
+    },
+    {
+      "id": "demo-02bd78abe5ecc5c2dc5ba1330bdbe75bd788d0b5abc00e8e55ca114bb65a8250-1",
+      "name": "마음튼튼치과",
+      "category": "치과",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.78,
+      "colors": {
+        "background": "#113253",
+        "primary": "#FFFDF9",
+        "accent": "#7DE0CC"
+      },
+      "role": [
+        0.24885888501742165,
+        0.229213667414962,
+        0.6636759581881533,
+        0.541572665170076
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-072a186514d8173eb4fb31a51c8c8b5429aaded870eb48205ede3332274df9e5-1",
+      "name": "온유우리치과",
+      "category": "치과",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.71,
+      "colors": {
+        "background": "#113253",
+        "primary": "#FFFDF9",
+        "accent": "#7DE0CC"
+      },
+      "role": [
+        0.24981037735849063,
+        0.23380267785115955,
+        0.6591528301886791,
+        0.5323946442976809
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-411bb23640974e8da0279713561e6598c80534330fab242ef2a956173bd71972-1",
+      "name": "한빛가족치과",
+      "category": "치과",
+      "kind": "채널 문자",
+      "mood": "차분한",
+      "tone": "어두운 배경",
+      "tint": "무채색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.63,
+      "colors": {
+        "background": "#113253",
+        "primary": "#FFFDF9",
+        "accent": "#7DE0CC"
+      },
+      "role": [
+        0.2507093413173653,
+        0.24419163051377477,
+        0.6546531736526946,
+        0.5116167389724504
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3-1",
+      "name": "늘푸른솔치과",
+      "category": "치과",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.56,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#112F54",
+        "accent": "#009D99"
+      },
+      "role": [
+        0.2515532846715329,
+        0.24800146446454582,
+        0.6501781021897811,
+        0.5039970710709083
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637-1",
+      "name": "바른나무치과",
+      "category": "치과",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.49,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#112F54",
+        "accent": "#009D99"
+      },
+      "role": [
+        0.2589734239802226,
+        0.24742338244546982,
+        0.6538207663782446,
+        0.5051532351090603
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552-1",
+      "name": "맑은하늘치과",
+      "category": "치과",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.43,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#112F54",
+        "accent": "#009D99"
+      },
+      "role": [
+        0.25987135678391965,
+        0.25698031002492583,
+        0.649403015075377,
+        0.48603937995014834
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133-1",
+      "name": "라온미소치과",
+      "category": "치과",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.35,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#112F54",
+        "accent": "#009D99"
+      },
+      "role": [
+        0.2607114942528736,
+        0.2596118917066484,
+        0.6450137931034483,
+        0.4807762165867032
+      ],
+      "tags": [
+        "연습"
+      ]
+    },
+    {
+      "id": "demo-6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af-1",
+      "name": "서울바른치과",
+      "category": "치과",
+      "kind": "벽면 간판",
+      "mood": "깔끔한",
+      "tone": "밝은 배경",
+      "tint": "파랑·남색",
+      "logo": "왼쪽 로고",
+      "ratio": 4.27,
+      "colors": {
+        "background": "#FFFFFF",
+        "primary": "#112F54",
+        "accent": "#009D99"
+      },
+      "role": [
+        0.2614909090909091,
+        0.26581305817070683,
+        0.6406545454545454,
+        0.4683738836585863
+      ],
+      "tags": [
+        "연습"
+      ]
+    }
+  ]
+}

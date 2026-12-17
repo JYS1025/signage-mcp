@@ -1,0 +1,52 @@
+{
+  "source": "mock",
+  "execution": {
+    "planId": "fb5056c8",
+    "fromVersion": 1,
+    "toVersion": 2,
+    "operations": {
+      "updates": 1,
+      "removals": 0,
+      "additions": 0
+    },
+    "results": {
+      "updates": {
+        "failed": [],
+        "updated": [
+          {
+            "name": "business_name"
+          }
+        ]
+      }
+    }
+  },
+  "version": 2,
+  "items": [
+    {
+      "name": "Background",
+      "layer": "03 배경"
+    },
+    {
+      "name": "logo_navy",
+      "layer": "02 심볼"
+    },
+    {
+      "name": "logo_teal",
+      "layer": "02 심볼"
+    },
+    {
+      "name": "logo_glint",
+      "layer": "02 심볼"
+    },
+    {
+      "name": "business_name",
+      "layer": "01 상호",
+      "contents": "서울바른치과",
+      "fontSize": 146.0403896715406,
+      "font": "Pretendard-ExtraBold"
+    }
+  ],
+  "artworkFromMcp": false,
+  "visualAssessment": "unavailable",
+  "limitations": "Mock은 경로·실제 글리프·자간 변경을 재현하지 않습니다."
+}

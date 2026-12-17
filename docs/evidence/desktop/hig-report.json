@@ -1,0 +1,253 @@
+{
+  "mode": "packaged",
+  "axe": "4.14.1",
+  "scenarios": [
+    {
+      "tag": "23-dark-home",
+      "width": 442,
+      "height": 870,
+      "dark": true,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "24-dark-account",
+      "width": 442,
+      "height": 870,
+      "dark": true,
+      "controls": 9,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "25-min-panel",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "26-help",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 7,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "27-min-proposal",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 8,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "28-min-selection",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 19,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "29-min-form",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 8,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "30-zoom-home",
+      "width": 304,
+      "height": 456,
+      "dark": false,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "31-zoom-settings",
+      "width": 304,
+      "height": 456,
+      "dark": false,
+      "controls": 10,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "32-dark-editor",
+      "width": 1350,
+      "height": 886,
+      "dark": true,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "33-canvas",
+      "width": 1350,
+      "height": 886,
+      "dark": true,
+      "controls": 17,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "34-open-fields",
+      "width": 1350,
+      "height": 886,
+      "dark": true,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "35-min-studio",
+      "width": 980,
+      "height": 660,
+      "dark": false,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "36-zoom-studio",
+      "width": 784,
+      "height": 528,
+      "dark": false,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "37-empty",
+      "width": 784,
+      "height": 528,
+      "dark": false,
+      "controls": 15,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "38-zoom-library",
+      "width": 784,
+      "height": 528,
+      "dark": false,
+      "controls": 38,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "39-dark-library",
+      "width": 1310,
+      "height": 860,
+      "dark": true,
+      "controls": 38,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "40-dark-inspect",
+      "width": 1310,
+      "height": 860,
+      "dark": true,
+      "controls": 10,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "41-dark-rules",
+      "width": 1310,
+      "height": 860,
+      "dark": true,
+      "controls": 33,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "42-zoom-rules",
+      "width": 784,
+      "height": 528,
+      "dark": false,
+      "controls": 33,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "43-empty-history",
+      "width": 980,
+      "height": 660,
+      "dark": false,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "44-contrast",
+      "width": 1150,
+      "height": 780,
+      "dark": false,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "45-compare",
+      "width": 1150,
+      "height": 780,
+      "dark": false,
+      "controls": 42,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "46-contrast-panel",
+      "width": 380,
+      "height": 570,
+      "dark": false,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "47-dark-edit",
+      "width": 420,
+      "height": 780,
+      "dark": true,
+      "controls": 19,
+      "clip": [],
+      "small": []
+    },
+    {
+      "tag": "48-records",
+      "width": 1050,
+      "height": 720,
+      "dark": false,
+      "controls": 14,
+      "clip": [],
+      "small": []
+    }
+  ],
+  "errors": [],
+  "incomplete": [],
+  "violations": [],
+  "external": 0,
+  "manual": {
+    "preload": false,
+    "javascript": false,
+    "node": false,
+    "sandbox": true,
+    "pages": 10,
+    "anchor": 6,
+    "closed": true
+  }
+}

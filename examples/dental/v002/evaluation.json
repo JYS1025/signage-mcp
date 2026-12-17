@@ -1,0 +1,179 @@
+{
+  "source": "local-fontkit",
+  "errors": [],
+  "issues": [],
+  "productionApproved": false,
+  "geometry": {
+    "widthPt": 1133.8582677165355,
+    "heightPt": 255.1181102362205,
+    "textFill": 1,
+    "inkWidthPt": 773.575,
+    "inkHeightPt": 131.208,
+    "legacyEstimatePt": 481.933,
+    "tracking": 26,
+    "fontSizePt": 146.04,
+    "contrast": 13.475,
+    "thumbnailNamePx": 18
+  },
+  "observations": [
+    {
+      "width": 2400,
+      "height": 540,
+      "text": {
+        "left": 595,
+        "right": 2231,
+        "top": 131,
+        "bottom": 408,
+        "width": 1637,
+        "height": 278,
+        "pixels": 203061,
+        "minimumBlankColumns": 8
+      },
+      "symbol": {
+        "left": 169,
+        "right": 480,
+        "top": 109,
+        "bottom": 425,
+        "width": 312,
+        "height": 317,
+        "pixels": 42198,
+        "minimumBlankColumns": null
+      },
+      "margins": {
+        "left": 169,
+        "right": 168
+      },
+      "gap": 114,
+      "fillCoverage": {
+        "Background": 0.809,
+        "logo_navy": 0.377,
+        "logo_teal": 0.371,
+        "logo_glint": 0.262,
+        "business_name": 0.432
+      },
+      "imbalance": 0
+    },
+    {
+      "width": 1200,
+      "height": 270,
+      "text": {
+        "left": 298,
+        "right": 1115,
+        "top": 65,
+        "bottom": 204,
+        "width": 818,
+        "height": 140,
+        "pixels": 50533,
+        "minimumBlankColumns": 4
+      },
+      "symbol": {
+        "left": 85,
+        "right": 239,
+        "top": 55,
+        "bottom": 212,
+        "width": 155,
+        "height": 158,
+        "pixels": 10602,
+        "minimumBlankColumns": null
+      },
+      "margins": {
+        "left": 85,
+        "right": 84
+      },
+      "gap": 58,
+      "fillCoverage": {
+        "Background": 0.804,
+        "logo_navy": 0.369,
+        "logo_teal": 0.363,
+        "logo_glint": 0.247,
+        "business_name": 0.424
+      },
+      "imbalance": 0.001
+    },
+    {
+      "width": 400,
+      "height": 90,
+      "text": {
+        "left": 99,
+        "right": 371,
+        "top": 22,
+        "bottom": 67,
+        "width": 273,
+        "height": 46,
+        "pixels": 5654,
+        "minimumBlankColumns": 2
+      },
+      "symbol": {
+        "left": 28,
+        "right": 78,
+        "top": 18,
+        "bottom": 70,
+        "width": 51,
+        "height": 53,
+        "pixels": 1195,
+        "minimumBlankColumns": null
+      },
+      "margins": {
+        "left": 28,
+        "right": 28
+      },
+      "gap": 20,
+      "fillCoverage": {
+        "Background": 0.789,
+        "logo_navy": 0.337,
+        "logo_teal": 0.336,
+        "logo_glint": 0.219,
+        "business_name": 0.397
+      },
+      "imbalance": 0
+    },
+    {
+      "width": 160,
+      "height": 36,
+      "text": {
+        "left": 40,
+        "right": 148,
+        "top": 9,
+        "bottom": 26,
+        "width": 109,
+        "height": 18,
+        "pixels": 941,
+        "minimumBlankColumns": 1
+      },
+      "symbol": {
+        "left": 11,
+        "right": 30,
+        "top": 7,
+        "bottom": 27,
+        "width": 20,
+        "height": 21,
+        "pixels": 204,
+        "minimumBlankColumns": null
+      },
+      "margins": {
+        "left": 11,
+        "right": 11
+      },
+      "gap": 9,
+      "fillCoverage": {},
+      "imbalance": 0
+    }
+  ],
+  "composition": {
+    "source": "local-fontkit",
+    "score": 100,
+    "findings": [],
+    "metrics": {
+      "itemCount": 5,
+      "contentCount": 4,
+      "textCount": 1,
+      "backgroundCount": 1,
+      "fontSizes": "146",
+      "typefaces": 1,
+      "distinctFills": 3,
+      "visualCenterX": 594.3,
+      "visualCenterY": 128.1,
+      "safeMarginPt": 12.8
+    }
+  }
+}

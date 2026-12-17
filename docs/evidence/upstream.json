@@ -1,0 +1,2726 @@
+{
+  "summary": {
+    "sha": "651cd055cfd15ae5fd51ff7e9a610b1f375f87e8",
+    "tag": "v1.2.0",
+    "server": {
+      "name": "illustrator-ai-mcp",
+      "version": "1.2.0"
+    },
+    "files": 202,
+    "tsFiles": 55,
+    "jsxFiles": 11,
+    "parseErrors": 0,
+    "tools": 208,
+    "reportedByToolsMd": 208,
+    "resources": 15,
+    "resourceTemplates": 1,
+    "prompts": 17,
+    "background": 30,
+    "templates": 26,
+    "styles": 15,
+    "ops": 131,
+    "allowlist": 131,
+    "docsOnly": [],
+    "undocumented": [],
+    "unimplemented": [],
+    "unlisted": []
+  },
+  "tools": [
+    "illustrator_status",
+    "create_document",
+    "open_document",
+    "close_document",
+    "save_document",
+    "save_document_as",
+    "save_file",
+    "open_file",
+    "save_copy",
+    "save_all_documents",
+    "revert_document",
+    "close_all_documents",
+    "list_recent_files",
+    "open_recent_file",
+    "new_from_template",
+    "inspect_document",
+    "get_artboards",
+    "create_artboard",
+    "resize_artboard",
+    "set_document_units",
+    "set_document_color_mode",
+    "draw_rectangle",
+    "draw_circle",
+    "draw_ellipse",
+    "draw_polygon",
+    "draw_star",
+    "draw_line",
+    "draw_pen_path",
+    "draw_freeform_path",
+    "create_compound_path",
+    "create_clipping_mask",
+    "create_symbol",
+    "create_pattern",
+    "add_text",
+    "edit_text",
+    "set_font",
+    "set_font_size",
+    "set_font_weight",
+    "set_text_color",
+    "set_paragraph_alignment",
+    "set_character_spacing",
+    "set_line_spacing",
+    "create_text_on_path",
+    "convert_text_to_outlines",
+    "inspect_fonts",
+    "set_fill_color",
+    "set_gradient",
+    "set_stroke",
+    "set_opacity",
+    "set_blend_mode",
+    "apply_shadow",
+    "apply_blur",
+    "apply_appearance",
+    "create_color_palette",
+    "create_color_swatches",
+    "apply_color_palette",
+    "select_objects",
+    "inspect_selection",
+    "move_object",
+    "resize_object",
+    "rotate_object",
+    "duplicate_object",
+    "delete_object",
+    "group_objects",
+    "ungroup_objects",
+    "lock_objects",
+    "hide_objects",
+    "rename_object",
+    "set_object_z_order",
+    "transform_objects",
+    "align_objects",
+    "distribute_objects",
+    "arrange_objects",
+    "center_on_artboard",
+    "calculate_object_bounds",
+    "create_guides",
+    "create_grid",
+    "apply_margins",
+    "create_layout_guides",
+    "create_layout",
+    "balance_composition",
+    "inspect_layers",
+    "create_layer",
+    "delete_layer",
+    "rename_layer",
+    "select_layer",
+    "lock_layer",
+    "hide_layer",
+    "move_object_to_layer",
+    "reorder_layers",
+    "export_png",
+    "export_jpg",
+    "export_svg",
+    "export_pdf",
+    "export_eps",
+    "export_multiple_formats",
+    "generate_export_preview",
+    "place_image",
+    "inspect_assets",
+    "embed_images",
+    "list_templates",
+    "plan_design",
+    "validate_design_plan",
+    "execute_design_plan",
+    "get_design_plan",
+    "compare_design_versions",
+    "generate_design",
+    "create_logo",
+    "create_poster",
+    "create_flyer",
+    "create_social_media_graphic",
+    "create_business_card",
+    "create_brand_identity",
+    "create_packaging_design",
+    "create_infographic",
+    "create_icon_set",
+    "create_vector_illustration",
+    "create_editorial_layout",
+    "create_app_screen",
+    "create_landing_page",
+    "create_web_dashboard",
+    "create_ui_kit",
+    "revise_design",
+    "analyze_composition",
+    "critique_design",
+    "improve_design",
+    "generate_design_variations",
+    "search_design_knowledge",
+    "recommend_design_system",
+    "list_ui_components",
+    "get_design_tokens",
+    "create_ui_design",
+    "rename_layers_semantically",
+    "pathfinder",
+    "flip_objects",
+    "edit_path_points",
+    "reverse_path",
+    "set_path_closed",
+    "split_path",
+    "join_paths",
+    "simplify_path",
+    "get_image_info",
+    "replace_image",
+    "trace_image",
+    "rename_artboard",
+    "duplicate_artboard",
+    "delete_artboard",
+    "list_documents",
+    "activate_document",
+    "undo",
+    "redo",
+    "analyze_typography",
+    "apply_typography",
+    "save_design_system",
+    "list_design_systems",
+    "get_design_system",
+    "apply_design_system",
+    "offset_path",
+    "outline_stroke",
+    "expand_objects",
+    "create_blend",
+    "release_blend",
+    "release_clipping_mask",
+    "release_compound_path",
+    "create_text_style",
+    "apply_text_style",
+    "list_styles",
+    "apply_graphic_style",
+    "apply_brush",
+    "create_spot_color",
+    "create_swatch_group",
+    "list_swatches",
+    "place_symbol",
+    "create_area_text",
+    "thread_text_frames",
+    "set_text_columns",
+    "set_text_attributes",
+    "find_replace_text",
+    "run_action",
+    "fit_artboard_to_artwork",
+    "export_artboards",
+    "data_merge_export",
+    "bind_variable",
+    "list_variables",
+    "capture_dataset",
+    "apply_dataset",
+    "print_document",
+    "draw_triangle",
+    "draw_arc",
+    "draw_spiral",
+    "shear_objects",
+    "select_all",
+    "get_object_properties",
+    "duplicate_layer",
+    "create_sublayer",
+    "get_document_settings",
+    "set_raster_effects_resolution",
+    "export_tiff",
+    "export_selection",
+    "export_print_pdf",
+    "preflight_document",
+    "cleanup_document",
+    "batch_operation",
+    "generate_design_report",
+    "get_job",
+    "wait_for_job",
+    "list_jobs",
+    "cancel_job"
+  ],
+  "resources": [
+    "illustrator://schema/design-plan",
+    "illustrator://templates",
+    "illustrator://styles",
+    "illustrator://docs/coordinates",
+    "illustrator://status",
+    "illustrator://documents",
+    "illustrator://active-document",
+    "illustrator://selection",
+    "illustrator://artboards",
+    "illustrator://layers",
+    "illustrator://colors",
+    "illustrator://fonts",
+    "illustrator://brushes",
+    "illustrator://linked-assets",
+    "illustrator://capabilities"
+  ],
+  "resourceTemplates": [
+    "illustrator://plans/{planId}"
+  ],
+  "prompts": [
+    "design_from_brief",
+    "critique_active_document",
+    "brand_identity_kit",
+    "create_professional_logo",
+    "corporate_brand_identity",
+    "brand_guidelines_document",
+    "business_card",
+    "professional_poster",
+    "vector_illustration",
+    "character_illustration",
+    "product_packaging",
+    "seamless_pattern",
+    "infographic",
+    "icon_library",
+    "fashion_technical_drawing",
+    "prepare_for_print",
+    "audit_document"
+  ],
+  "manifest": {
+    ".claude/launch.json": {
+      "bytes": 464,
+      "sha256": "084d78c0727f71d02b3939fddb38db7dc6da1ef3906c056a7a246193b737b7eb"
+    },
+    ".dockerignore": {
+      "bytes": 268,
+      "sha256": "d994e3519b88a199a1ae2e893b2ff8d1c954322cead107387581f62f06117ee1"
+    },
+    ".env.example": {
+      "bytes": 1107,
+      "sha256": "82550e287a4e3e6fddb0a32feff53e03425e9cce9f0058bf679acbfc3f3de93c"
+    },
+    ".gitattributes": {
+      "bytes": 420,
+      "sha256": "ef2d386b9918008663e4419deedfd624d49c646038e68d55e264648262a3acd0"
+    },
+    ".github/DISCUSSION_TEMPLATE/ideas.yml": {
+      "bytes": 590,
+      "sha256": "ac04f36ae156f7e7752b90c6927e125826023748573d2ae050a2f76ceba38a82"
+    },
+    ".github/DISCUSSION_TEMPLATE/q-a.yml": {
+      "bytes": 742,
+      "sha256": "87ccf9dcb2345275ca85057f8af066beb7871f417e9d03db4a0dc9987d2a72f6"
+    },
+    ".github/DISCUSSION_TEMPLATE/show-and-tell.yml": {
+      "bytes": 938,
+      "sha256": "91a877fac3ac41008cf2b7d655e2a1454b3909aa410cb5dd2a14037076727d71"
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "bytes": 704,
+      "sha256": "6179251e358f2952220fa3f50c2d2387741dd22e5d0110bc9579f38ca3d6d76e"
+    },
+    ".github/ISSUE_TEMPLATE/config.yml": {
+      "bytes": 388,
+      "sha256": "821c4cb41b81be97e80a0b4997e5eb4ef791b52800563b6eee11102306c055db"
+    },
+    ".github/ISSUE_TEMPLATE/documentation.md": {
+      "bytes": 351,
+      "sha256": "e3a30b064da4a1651cc8ab40ff3604bda4fd31d947de88c03ea44d3c7c99cacc"
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "bytes": 519,
+      "sha256": "7128026ac6b2edba98331de628a9276f8a94fd4f88d2b4f7024cb47895d34867"
+    },
+    ".github/ISSUE_TEMPLATE/illustrator_compatibility.md": {
+      "bytes": 588,
+      "sha256": "93ecdc9187163f292b49648d22a31490bef26da3ad0637b2a9450ea7783dba3e"
+    },
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "bytes": 786,
+      "sha256": "f8ba8fe129b8db222042ca75b978043979e0029d436e2dafe2c88ba96324389e"
+    },
+    ".github/workflows/cd.yml": {
+      "bytes": 3586,
+      "sha256": "1978e127df731af53b70cc10e40b43af22b2e815586c33fe20dc285db8e43e83"
+    },
+    ".github/workflows/ci.yml": {
+      "bytes": 2401,
+      "sha256": "c83f23169f3d82913d339f4f564c838577f87477ea6813754e4630879acf7a40"
+    },
+    ".github/workflows/docker.yml": {
+      "bytes": 2989,
+      "sha256": "a586afb3c210de7da66bcc75c09d5667230b7ec3763b197bf4fe197c80cb2c13"
+    },
+    ".github/workflows/installer.yml": {
+      "bytes": 8084,
+      "sha256": "882426fce70fd58d1e06df3c6150c852703aa703b5e743d9c41581653a08b980"
+    },
+    ".github/workflows/pages.yml": {
+      "bytes": 1839,
+      "sha256": "a3dc026af6361a50890f6d7c4f711309ffab488bf01fbbfcfb6aa47c401c68ec"
+    },
+    ".github/workflows/release.yml": {
+      "bytes": 6498,
+      "sha256": "27e330022ec89ef65572fa06e217bdcc384fe49b41deef8ae023b110cc570323"
+    },
+    ".gitignore": {
+      "bytes": 106,
+      "sha256": "5dfb9125cbd66f05e31191621cf2694c6df5b3449d3c2380bf644a91197b8d71"
+    },
+    "CHANGELOG.md": {
+      "bytes": 12011,
+      "sha256": "533a7aae3da9e205b6760f7eab0af5731267b4f84efd991e103c6df08f3587ad"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "bytes": 1410,
+      "sha256": "b5077d8c811b8fb2b7dec3759cd6bf32d65ee66a5ba720fcd92652875bf48612"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 2479,
+      "sha256": "0da933582d0dacb233bdd64b521a29f4a5c20a989cbfc64c9ff60efcacd7a6c7"
+    },
+    "LICENSE": {
+      "bytes": 1068,
+      "sha256": "927326150fb8462ef3a630c2459f734b092a54e8e09e130eda6ff6d7aca34b3e"
+    },
+    "README.md": {
+      "bytes": 7586,
+      "sha256": "969cb766eb8bfbf493895ceb9af32abf1f26ab4d83463c0d5317fce6714dfc25"
+    },
+    "SECURITY.md": {
+      "bytes": 1013,
+      "sha256": "ba404d417a9c6722dfef0cb9e21f553680489509ae4245971e4ccb65fcee99d8"
+    },
+    "SUPPORT.md": {
+      "bytes": 1226,
+      "sha256": "f7cfed70c56956d9c1a70c1443b119bccb83342a420b2ed36536ed1487773b0e"
+    },
+    "data/app-interface.csv": {
+      "bytes": 11046,
+      "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08"
+    },
+    "data/charts.csv": {
+      "bytes": 23365,
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a"
+    },
+    "data/colors.csv": {
+      "bytes": 37940,
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c"
+    },
+    "data/landing.csv": {
+      "bytes": 25449,
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0"
+    },
+    "data/products.csv": {
+      "bytes": 76959,
+      "sha256": "5756125e2b0e0d2360926f175d0975c8cd846c7589e5e2ce02631ff645e66361"
+    },
+    "data/styles.csv": {
+      "bytes": 152958,
+      "sha256": "a9b6cadbd1cb9e7cb8398a3b445e0691d01e42ed5e5efa60a5d0c08c99c8100d"
+    },
+    "data/typography.csv": {
+      "bytes": 49997,
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8"
+    },
+    "data/ui-reasoning.csv": {
+      "bytes": 77360,
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a"
+    },
+    "data/ux-guidelines.csv": {
+      "bytes": 28310,
+      "sha256": "d63dc39439cf615cdccfdf7acd2301e0c3ce5e1e56a89b60617fa190f7511512"
+    },
+    "docs/API_REFERENCE.md": {
+      "bytes": 8576,
+      "sha256": "e26c7d977ddfb386a987aa88c6c8c18d59f536e3c99f8a8a25a1c66d32d57464"
+    },
+    "docs/ARCHITECTURE.md": {
+      "bytes": 4786,
+      "sha256": "de4980614f01f0265fd09b67381189b26b197948dd82d638fcb09e79569d240f"
+    },
+    "docs/CLIENTS.md": {
+      "bytes": 5221,
+      "sha256": "4e95af5c59a47067d09bab2fc3814b34a8844cd58f55b7e61f29696cc148b68d"
+    },
+    "docs/CONFIGURATION.md": {
+      "bytes": 5602,
+      "sha256": "f4f501299d9f18762a9eae4505c6ccdb52b94380b5000d750deb83975bae9b1b"
+    },
+    "docs/COORDINATES.md": {
+      "bytes": 1221,
+      "sha256": "ce09ff36e81269f18aa6d1ec69962d37c767eb51d7120eb00e275636573bb574"
+    },
+    "docs/DESIGN_SCHEMA.md": {
+      "bytes": 4277,
+      "sha256": "0a6960f29c79c2624abeb0bda1e08e26d5b40657d3a415a4535c40a53ba8dd08"
+    },
+    "docs/DEVELOPMENT.md": {
+      "bytes": 4163,
+      "sha256": "ec26f173f2fa76faf06ac44233829e5e3d6d0dd4f811c0aef6fe612280eb6bc5"
+    },
+    "docs/EXAMPLES.md": {
+      "bytes": 2640,
+      "sha256": "5725862ef1dc2da11bec3024d330a0db97d9d1c9cb0e9f5bd019ba0a7c0eddf7"
+    },
+    "docs/GAP_ANALYSIS.md": {
+      "bytes": 4915,
+      "sha256": "9493806c3e10922f0c6dfcb88be064aec9ee9d46156883e32e3c4d4040fef656"
+    },
+    "docs/INSTALLATION.md": {
+      "bytes": 7714,
+      "sha256": "34405678fac341908966d7ef99f0a70ccfea4e5869ec19d9ef77bf40e43a7455"
+    },
+    "docs/LIMITATIONS.md": {
+      "bytes": 3097,
+      "sha256": "3c782fde1d38ee609a9d1c598fd45d2aab60e0fae4699b5e3641cedcfb6444a5"
+    },
+    "docs/SECURITY.md": {
+      "bytes": 2773,
+      "sha256": "e660e63c6aef807db421ed56cfe400ef57a8dd20ae2b96cad9c31618db81edce"
+    },
+    "docs/SUPPORTED_FEATURES.md": {
+      "bytes": 10835,
+      "sha256": "b522b2c931dea043aaa8da08b6d3f4eac5003e068f0baf44f9e2f16f6624e093"
+    },
+    "docs/TESTING.md": {
+      "bytes": 4632,
+      "sha256": "3c3dc67d4cbf660c95780602836a6f993cee218ab45d7bdbe72be8cd66c28415"
+    },
+    "docs/TEST_REPORT.md": {
+      "bytes": 7785,
+      "sha256": "fe6500d2d5c0f379dc87546746651149126373448cda76c67c5e99e60a391bcd"
+    },
+    "docs/TOOLS.md": {
+      "bytes": 99634,
+      "sha256": "ba6f2b740f6572bcf564afd199e480f84169edf0a7e02833dd56582581a46a47"
+    },
+    "docs/TROUBLESHOOTING.md": {
+      "bytes": 3085,
+      "sha256": "90ad73f2d2a6fdfe7f04d901ec66923a67f3bf6062ddcaa03b27dbd01ebf14c6"
+    },
+    "docs/UI_DESIGN.md": {
+      "bytes": 6287,
+      "sha256": "ff912788291c6d52084ed37aeab1acff9f60b5a2d70dc7b9c2708299ed2672c2"
+    },
+    "eslint.config.js": {
+      "bytes": 722,
+      "sha256": "7b11834414b5859cb544966cb644f772d2d63361ee367d6cf24c0a66082f8351",
+      "lines": 19,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "@eslint/js",
+        "typescript-eslint"
+      ],
+      "reviewLines": []
+    },
+    "examples/claude_desktop_config.json": {
+      "bytes": 384,
+      "sha256": "26e25523cc697b1cf074b9a9ab8fbe4f651562568c08e789819aed2cd0fc3e91"
+    },
+    "examples/claude_desktop_config.macos.json": {
+      "bytes": 383,
+      "sha256": "37fa2814f6a52996eac6e3f1e7d050a973c619598555b86196a33549d15fe670"
+    },
+    "examples/coffee-brand-logo.plan.json": {
+      "bytes": 3293,
+      "sha256": "ce804fa9f8d6e7d9ff968327dd20757ba11f9fb693d986cca56fccf257f94c0d"
+    },
+    "examples/cursor.mcp.json": {
+      "bytes": 272,
+      "sha256": "55c76dab014287be7f0413007ad16ea08d3f56b79ed1ff69dfecff88883e0473"
+    },
+    "examples/luxury-skincare-poster.plan.json": {
+      "bytes": 5517,
+      "sha256": "31e086b2f44c9cc89f9087cd9152fa9073debaa4d2d77716b74d70ee2811de5c"
+    },
+    "examples/mcp.json": {
+      "bytes": 295,
+      "sha256": "85d3ac52f2f31a6763214e65210383e2f3d0bdd25cf20cdbe5e5981c55e15df4"
+    },
+    "examples/restaurant-menu.plan.json": {
+      "bytes": 8687,
+      "sha256": "a02fb095b2f0b173c33a8cf82c84b05727630a7e5c82281c58e6ac776fca7960"
+    },
+    "examples/tech-conference-event.plan.json": {
+      "bytes": 4272,
+      "sha256": "f037fcd6636cd09c419ed20404fa005b2bee6369fa4f9620dacfd6790313ceeb"
+    },
+    "examples/vscode.mcp.json": {
+      "bytes": 292,
+      "sha256": "769b2e80dd72bcd5d9a831355bfd81285298e26cc7e7ac02723ea3e533ec3d1f"
+    },
+    "illustrator-scripts/advanced.jsx": {
+      "bytes": 22242,
+      "sha256": "339f6e794aaaafaf26d8356289faf2c5c33afa0e4645f7d3df267e60a5529d69",
+      "lines": 501,
+      "operations": [
+        "pathfinder",
+        "flip_objects",
+        "edit_path_points",
+        "reverse_path",
+        "set_path_closed",
+        "split_path",
+        "join_paths",
+        "simplify_path",
+        "get_image_info",
+        "replace_image",
+        "trace_image",
+        "rename_artboard",
+        "delete_artboard",
+        "duplicate_artboard",
+        "list_documents",
+        "activate_document",
+        "undo",
+        "redo",
+        "analyze_typography",
+        "apply_typography_roles"
+      ],
+      "reviewLines": [
+        32,
+        34,
+        42,
+        94,
+        161,
+        212,
+        358
+      ]
+    },
+    "illustrator-scripts/bootstrap.jsx": {
+      "bytes": 16477,
+      "sha256": "ded76c0bca295e39281efc755077c4cda15ab2ff1532471d00b1dde0e89dc004",
+      "lines": 397,
+      "operations": [],
+      "reviewLines": [
+        356
+      ]
+    },
+    "illustrator-scripts/design.jsx": {
+      "bytes": 5376,
+      "sha256": "a11b51f953dad9327c1ff44fea4c21216174557a46dc0fb01b3fa4bbf3972fe2",
+      "lines": 112,
+      "operations": [
+        "execute_plan",
+        "update_elements"
+      ],
+      "reviewLines": [
+        103
+      ]
+    },
+    "illustrator-scripts/document.jsx": {
+      "bytes": 17102,
+      "sha256": "ca767e2c6002597e61dbd1f763982ee772b1c40b571b1e6fea9b7c13d46bdf07",
+      "lines": 371,
+      "operations": [
+        "status",
+        "create_document",
+        "open_document",
+        "close_document",
+        "save_document",
+        "save_document_as",
+        "save_file",
+        "open_file",
+        "save_copy",
+        "revert_document",
+        "save_all_documents",
+        "close_all_documents",
+        "list_recent_files",
+        "inspect_document",
+        "get_artboards",
+        "create_artboard",
+        "resize_artboard",
+        "set_document_color_mode",
+        "set_document_units",
+        "place_image",
+        "inspect_assets",
+        "embed_images"
+      ],
+      "reviewLines": [
+        70,
+        76,
+        85,
+        96,
+        110,
+        128,
+        182,
+        184,
+        187,
+        199,
+        204,
+        210,
+        217,
+        236,
+        312,
+        322
+      ]
+    },
+    "illustrator-scripts/export.jsx": {
+      "bytes": 6204,
+      "sha256": "df257f70af8aeec41f14e3dcb01103f1d447f1ab6eef8704e8a2d5818c042b17",
+      "lines": 124,
+      "operations": [
+        "export_png",
+        "export_jpg",
+        "export_svg",
+        "export_pdf",
+        "export_eps"
+      ],
+      "reviewLines": [
+        65,
+        96,
+        99
+      ]
+    },
+    "illustrator-scripts/extended.jsx": {
+      "bytes": 22989,
+      "sha256": "c5e244f319d61973dc0626dc422d7e7cfc281a3e12a0572f31b7227c89da452e",
+      "lines": 529,
+      "operations": [
+        "offset_path",
+        "outline_stroke",
+        "expand_objects",
+        "create_blend",
+        "release_blend",
+        "release_clipping_mask",
+        "release_compound_path",
+        "create_text_style",
+        "apply_text_style",
+        "list_styles",
+        "apply_graphic_style",
+        "apply_brush",
+        "create_spot_color",
+        "create_swatch_group",
+        "list_swatches",
+        "place_symbol",
+        "create_area_text",
+        "thread_text_frames",
+        "set_text_columns",
+        "set_text_attributes",
+        "find_replace_text",
+        "run_action",
+        "fit_artboard_to_artwork",
+        "bind_variable",
+        "list_variables",
+        "capture_dataset",
+        "apply_dataset",
+        "print_document"
+      ],
+      "reviewLines": [
+        21,
+        97
+      ]
+    },
+    "illustrator-scripts/layers.jsx": {
+      "bytes": 2504,
+      "sha256": "2856ea38f9d64981dee4793194eda50e70f79c41e926d6596ff35bcd3f4ece16",
+      "lines": 64,
+      "operations": [
+        "inspect_layers",
+        "create_layer",
+        "delete_layer",
+        "update_layer",
+        "move_object_to_layer",
+        "reorder_layers"
+      ],
+      "reviewLines": [
+        33
+      ]
+    },
+    "illustrator-scripts/objects.jsx": {
+      "bytes": 13488,
+      "sha256": "059aa5a2719037c1449e2f384d73d4fa9de6044459b0102ab4606d65b06a7963",
+      "lines": 330,
+      "operations": [
+        "select_objects",
+        "inspect_selection",
+        "transform_objects",
+        "duplicate_object",
+        "delete_object",
+        "group_objects",
+        "ungroup_objects",
+        "set_properties",
+        "set_z_order",
+        "set_appearance",
+        "apply_effect",
+        "create_swatches",
+        "align_objects",
+        "distribute_objects",
+        "arrange_objects",
+        "center_on_artboard",
+        "calculate_object_bounds",
+        "create_guides",
+        "create_grid"
+      ],
+      "reviewLines": [
+        103,
+        128
+      ]
+    },
+    "illustrator-scripts/production.jsx": {
+      "bytes": 15311,
+      "sha256": "29dfb8d0fadffbd0f20204d4af67cad036b01bc093341253049b9259f3b2e473",
+      "lines": 290,
+      "operations": [
+        "shear_objects",
+        "select_all",
+        "get_object_properties",
+        "duplicate_layer",
+        "create_sublayer",
+        "get_document_settings",
+        "set_raster_effects_resolution",
+        "export_tiff",
+        "export_selection",
+        "export_print_pdf",
+        "preflight_document",
+        "cleanup_document"
+      ],
+      "reviewLines": [
+        19,
+        155,
+        286,
+        287
+      ]
+    },
+    "illustrator-scripts/run-jsx.applescript": {
+      "bytes": 2288,
+      "sha256": "fae3da6b59e311a98af6b388f83d98ee13fdf2b655d1f488f7e1ea53222daba3",
+      "lines": 61,
+      "reviewLines": []
+    },
+    "illustrator-scripts/run-jsx.ps1": {
+      "bytes": 1786,
+      "sha256": "15d57f55cb447dcd4dc4dc336c091cb48705b00ff987039a9112a0f52eea5b5f",
+      "lines": 43,
+      "reviewLines": []
+    },
+    "illustrator-scripts/shapes.jsx": {
+      "bytes": 6017,
+      "sha256": "28a92ca1860f19bd0d6012c5b817d2aeaaced230f7d78e7d29db19b923a801e6",
+      "lines": 158,
+      "operations": [
+        "draw_rectangle",
+        "draw_ellipse",
+        "draw_polygon",
+        "draw_star",
+        "draw_line",
+        "draw_pen_path",
+        "create_compound_path",
+        "create_clipping_mask",
+        "create_symbol",
+        "create_pattern"
+      ],
+      "reviewLines": [
+        118,
+        153
+      ]
+    },
+    "illustrator-scripts/typography.jsx": {
+      "bytes": 7299,
+      "sha256": "23bbe00441ee13c26c9cb98501ed7d1f4fb28b28a0e69690b34010c382b7b47e",
+      "lines": 188,
+      "operations": [
+        "add_text",
+        "style_text",
+        "edit_text",
+        "create_text_on_path",
+        "convert_text_to_outlines",
+        "inspect_fonts",
+        "check_fonts"
+      ],
+      "reviewLines": []
+    },
+    "installers/macos/install.sh": {
+      "bytes": 12574,
+      "sha256": "2b77bf967fd5346717d7f9c3d7ceefd46e72a0633d57ebd01ce29abd812f5a30",
+      "lines": 233,
+      "reviewLines": [
+        62,
+        113,
+        121,
+        170,
+        195,
+        198
+      ]
+    },
+    "installers/windows/install.ps1": {
+      "bytes": 15591,
+      "sha256": "c03cdfa6714a372668345e5109ca1c4c93aed6ecdc225bf9475fd4189fad303b",
+      "lines": 264,
+      "reviewLines": [
+        216,
+        226,
+        263
+      ]
+    },
+    "logs/.gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package.json": {
+      "bytes": 1691,
+      "sha256": "d3e65601da209378b79e9d7fe13bf3b18c5cda80573adae785c28c263762372c"
+    },
+    "pnpm-lock.yaml": {
+      "bytes": 95526,
+      "sha256": "7d642a6f8a76596407d57a53c5422fdd6b42ed4a957e396c31791cf61491f433"
+    },
+    "scripts/build.ps1": {
+      "bytes": 421,
+      "sha256": "4a990d9ebee70689ce7a6eb8b8cf63449b7d8897f6322868cd83cd1c4ecd6ebb",
+      "lines": 9,
+      "reviewLines": []
+    },
+    "scripts/check-deps.ps1": {
+      "bytes": 1028,
+      "sha256": "9962a65c1a321bc62ef36a453d5310ec575cb5f8d7d6f4040e32780c43fc125c",
+      "lines": 19,
+      "reviewLines": []
+    },
+    "scripts/common.ps1": {
+      "bytes": 1740,
+      "sha256": "d485515f3aaf419b3677e5c11753e95d597b1989a63007f945f464772bb998e9",
+      "lines": 39,
+      "reviewLines": []
+    },
+    "scripts/diagnostics.ps1": {
+      "bytes": 2311,
+      "sha256": "c3598c16ca07cf395612b34ea5ae2d23c6950ed9e81bc520aadbe51547386f1d",
+      "lines": 36,
+      "reviewLines": []
+    },
+    "scripts/diagnostics.sh": {
+      "bytes": 2124,
+      "sha256": "6ba88a8fac54082bc8a98ef59f31c0372ff87e70fa06235ae0891a64ca010210",
+      "lines": 69,
+      "reviewLines": [
+        51,
+        66
+      ]
+    },
+    "scripts/gen-docs.mjs": {
+      "bytes": 1990,
+      "sha256": "85faa7e75d6c4aa49e4e5c011169a00f4042e4cb0c747b2c9c0f5a610ff13fd0",
+      "lines": 27,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "../dist/config/index.js",
+        "../dist/server.js",
+        "../dist/illustrator/bridge/mock-adapter.js",
+        "../dist/design-engine/templates/library.js"
+      ],
+      "reviewLines": [
+        24,
+        25,
+        27
+      ]
+    },
+    "scripts/install.ps1": {
+      "bytes": 2286,
+      "sha256": "3c2a8e428f980a41a4ba1727cbeef3c63103ca36e123399235c70709250c4e2b",
+      "lines": 50,
+      "reviewLines": []
+    },
+    "scripts/install.sh": {
+      "bytes": 1850,
+      "sha256": "c25a3feab19fc6c58be47501dac46d77e7887173e8f48167809117592e50743a",
+      "lines": 55,
+      "reviewLines": [
+        49
+      ]
+    },
+    "scripts/integration-test.ps1": {
+      "bytes": 687,
+      "sha256": "e897981e8a70580b2d70825fe18a0d521e8313e27176164e99d0ab241830d54c",
+      "lines": 14,
+      "reviewLines": []
+    },
+    "scripts/launch.ps1": {
+      "bytes": 775,
+      "sha256": "94a609cc44b912c2805ed328e3f747f145e73e10650c7ab75e8ebe77691f971b",
+      "lines": 15,
+      "reviewLines": []
+    },
+    "scripts/new-token.ps1": {
+      "bytes": 273,
+      "sha256": "d4b91ee7a8d40472c0ee15cc72be68b045d2735f5c35485213054364132d84d8",
+      "lines": 4,
+      "reviewLines": []
+    },
+    "scripts/pack-release.mjs": {
+      "bytes": 2679,
+      "sha256": "615625be15e1901273c2091d3dc1d5a7e0d61aaf5de10b7a1c6e3ba52812b233",
+      "lines": 59,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:path"
+      ],
+      "reviewLines": [
+        32,
+        41,
+        43,
+        46,
+        55,
+        58
+      ]
+    },
+    "scripts/smoke-install.mjs": {
+      "bytes": 1503,
+      "sha256": "67db02b4055fc8b719b58f49339bf4833a4c7c3880c4d298203255d841c050ff",
+      "lines": 32,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/client/stdio.js"
+      ],
+      "reviewLines": [
+        26
+      ]
+    },
+    "scripts/test-bridge.ps1": {
+      "bytes": 1483,
+      "sha256": "4d665643614bef3e489224eb1608f2735b0915ba9b24adbdb7879a653bc87c81",
+      "lines": 28,
+      "reviewLines": [
+        21
+      ]
+    },
+    "scripts/test-bridge.sh": {
+      "bytes": 899,
+      "sha256": "fa8ec0784e8865e5361ef7bc7299de41652761b9bdc5a3d309359a49f9318e3b",
+      "lines": 26,
+      "reviewLines": [
+        9,
+        20
+      ]
+    },
+    "site/.gitignore": {
+      "bytes": 121,
+      "sha256": "b71644865819b7d4545cd72f7ecd9ac0ec38afb799e574c0add85ac2f8e27506"
+    },
+    "site/Dockerfile": {
+      "bytes": 1231,
+      "sha256": "524258fb2c203e59f01a1fc0e49de81da38f6bc17e6c92e9a5c6c889aed4b8fc"
+    },
+    "site/Dockerfile.dev": {
+      "bytes": 615,
+      "sha256": "290865d1f073fb2d50715768160971deb58b44c46625b2ac14206f27af1f61b0"
+    },
+    "site/astro.config.mjs": {
+      "bytes": 2009,
+      "sha256": "4c5794a143c861dda45716c2ad9f08e1edc28273bca35499d8d092b6c53bfde5",
+      "lines": 51,
+      "parseErrors": 0,
+      "definitions": [
+        "rewriteDocLinks"
+      ],
+      "imports": [
+        "node:url",
+        "astro/config"
+      ],
+      "reviewLines": []
+    },
+    "site/docker-compose.dev.yml": {
+      "bytes": 805,
+      "sha256": "48e11ad08f035849b8cdf8e27724dffc169182cfe3f988fec7ff7db96515fec8"
+    },
+    "site/docker-compose.yml": {
+      "bytes": 525,
+      "sha256": "4cc4e5a9409febc8f7b903f6b60ae062e525654fd0d61b893cb3a0fc267d5412"
+    },
+    "site/nginx.conf": {
+      "bytes": 1097,
+      "sha256": "4f2a246fac7d5540726b2fb45ab51cd0c72e948c7a92b6822a66387500412b36"
+    },
+    "site/package.json": {
+      "bytes": 522,
+      "sha256": "1be128cf7c645d89e85302787a0135484e88eb4eaff8db4153baa408de7ee95f"
+    },
+    "site/pnpm-lock.yaml": {
+      "bytes": 123945,
+      "sha256": "ad6b4564913396dbcd1be6352548bdf9e6a9b2cc28b9887fec813a3593819d25"
+    },
+    "site/public/.nojekyll": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "site/public/favicon.svg": {
+      "bytes": 218,
+      "sha256": "dca802afc43fd14452c2828fe10547f16f0df757345a7454a38719d0994e8e33"
+    },
+    "site/scripts/sync-public.mjs": {
+      "bytes": 649,
+      "sha256": "12971310c2f85d14bf59baf007a6c6021433827da0e355d1cdeb79724a107c85",
+      "lines": 11,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "reviewLines": []
+    },
+    "site/src/components/DocsNav.astro": {
+      "bytes": 461,
+      "sha256": "3aab4643f9dc813dec764b7b432074105eb3b7cca31a161ca69bf98844952fbe"
+    },
+    "site/src/layouts/Layout.astro": {
+      "bytes": 1836,
+      "sha256": "76b7ccd46eb47c6817175957e7eb48470f3818d37e4199c6037d96f7512cb341"
+    },
+    "site/src/lib/docs.ts": {
+      "bytes": 2262,
+      "sha256": "2d2b183e336d37d06e4a27ca0dea8927e8997a53eb81a515def50486555ba8c2",
+      "lines": 57,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "astro",
+        "../../../package.json"
+      ],
+      "reviewLines": []
+    },
+    "site/src/pages/404.astro": {
+      "bytes": 411,
+      "sha256": "57fda11cdebe35c85417ee27e13d3ca01e34ec864c823cec92ad7e3b95efcdd2"
+    },
+    "site/src/pages/docs/[slug].astro": {
+      "bytes": 639,
+      "sha256": "1b0b670276e21445351a23273d1dab288a6afbb08d44f32429cd27e7aed9465f"
+    },
+    "site/src/pages/docs/index.astro": {
+      "bytes": 555,
+      "sha256": "75eae68cf9c70a315f9afd9e8b47c1fd39003b3f212e922afafdea61e0b2ee3c"
+    },
+    "site/src/pages/index.astro": {
+      "bytes": 4400,
+      "sha256": "5386638b15ad502401e2dea65e31d7765514485b7fc778a6c2409dbed3da6daa"
+    },
+    "site/src/styles/site.css": {
+      "bytes": 6729,
+      "sha256": "4bc1d8d02e8f79f232dc5b83f2ac55c554d9b0ba8e161c504d0f761bafce2fab"
+    },
+    "site/tsconfig.json": {
+      "bytes": 109,
+      "sha256": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9"
+    },
+    "src/config/index.ts": {
+      "bytes": 4219,
+      "sha256": "1e436d072859c4e616fc7e2ecd6e3482d7e70eb87ace457458654efe9f1edbb2",
+      "lines": 96,
+      "parseErrors": 0,
+      "definitions": [
+        "loadDotEnv",
+        "isLoopback",
+        "loadConfig"
+      ],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:url",
+        "node:util",
+        "zod"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/color/palettes.ts": {
+      "bytes": 8092,
+      "sha256": "f46b0436e3320a53282af07e140754beea120081be98644524f861888176a6de",
+      "lines": 117,
+      "parseErrors": 0,
+      "definitions": [
+        "harmonize",
+        "withSaturation",
+        "readableText",
+        "generatePalette",
+        "colorsInText",
+        "paletteFromBrief"
+      ],
+      "imports": [
+        "../../utils/colors.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/compiler.ts": {
+      "bytes": 9117,
+      "sha256": "3715890d156067714814936f482b71717b2eeab75549f1ff14277cf93ab2ac67",
+      "lines": 174,
+      "parseErrors": 0,
+      "definitions": [
+        "jsxColor",
+        "PlanCompiler",
+        "compilePlan"
+      ],
+      "imports": [
+        "../schemas/design-plan.js",
+        "../utils/colors.js",
+        "../utils/errors.js",
+        "../utils/units.js",
+        "./validator/validate.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/composition/analyzer.ts": {
+      "bytes": 10919,
+      "sha256": "48b7739fdfee378f32029fd58b2deb4ed3b74610039d1f2c2dfa3dc23a7a458e",
+      "lines": 190,
+      "parseErrors": 0,
+      "definitions": [
+        "center",
+        "contains",
+        "intersects",
+        "analyzeComposition"
+      ],
+      "imports": [
+        "../../utils/colors.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/design-system-store.ts": {
+      "bytes": 3629,
+      "sha256": "b19df56895fcc41687d566914da274db982a6244ecf2f3ee7c082c3c0550bb27",
+      "lines": 75,
+      "parseErrors": 0,
+      "definitions": [
+        "DesignSystemStore"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "zod",
+        "../utils/colors.js",
+        "../utils/errors.js"
+      ],
+      "reviewLines": [
+        54
+      ]
+    },
+    "src/design-engine/knowledge/knowledge.ts": {
+      "bytes": 11965,
+      "sha256": "1e243c8b37f3a9c6fd85eb5a84f8143fd186f69e9c4238592f1a931b99365f88",
+      "lines": 226,
+      "parseErrors": 0,
+      "definitions": [
+        "parseCsv",
+        "rows",
+        "stem",
+        "tokens",
+        "productTokens",
+        "index",
+        "score",
+        "search",
+        "clean",
+        "paletteFromRow",
+        "fontList",
+        "recommendDesignSystem"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "../../config/index.js",
+        "../../utils/colors.js",
+        "../color/palettes.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/plan-store.ts": {
+      "bytes": 4099,
+      "sha256": "d3ee283dabc6c32c60c9bba9b5ce5db00adcdcd3cb7b0b69dfbe928390f16bda",
+      "lines": 95,
+      "parseErrors": 0,
+      "definitions": [
+        "PlanStore",
+        "diffPlans"
+      ],
+      "imports": [
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "../schemas/design-plan.js",
+        "../utils/errors.js"
+      ],
+      "reviewLines": [
+        29,
+        37
+      ]
+    },
+    "src/design-engine/planner/planner.ts": {
+      "bytes": 14603,
+      "sha256": "117e2fc49549cda305a3f322ce89ca1db2eeefabe6ad886243380ac873dc1b77",
+      "lines": 248,
+      "parseErrors": 0,
+      "definitions": [
+        "firstMatch",
+        "parseSize",
+        "analyzeBrief",
+        "titleCase",
+        "defaultCopy",
+        "pickUiTemplate",
+        "planDesign",
+        "planVariations"
+      ],
+      "imports": [
+        "../../schemas/design-plan.js",
+        "../../utils/errors.js",
+        "../../utils/units.js",
+        "../color/palettes.js",
+        "../templates/helpers.js",
+        "../templates/library.js",
+        "../knowledge/knowledge.js",
+        "../typography/type-systems.js",
+        "../validator/validate.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/revision.ts": {
+      "bytes": 9142,
+      "sha256": "b1777abc29b277c24a697b5dfc6af5e0e83be4d177dee7124b46e1c176525cf1",
+      "lines": 165,
+      "parseErrors": 0,
+      "definitions": [
+        "findElement",
+        "colorWord",
+        "parseInstructions",
+        "revisePlan",
+        "revisionOps"
+      ],
+      "imports": [
+        "../schemas/design-plan.js",
+        "../utils/errors.js",
+        "./color/palettes.js",
+        "./compiler.js",
+        "./plan-store.js",
+        "./validator/validate.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/templates/helpers.ts": {
+      "bytes": 4004,
+      "sha256": "c02f150c33dcaa903415ed2f7712e3c0b62ce75234fd05313e1d4bed80c9c481",
+      "lines": 74,
+      "parseErrors": 0,
+      "definitions": [
+        "heading",
+        "imageOrPlaceholder"
+      ],
+      "imports": [
+        "../../schemas/design-plan.js",
+        "../color/palettes.js",
+        "../typography/type-systems.js",
+        "../../utils/units.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/templates/library.ts": {
+      "bytes": 38285,
+      "sha256": "7c10653c6a53933817231c4b480c7466dc3952a41ce3e569cd294ac85fb9a190",
+      "lines": 507,
+      "parseErrors": 0,
+      "definitions": [
+        "getTemplate"
+      ],
+      "imports": [
+        "./ui.js",
+        "./helpers.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/templates/ui.ts": {
+      "bytes": 17519,
+      "sha256": "9ba2189757741370b98c715c76dec81ed503228bf36a1c559e0869bcf324f603",
+      "lines": 246,
+      "parseErrors": 0,
+      "definitions": [
+        "base",
+        "items"
+      ],
+      "imports": [
+        "../ui/tokens.js",
+        "../../utils/units.js",
+        "./helpers.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/typography/type-systems.ts": {
+      "bytes": 6012,
+      "sha256": "8a1d72cbe16e208db2e32d37021a2772ce088280a6fcd7ecbd6934538b6b0b6a",
+      "lines": 44,
+      "parseErrors": 0,
+      "definitions": [
+        "typeScale"
+      ],
+      "imports": [],
+      "reviewLines": []
+    },
+    "src/design-engine/ui/components.ts": {
+      "bytes": 20031,
+      "sha256": "52ff1be61dd441e26efda434db33909713603d7defeffeae5a6a763c1a6a0a34",
+      "lines": 296,
+      "parseErrors": 0,
+      "definitions": [
+        "icon",
+        "initialsOf",
+        "placeholder",
+        "expandComponent",
+        "componentCatalog"
+      ],
+      "imports": [
+        "../../schemas/design-plan.js",
+        "../../utils/errors.js",
+        "./layout.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/ui/layout.ts": {
+      "bytes": 24424,
+      "sha256": "6b105d3db7de44b0566e470a690ccd04fecf336f71a5183dddd68e84bdbb7361",
+      "lines": 458,
+      "parseErrors": 0,
+      "definitions": [
+        "AutoLayoutEngine",
+        "expandAutoLayout",
+        "expandAutoLayoutWithWarnings",
+        "withUiRoles"
+      ],
+      "imports": [
+        "zod",
+        "../../schemas/design-plan.js",
+        "../../utils/errors.js",
+        "../../utils/colors.js",
+        "../../utils/units.js",
+        "./components.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/ui/naming.ts": {
+      "bytes": 5686,
+      "sha256": "b79405c8c5dda943f5da2eecfe1a501028bf09d9f80c82050aeac36a5dd28bf6",
+      "lines": 98,
+      "parseErrors": 0,
+      "definitions": [
+        "isGenericName",
+        "inside",
+        "snippet",
+        "suggestLayerNames"
+      ],
+      "imports": [
+        "../composition/analyzer.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/ui/tokens.ts": {
+      "bytes": 1171,
+      "sha256": "695992d4e70127b332efdc20a55a8ef5827a12c0e2cf8a6386b69c370ae98756",
+      "lines": 27,
+      "parseErrors": 0,
+      "definitions": [
+        "tokensFor"
+      ],
+      "imports": [
+        "../../schemas/design-plan.js"
+      ],
+      "reviewLines": []
+    },
+    "src/design-engine/validator/validate.ts": {
+      "bytes": 7258,
+      "sha256": "877328661786fed0a092248f2bb84f6426a408b6230e79c270eca9871841869a",
+      "lines": 161,
+      "parseErrors": 0,
+      "definitions": [
+        "resolveColor",
+        "colorRefsOf",
+        "approxBox",
+        "zodIssues",
+        "validatePlan"
+      ],
+      "imports": [
+        "zod",
+        "../../schemas/design-plan.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "../ui/layout.js"
+      ],
+      "reviewLines": []
+    },
+    "src/illustrator/bridge/applescript-adapter.ts": {
+      "bytes": 2782,
+      "sha256": "ae01634fece6dd5caf3d402e148763abf40daba35caabf561435cf0c12cb3b23",
+      "lines": 64,
+      "parseErrors": 0,
+      "definitions": [
+        "AppleScriptAdapter"
+      ],
+      "imports": [
+        "node:child_process",
+        "node:fs",
+        "node:fs/promises",
+        "node:path",
+        "../../utils/errors.js",
+        "../../utils/logger.js",
+        "./detect.js",
+        "./script-builder.js",
+        "./types.js"
+      ],
+      "reviewLines": [
+        35
+      ]
+    },
+    "src/illustrator/bridge/bridge.ts": {
+      "bytes": 5494,
+      "sha256": "85c4f6390274ace4a82963d061f2e212c8f5879200a5bdd77d8912f4a3a52bff",
+      "lines": 121,
+      "parseErrors": 0,
+      "definitions": [
+        "IllustratorBridge",
+        "withTimeout",
+        "parseEnvelope"
+      ],
+      "imports": [
+        "node:async_hooks",
+        "node:crypto",
+        "node:fs",
+        "node:os",
+        "node:path",
+        "../../utils/errors.js",
+        "../../utils/logger.js",
+        "./queue.js",
+        "./script-builder.js",
+        "./types.js"
+      ],
+      "reviewLines": [
+        18,
+        92
+      ]
+    },
+    "src/illustrator/bridge/com-adapter.ts": {
+      "bytes": 2967,
+      "sha256": "c999e024bc3a5f5a8c3033387f40ca5dca62972d7982530827e2ebed8bf03007",
+      "lines": 67,
+      "parseErrors": 0,
+      "definitions": [
+        "ComAdapter"
+      ],
+      "imports": [
+        "node:child_process",
+        "node:fs",
+        "node:fs/promises",
+        "node:path",
+        "../../utils/errors.js",
+        "../../utils/logger.js",
+        "./detect.js",
+        "./script-builder.js",
+        "./types.js"
+      ],
+      "reviewLines": [
+        38
+      ]
+    },
+    "src/illustrator/bridge/detect.ts": {
+      "bytes": 5738,
+      "sha256": "2433380d2d52553ca5649fb5af80179a985886039b47a9a4f9adc2dacfc700ae",
+      "lines": 150,
+      "parseErrors": 0,
+      "definitions": [
+        "versionLabel",
+        "findWindowsInstalls",
+        "findMacInstalls",
+        "findInstalls",
+        "comRegistration",
+        "isIllustratorRunning",
+        "detectIllustrator"
+      ],
+      "imports": [
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:util",
+        "./types.js"
+      ],
+      "reviewLines": []
+    },
+    "src/illustrator/bridge/mock-adapter.ts": {
+      "bytes": 6429,
+      "sha256": "977818e2c6ccda7ddcbd9cf4aa2c538ba67b8470949c842982924a107d4dca1d",
+      "lines": 143,
+      "parseErrors": 0,
+      "definitions": [
+        "MockAdapter"
+      ],
+      "imports": [
+        "./types.js"
+      ],
+      "reviewLines": []
+    },
+    "src/illustrator/bridge/queue.ts": {
+      "bytes": 903,
+      "sha256": "eed2cf7d16a5ee13bbf6cf3e4d29e7648bc4fcbdde9a87ae41e5ff02a22b4931",
+      "lines": 31,
+      "parseErrors": 0,
+      "definitions": [
+        "OperationQueue"
+      ],
+      "imports": [
+        "../../utils/errors.js"
+      ],
+      "reviewLines": []
+    },
+    "src/illustrator/bridge/script-builder.ts": {
+      "bytes": 3980,
+      "sha256": "6eef3befdd700e8af9def6299d0843d8216fe6137b6eb260f68fc0910b087090",
+      "lines": 56,
+      "parseErrors": 0,
+      "definitions": [
+        "loadScriptLibrary",
+        "toJsxLiteral",
+        "buildScript"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "../../config/index.js"
+      ],
+      "reviewLines": [
+        13
+      ]
+    },
+    "src/illustrator/bridge/types.ts": {
+      "bytes": 1741,
+      "sha256": "a45cdd272a44843a2fec1dd836518e848b2f7eade6fb2512e7fc2bac76fbad9c",
+      "lines": 58,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [],
+      "reviewLines": []
+    },
+    "src/index.ts": {
+      "bytes": 2145,
+      "sha256": "23b02ad0a243f223ee9dcd7d2e50d149ffadb570c60f45b15d27a6fdaa5422f7",
+      "lines": 52,
+      "parseErrors": 0,
+      "definitions": [
+        "main"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/stdio.js",
+        "./config/index.js",
+        "./server.js",
+        "./transport/http.js",
+        "./utils/logger.js"
+      ],
+      "reviewLines": [
+        24,
+        28
+      ]
+    },
+    "src/jobs/job-manager.ts": {
+      "bytes": 4817,
+      "sha256": "fb1c1098d3d3200843db85fe15af0f9a06a469ec46d5dee321a3f19eb5cf42a9",
+      "lines": 125,
+      "parseErrors": 0,
+      "definitions": [
+        "JobManager"
+      ],
+      "imports": [
+        "node:crypto",
+        "../utils/errors.js",
+        "../utils/logger.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/prompts/index.ts": {
+      "bytes": 18705,
+      "sha256": "0f2ee72c840ef1cdfca064d08f763fc038b8a198eb8f7a378372ff89d1d814d2",
+      "lines": 257,
+      "parseErrors": 0,
+      "definitions": [
+        "registerPrompts"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/resources/index.ts": {
+      "bytes": 6888,
+      "sha256": "5289604b082a18455442ad24d5197eb3bb2ddb3a228445e8ebd0776707c82c2e",
+      "lines": 92,
+      "parseErrors": 0,
+      "definitions": [
+        "live",
+        "registerLiveResources",
+        "registerResources"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "../../utils/zod-json.js",
+        "../../schemas/design-plan.js",
+        "../../design-engine/color/palettes.js",
+        "../../design-engine/typography/type-systems.js",
+        "../../design-engine/templates/library.js",
+        "../tools/common.js",
+        "../../utils/errors.js",
+        "../../server.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/advanced.ts": {
+      "bytes": 15523,
+      "sha256": "d472a9d117ea7b94ae7fc12cd51ad0e1e1387a3ee47a7fbfebaa31919a82bd2a",
+      "lines": 306,
+      "parseErrors": 0,
+      "definitions": [
+        "typographyIssues",
+        "rolesToRules",
+        "registerAdvancedTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../design-engine/compiler.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "./assets.js",
+        "./common.js",
+        "../../design-engine/design-system-store.js"
+      ],
+      "reviewLines": [
+        264
+      ]
+    },
+    "src/mcp/tools/appearance.ts": {
+      "bytes": 7545,
+      "sha256": "b745101faa6adf373d45d53e619ac0f9b60adf29ccfc30fb8069578beb2c1a9b",
+      "lines": 131,
+      "parseErrors": 0,
+      "definitions": [
+        "registerAppearanceTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../design-engine/compiler.js",
+        "../../design-engine/color/palettes.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "../../schemas/design-plan.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/assets.ts": {
+      "bytes": 2238,
+      "sha256": "b459d03db9a7cd199033a15234d716c41663b00af972e27647058107b1663d04",
+      "lines": 43,
+      "parseErrors": 0,
+      "definitions": [
+        "registerAssetTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/common.ts": {
+      "bytes": 9141,
+      "sha256": "4e565fe8886f109e2869bd461e67a998775628b9951c5857f4cb4b3cb13c3925",
+      "lines": 190,
+      "parseErrors": 0,
+      "definitions": [
+        "toCallResult",
+        "defineTool",
+        "op",
+        "color",
+        "fill",
+        "stroke",
+        "P",
+        "requireConfirm"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "@modelcontextprotocol/sdk/types.js",
+        "zod",
+        "../../config/index.js",
+        "../../design-engine/compiler.js",
+        "../../design-engine/plan-store.js",
+        "../../jobs/job-manager.js",
+        "../../illustrator/bridge/bridge.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "../../utils/logger.js",
+        "../../utils/paths.js",
+        "../../utils/units.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/design.ts": {
+      "bytes": 23799,
+      "sha256": "df626cba9ac912f3cdfff8145311f59d14e04ed9312d26f88b17c8a2d47c1cbf",
+      "lines": 361,
+      "parseErrors": 0,
+      "definitions": [
+        "preflight",
+        "executePlan",
+        "toPlanOptions",
+        "briefTool",
+        "inspectAndAnalyze",
+        "registerDesignTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../design-engine/compiler.js",
+        "../../design-engine/composition/analyzer.js",
+        "../../design-engine/plan-store.js",
+        "../../design-engine/planner/planner.js",
+        "../../design-engine/revision.js",
+        "../../design-engine/templates/library.js",
+        "../../design-engine/validator/validate.js",
+        "../../schemas/design-plan.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "../../utils/units.js",
+        "./assets.js",
+        "./common.js",
+        "./export.js"
+      ],
+      "reviewLines": [
+        80,
+        128,
+        245,
+        348
+      ]
+    },
+    "src/mcp/tools/document.ts": {
+      "bytes": 14808,
+      "sha256": "786cbf563e5ed7a926989e153cd01e31cb0bdd6ed4ecbdbecf77bc974e3ae6f6",
+      "lines": 270,
+      "parseErrors": 0,
+      "definitions": [
+        "registerDocumentTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "node:path",
+        "zod",
+        "../../utils/units.js",
+        "../../utils/errors.js",
+        "./common.js"
+      ],
+      "reviewLines": [
+        75,
+        81,
+        153,
+        157,
+        172,
+        178
+      ]
+    },
+    "src/mcp/tools/export.ts": {
+      "bytes": 7283,
+      "sha256": "976ace517eda01ec5522c88016cdb8b27ba03780cacd8fb7e307bff880c017ec",
+      "lines": 120,
+      "parseErrors": 0,
+      "definitions": [
+        "exportPreview",
+        "registerExportTools"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../utils/errors.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/extended.ts": {
+      "bytes": 20387,
+      "sha256": "115bb7bab3c936f24bc8d88c7250091069722d3cd56dc580cf0b802ec748d4c7",
+      "lines": 383,
+      "parseErrors": 0,
+      "definitions": [
+        "registerExtendedTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "node:path",
+        "zod",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/jobs.ts": {
+      "bytes": 2357,
+      "sha256": "f4eacb5b23c06a12fbc52e42f8683ab3b2579848c6563c1a31d897d9da3b4399",
+      "lines": 47,
+      "parseErrors": 0,
+      "definitions": [
+        "jobOutput",
+        "registerJobTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../jobs/job-manager.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/layers.ts": {
+      "bytes": 3206,
+      "sha256": "32aa18927b910f422e561c80e3cba9a2bb597658b25b8073d0d2c26cc2cfb9ba",
+      "lines": 82,
+      "parseErrors": 0,
+      "definitions": [
+        "registerLayerTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/layout.ts": {
+      "bytes": 10230,
+      "sha256": "d782dd9d5eeb3c996143835e29787dbf590913afe3f289dfb2e53b4a574e3505",
+      "lines": 160,
+      "parseErrors": 0,
+      "definitions": [
+        "gridGuides",
+        "registerLayoutTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../design-engine/composition/analyzer.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/objects.ts": {
+      "bytes": 6744,
+      "sha256": "179a52df5600eee76c099d731ec4a47c73caca955ddb1cd2152a571821ea96f1",
+      "lines": 140,
+      "parseErrors": 0,
+      "definitions": [
+        "registerObjectTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/production.ts": {
+      "bytes": 18283,
+      "sha256": "283eaa0a85422bd2632d32c812c00b4cf7c8983ef8e460122e86e6a991748b7d",
+      "lines": 293,
+      "parseErrors": 0,
+      "definitions": [
+        "arcPoints",
+        "trianglePoints",
+        "spiralPoints",
+        "registerProductionTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../utils/errors.js",
+        "./common.js",
+        "./vector.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/typography.ts": {
+      "bytes": 6135,
+      "sha256": "efb8a8f8fbfc3f0694a32b4c5214f00996845f6ee20e6705cb06730a972be4f5",
+      "lines": 95,
+      "parseErrors": 0,
+      "definitions": [
+        "registerTypographyTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../utils/errors.js",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/mcp/tools/ui.ts": {
+      "bytes": 13452,
+      "sha256": "4abca6c002df66f57c6413cbd2101452093eafa0ab5f8390f890b07c385b5d0b",
+      "lines": 183,
+      "parseErrors": 0,
+      "definitions": [
+        "paletteFor",
+        "registerUiTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "../../design-engine/color/palettes.js",
+        "../../design-engine/composition/analyzer.js",
+        "../../design-engine/planner/planner.js",
+        "../../design-engine/typography/type-systems.js",
+        "../../design-engine/knowledge/knowledge.js",
+        "../../design-engine/ui/components.js",
+        "../../design-engine/ui/layout.js",
+        "../../design-engine/ui/naming.js",
+        "../../design-engine/ui/tokens.js",
+        "../../design-engine/validator/validate.js",
+        "../../utils/colors.js",
+        "../../utils/errors.js",
+        "./common.js",
+        "./design.js"
+      ],
+      "reviewLines": [
+        146
+      ]
+    },
+    "src/mcp/tools/vector.ts": {
+      "bytes": 8453,
+      "sha256": "83a1caccadb023482089915ac25f08be495f60bd75b0d6001002e979c6d3182d",
+      "lines": 173,
+      "parseErrors": 0,
+      "definitions": [
+        "smoothPoints",
+        "registerVectorTools"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "zod",
+        "./common.js"
+      ],
+      "reviewLines": []
+    },
+    "src/schemas/design-plan.ts": {
+      "bytes": 9266,
+      "sha256": "c092354cc7f860ccf87e3ca085d87fa6997de363d705389d955f76227347b8d1",
+      "lines": 196,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "zod",
+        "../utils/colors.js",
+        "../utils/units.js"
+      ],
+      "reviewLines": []
+    },
+    "src/server.ts": {
+      "bytes": 4821,
+      "sha256": "e5b0094eea09d3cf28c000605ea16da5a88c786a21dc0f8eadf4c4b2811c5f4a",
+      "lines": 87,
+      "parseErrors": 0,
+      "definitions": [
+        "createAdapter",
+        "createContext",
+        "createServer"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "@modelcontextprotocol/sdk/server/mcp.js",
+        "./config/index.js",
+        "./design-engine/plan-store.js",
+        "./jobs/job-manager.js",
+        "./illustrator/bridge/applescript-adapter.js",
+        "./illustrator/bridge/bridge.js",
+        "./illustrator/bridge/com-adapter.js",
+        "./illustrator/bridge/mock-adapter.js",
+        "./illustrator/bridge/types.js",
+        "./mcp/prompts/index.js",
+        "./mcp/resources/index.js",
+        "./mcp/tools/advanced.js",
+        "./mcp/tools/appearance.js",
+        "./mcp/tools/assets.js",
+        "./mcp/tools/common.js",
+        "./mcp/tools/design.js",
+        "./mcp/tools/extended.js",
+        "./mcp/tools/document.js",
+        "./mcp/tools/export.js",
+        "./mcp/tools/jobs.js",
+        "./mcp/tools/production.js",
+        "./mcp/tools/layers.js",
+        "./mcp/tools/layout.js",
+        "./mcp/tools/objects.js",
+        "./mcp/tools/typography.js",
+        "./mcp/tools/ui.js",
+        "./mcp/tools/vector.js",
+        "./utils/paths.js"
+      ],
+      "reviewLines": []
+    },
+    "src/transport/http.ts": {
+      "bytes": 5065,
+      "sha256": "ff380c9f4599d282ae8addb162ba41bf64b06e915ffad68b0ffbe6dc5c640821",
+      "lines": 106,
+      "parseErrors": 0,
+      "definitions": [
+        "safeEqual",
+        "authorize",
+        "readJson",
+        "send",
+        "startHttp"
+      ],
+      "imports": [
+        "node:crypto",
+        "node:http",
+        "@modelcontextprotocol/sdk/server/streamableHttp.js",
+        "@modelcontextprotocol/sdk/types.js",
+        "../config/index.js",
+        "../mcp/tools/common.js",
+        "../server.js",
+        "../utils/logger.js"
+      ],
+      "reviewLines": []
+    },
+    "src/utils/colors.ts": {
+      "bytes": 3415,
+      "sha256": "16ba71e09832d5a63aea3181acaf6be4c7094ae5a948193b2e4f1a59c1ba6049",
+      "lines": 89,
+      "parseErrors": 0,
+      "definitions": [
+        "normalizeHex",
+        "hexToRgb",
+        "rgbToHex",
+        "rgbToCmyk",
+        "rgbToHsl",
+        "hslToRgb",
+        "relativeLuminance",
+        "contrastRatio",
+        "mixHex",
+        "shiftLightness",
+        "rotateHue"
+      ],
+      "imports": [
+        "zod"
+      ],
+      "reviewLines": []
+    },
+    "src/utils/errors.ts": {
+      "bytes": 994,
+      "sha256": "679b2afefa6590612dc21404b21ec3d65a894dded0fdb149cb52627e76ea8726",
+      "lines": 37,
+      "parseErrors": 0,
+      "definitions": [
+        "McpDesignError",
+        "toMcpError"
+      ],
+      "imports": [],
+      "reviewLines": []
+    },
+    "src/utils/logger.ts": {
+      "bytes": 1582,
+      "sha256": "3dcf456c17de63b3e93821dfbdd721d9a8487ace0b5213c8ddb6333645143c73",
+      "lines": 42,
+      "parseErrors": 0,
+      "definitions": [
+        "configureLogger",
+        "write"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "reviewLines": []
+    },
+    "src/utils/paths.ts": {
+      "bytes": 2537,
+      "sha256": "115a5cda83b6052c7b87e25e6fad65a8e2d0922df0e505772ec12ed12a3c0255",
+      "lines": 59,
+      "parseErrors": 0,
+      "definitions": [
+        "PathPolicy"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./errors.js"
+      ],
+      "reviewLines": []
+    },
+    "src/utils/units.ts": {
+      "bytes": 1709,
+      "sha256": "6ff885d6f296d812ec33128f6e8f3ae216550b1652f2c59f2a88fc90f1ca8858",
+      "lines": 55,
+      "parseErrors": 0,
+      "definitions": [
+        "toPoints",
+        "fromPoints",
+        "convert",
+        "round",
+        "toIllustratorPoint",
+        "fromIllustratorPoint"
+      ],
+      "imports": [
+        "zod"
+      ],
+      "reviewLines": []
+    },
+    "src/utils/zod-json.ts": {
+      "bytes": 2803,
+      "sha256": "50f9234ebb2062f284171451e90e941da8ce8346921767de3fe8eb2f085176d6",
+      "lines": 53,
+      "parseErrors": 0,
+      "definitions": [
+        "zodToJsonSchema"
+      ],
+      "imports": [
+        "zod"
+      ],
+      "reviewLines": []
+    },
+    "templates/catalog.json": {
+      "bytes": 7358,
+      "sha256": "6f34a12364bc0c6ad142f086ebcfc41943f6503a036ec6a61b9361176de23187"
+    },
+    "tests/e2e/advanced.mjs": {
+      "bytes": 11557,
+      "sha256": "edfc818ba664b28a404cf9907315d3bcb6d1404bc4fb405a1456cf5b398bbadd",
+      "lines": 142,
+      "parseErrors": 0,
+      "definitions": [
+        "step"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        122,
+        138,
+        139
+      ]
+    },
+    "tests/e2e/design.mjs": {
+      "bytes": 7205,
+      "sha256": "641c2257f024576e9d278e58f322bcc058c9461d2a4f2071e84ceaec4b5cc64c",
+      "lines": 92,
+      "parseErrors": 0,
+      "definitions": [
+        "must"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        18,
+        89,
+        92
+      ]
+    },
+    "tests/e2e/dump-schemas.mjs": {
+      "bytes": 805,
+      "sha256": "f82f47826a57a39f1a8b008e231beede18ce287e48082aad437a30f3b92a5772",
+      "lines": 12,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/client/stdio.js"
+      ],
+      "reviewLines": [
+        12
+      ]
+    },
+    "tests/e2e/extended.mjs": {
+      "bytes": 13705,
+      "sha256": "3657fe4964626b4d077f93e13a802d3511d18dcd5309a40a71e9d60f4d44d820",
+      "lines": 156,
+      "parseErrors": 0,
+      "definitions": [
+        "step"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        132,
+        141,
+        152,
+        153
+      ]
+    },
+    "tests/e2e/file-menu.mjs": {
+      "bytes": 6512,
+      "sha256": "8ebcc42d9e07595b95b5539f24f5e50ac6cdcf8bf84ccac713961b2bebfd7fe2",
+      "lines": 93,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        3,
+        18,
+        19,
+        55,
+        57,
+        71,
+        73,
+        81,
+        87,
+        89
+      ]
+    },
+    "tests/e2e/http.mjs": {
+      "bytes": 2763,
+      "sha256": "9f8689e4a86483efaf3d6b3d0520b43f0140dc69b0af4fbe22a22c74dda3ab9a",
+      "lines": 42,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/client/streamableHttp.js",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        13,
+        38
+      ]
+    },
+    "tests/e2e/jobs.mjs": {
+      "bytes": 5823,
+      "sha256": "b55d268b64d0516b066a21554041597128fa8a947787c34dcd6659cc0785fb8c",
+      "lines": 93,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        68,
+        77,
+        83,
+        88
+      ]
+    },
+    "tests/e2e/lib.mjs": {
+      "bytes": 1234,
+      "sha256": "38519b4cb52bceee89ab54174d7202988612797abf77d5cdc4489731e0be8801",
+      "lines": 22,
+      "parseErrors": 0,
+      "definitions": [
+        "connect"
+      ],
+      "imports": [
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/client/stdio.js",
+        "node:path"
+      ],
+      "reviewLines": []
+    },
+    "tests/e2e/production.mjs": {
+      "bytes": 8814,
+      "sha256": "ba7485527d56d13e10ec6044fc31e0287b30bb568b290ef5c123283b8afe5f12",
+      "lines": 109,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        17,
+        102,
+        105
+      ]
+    },
+    "tests/e2e/reconnect.mjs": {
+      "bytes": 1864,
+      "sha256": "9cf6ca52a327bd29beba7004ec4f86cb2a5f4b7d42abb37e96efa3ddeb1025e0",
+      "lines": 31,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        19,
+        28,
+        29
+      ]
+    },
+    "tests/e2e/resources.mjs": {
+      "bytes": 3625,
+      "sha256": "76a7aa0be1577bc85f5514abc8e717627ea819c9021f557ed70c67b9cd60feb1",
+      "lines": 55,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        48,
+        51
+      ]
+    },
+    "tests/e2e/suite.mjs": {
+      "bytes": 16536,
+      "sha256": "f177898a6f6eafd72c6fa71f63d0374c79bbf28edc4274784990c9f4826ccc76",
+      "lines": 174,
+      "parseErrors": 0,
+      "definitions": [
+        "step",
+        "closeAll"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "./lib.mjs"
+      ],
+      "reviewLines": [
+        32,
+        62,
+        128,
+        171,
+        174
+      ]
+    },
+    "tests/integration/run-integration.ts": {
+      "bytes": 6739,
+      "sha256": "489eb752f01c498188ef003e725a09f5bd141edae7eef666ecd6f8d626bec62e",
+      "lines": 102,
+      "parseErrors": 0,
+      "definitions": [
+        "main"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "../../src/config/index.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        55,
+        57,
+        93,
+        95
+      ]
+    },
+    "tests/security/security.test.ts": {
+      "bytes": 7456,
+      "sha256": "7151c9e49844590e6c71776f34694daed23fbb8bfbfba2185eb95a9465a5a5e0",
+      "lines": 151,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/bridge.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/illustrator/bridge/script-builder.js",
+        "../../src/server.js",
+        "../../src/transport/http.js",
+        "../../src/utils/paths.js"
+      ],
+      "reviewLines": [
+        46,
+        54,
+        91,
+        101,
+        144
+      ]
+    },
+    "tests/unit/adapter.test.ts": {
+      "bytes": 2531,
+      "sha256": "27644376b3b8131b761a8172e7d073782401833f420d5a94b08b9b39bba80113",
+      "lines": 48,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/applescript-adapter.js",
+        "../../src/illustrator/bridge/com-adapter.js",
+        "../../src/illustrator/bridge/detect.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": []
+    },
+    "tests/unit/advanced.test.ts": {
+      "bytes": 2262,
+      "sha256": "e4662a46cd04196fc238bf032ed16d6fe1142c438567ba1639aeb7424b4ee406",
+      "lines": 38,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "vitest",
+        "../../src/design-engine/design-system-store.js",
+        "../../src/mcp/tools/advanced.js"
+      ],
+      "reviewLines": [
+        26,
+        31,
+        32,
+        35
+      ]
+    },
+    "tests/unit/bridge.test.ts": {
+      "bytes": 6405,
+      "sha256": "10d544dd51ebec9ff45a617ee4f09c231a55d7efb4b6f8593f0ba4740dec137d",
+      "lines": 115,
+      "parseErrors": 0,
+      "definitions": [
+        "StubAdapter"
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "vitest",
+        "../../src/illustrator/bridge/bridge.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/illustrator/bridge/queue.js",
+        "../../src/illustrator/bridge/script-builder.js",
+        "../../src/illustrator/bridge/types.js",
+        "../../src/utils/errors.js"
+      ],
+      "reviewLines": []
+    },
+    "tests/unit/design-engine.test.ts": {
+      "bytes": 18445,
+      "sha256": "75895962bf239fedb0e24f352bac10ac0585e36acf3452b89d14043bc090ac45",
+      "lines": 310,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "vitest",
+        "../../src/design-engine/color/palettes.js",
+        "../../src/design-engine/compiler.js",
+        "../../src/design-engine/composition/analyzer.js",
+        "../../src/design-engine/plan-store.js",
+        "../../src/design-engine/planner/planner.js",
+        "../../src/design-engine/revision.js",
+        "../../src/design-engine/templates/library.js",
+        "../../src/design-engine/typography/type-systems.js",
+        "../../src/design-engine/validator/validate.js",
+        "../../src/design-engine/ui/naming.js",
+        "../../src/design-engine/knowledge/knowledge.js",
+        "../../src/utils/colors.js"
+      ],
+      "reviewLines": [
+        172,
+        173
+      ]
+    },
+    "tests/unit/file-menu.test.ts": {
+      "bytes": 4270,
+      "sha256": "d34977b3519f26102f2774809607ad3eb5f97b9c53b9a261bfdc9e3dc1221f94",
+      "lines": 79,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/illustrator/bridge/script-builder.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        31,
+        36,
+        45,
+        54,
+        55,
+        57,
+        61,
+        73,
+        76
+      ]
+    },
+    "tests/unit/jobs.test.ts": {
+      "bytes": 6198,
+      "sha256": "ff97a8c98fa9f446b7331ff824febc5cd758355e648773d7e780203302897355",
+      "lines": 130,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/jobs/job-manager.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        88
+      ]
+    },
+    "tests/unit/production.test.ts": {
+      "bytes": 7686,
+      "sha256": "cd8ba3268011f9d622a5cdc6dc6d731dc845a7671d815e5284f01e938b40f6c1",
+      "lines": 134,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/illustrator/bridge/script-builder.js",
+        "../../src/mcp/tools/production.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        76
+      ]
+    },
+    "tests/unit/resources-prompts.test.ts": {
+      "bytes": 4637,
+      "sha256": "d612f6e62ab243563f75c40b74ad188b65b4c44cf356d706be061a011222dfef",
+      "lines": 100,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        33
+      ]
+    },
+    "tests/unit/server.test.ts": {
+      "bytes": 15771,
+      "sha256": "3f45a6e44b7b7b69f36eafd5dfd92cdd7aae0c37132fb5aeb67fd7ccb99cab52",
+      "lines": 238,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "@modelcontextprotocol/sdk/client/index.js",
+        "@modelcontextprotocol/sdk/inMemory.js",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/server.js"
+      ],
+      "reviewLines": [
+        11,
+        50,
+        125,
+        140
+      ]
+    },
+    "tests/unit/transport.test.ts": {
+      "bytes": 3633,
+      "sha256": "9a310248163e0118ac52f0c6c6c3d7de11ae2c35faf4669c33d0e2050b8ee202",
+      "lines": 68,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:http",
+        "node:net",
+        "node:os",
+        "node:path",
+        "vitest",
+        "../../src/config/index.js",
+        "../../src/illustrator/bridge/mock-adapter.js",
+        "../../src/server.js",
+        "../../src/transport/http.js"
+      ],
+      "reviewLines": [
+        50
+      ]
+    },
+    "tests/unit/utils.test.ts": {
+      "bytes": 3449,
+      "sha256": "b2409dc0df19eaa09626c1ac345f486cf6c1d1c8d9a586071db68781234b4315",
+      "lines": 75,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "node:fs",
+        "node:os",
+        "node:path",
+        "vitest",
+        "../../src/utils/colors.js",
+        "../../src/utils/errors.js",
+        "../../src/utils/paths.js",
+        "../../src/utils/units.js"
+      ],
+      "reviewLines": [
+        71
+      ]
+    },
+    "tsconfig.build.json": {
+      "bytes": 118,
+      "sha256": "753f988880a57edd4993988e3a0213430720ae8e89672a41a96b60ea187d1f45"
+    },
+    "tsconfig.json": {
+      "bytes": 526,
+      "sha256": "c4a70d840676415912e19724c1479de63d34fa9cea8e919ac4f05975889edb07"
+    },
+    "vitest.config.ts": {
+      "bytes": 218,
+      "sha256": "ef48bbb76e0ce4d2a24977590ce6d5a414aae0326a73d4b2f42a8e555e3abf8c",
+      "lines": 9,
+      "parseErrors": 0,
+      "definitions": [],
+      "imports": [
+        "vitest/config"
+      ],
+      "reviewLines": []
+    }
+  }
+}

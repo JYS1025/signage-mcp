@@ -1,0 +1,75 @@
+{
+  "app": "간판공방",
+  "version": "0.4.0",
+  "os": "macOS 15.2",
+  "arch": "arm64",
+  "runtime": {
+    "node": "24.23.0",
+    "chrome": "156.0.8078.129",
+    "sqlite": "3.54.1",
+    "electron": "45.7.0"
+  },
+  "zip": "SignageStudio-0.4.0-mac-arm64.zip",
+  "bytes": 156490527,
+  "sha256": "14e839c7aa8a9485c16ae1b6e3941aad6d51f1d5fcc0eaf2a106e8c0a4aa8fc0",
+  "signature": "ad-hoc",
+  "notarized": false,
+  "zipExtracted": true,
+  "checkedDeepSignatureAfterUITests": true,
+  "illustratorAvailable": false,
+  "examples": {
+    "zip": "signage-examples.zip",
+    "sha256": "41b6608d50d1e883ab8eaa36e8bf8042fd6d87252830516952f71ef614f8e372",
+    "realCustomers": 0,
+    "counts": {
+      "dental_clinic": 8,
+      "academy": 6,
+      "hospital": 3,
+      "shop": 3
+    },
+    "featurePrint": [
+      {
+        "revision": 2,
+        "dimensions": 768,
+        "count": 20
+      }
+    ]
+  },
+  "directModelRequests": 0,
+  "directCopySameChecks": true,
+  "verifiedLocal": "2026-12-16",
+  "windows": {
+    "zip": "SignageStudio-0.4.0-windows-x64.zip",
+    "bytes": 196210673,
+    "sha256": "9a2c48b430611bd742b08910d21eed53d049cc5a6c5916cc47f56b311aacff76",
+    "windowsExecuted": false,
+    "developerKeyAdapters": false
+  },
+  "standaloneScripts": "b19da5ddf61a7f38d9351669bdc344e79e146b3a6d6ed396fe1ac6a5c600088b",
+  "manual": {
+    "HTML": "fc1c8a3602ad769bc521f1b5f11e0f608ccc63aecbf2b6fce468269d817616d2",
+    "PDF": "7f6f60d9ff9b98076ef3d6daf50f3e647414e1d0cd49a3419d6772ed2d067828",
+    "pages": 10
+  },
+  "accounts": {
+    "chatgpt": "plan-oauth",
+    "claude": [
+      "chat",
+      "desktop-mcp"
+    ],
+    "gemini": [
+      "chat",
+      "antigravity-mcp"
+    ],
+    "developerKeyAdapters": false,
+    "realAccounts": false,
+    "hostAppLoginTested": false,
+    "realModelRequests": 0,
+    "userSettingsChanged": false,
+    "mcpClientsTested": 2,
+    "toolsPerSubscriptionHost": 8,
+    "mcpbValidator": "2.1.2",
+    "mcpbSchema": "0.3",
+    "signedExtension": false
+  }
+}

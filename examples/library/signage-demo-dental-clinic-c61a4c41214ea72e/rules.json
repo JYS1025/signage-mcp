@@ -1,0 +1,276 @@
+{
+  "id": "c61a4c41214ea72e5476199a85f11831e1e30e5d401153a6eec371140e6fa22e",
+  "simulation": true,
+  "applied": false,
+  "canPublish": false,
+  "scope": {
+    "source": "demo",
+    "category": "dental_clinic",
+    "kind": "wall"
+  },
+  "rules": [
+    {
+      "key": "width",
+      "title": "상호 너비",
+      "target": 0.645,
+      "display": "64.5% ± 9.5%p",
+      "band": 0.095,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "height",
+      "title": "상호 높이",
+      "target": 0.4808,
+      "display": "48.1% ± 7.5%p",
+      "band": 0.075,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "middle",
+      "title": "상호 세로 중심",
+      "target": 0.5,
+      "display": "50% ± 6%p",
+      "band": 0.06,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "margin",
+      "title": "좌우 바깥 여백",
+      "target": 0.0822,
+      "display": "8.2% ± 6%p",
+      "band": 0.06,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "density",
+      "title": "전경 비율",
+      "target": 0.1641,
+      "display": "16.4% ± 7.5%p",
+      "band": 0.075,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "logo",
+      "title": "로고 위치",
+      "target": "left",
+      "display": "왼쪽 로고",
+      "band": null,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "tone",
+      "title": "배경 밝기",
+      "target": "light",
+      "display": "밝은 배경",
+      "band": null,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "tint",
+      "title": "주요 색상 계열",
+      "target": "blue",
+      "display": "파랑·남색",
+      "band": null,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "palette",
+      "title": "반복 색상 조합",
+      "target": "#FFFFFF #112F54 #009D99",
+      "display": "#FFFFFF #112F54 #009D99",
+      "band": null,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    },
+    {
+      "key": "mood",
+      "title": "분위기",
+      "target": "clean",
+      "display": "깔끔한",
+      "band": null,
+      "train": 3,
+      "trainTotal": 3,
+      "check": 2,
+      "checkTotal": 2,
+      "support": [
+        "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+        "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+        "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+        "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+        "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3"
+      ],
+      "exceptions": [],
+      "pass": true,
+      "reason": "분리한 사례에서도 반복됨"
+    }
+  ],
+  "trace": [
+    {
+      "stage": "범위 설정",
+      "note": "치과 · 벽면 간판 · 연습 자료 · 가로세로비 2.8~7"
+    },
+    {
+      "stage": "근거 확인",
+      "note": "업종 사례 8건 중 사용 가능 5건. 미확인·사용 제외 0건, 중복 0건, 다른 조건 3건, 규격 제외 0건, 연습 중복 0건."
+    },
+    {
+      "stage": "나누기",
+      "note": "서로 다른 원본 3건으로 가설을 만들고 2건은 검증용으로 남겼습니다."
+    },
+    {
+      "stage": "가설 만들기",
+      "note": "확인된 상호 영역과 픽셀 특성으로 10개 항목의 중앙값 또는 최빈값을 구했습니다."
+    },
+    {
+      "stage": "반례 검사",
+      "note": "별도 사례에서 검증한 뒤 반복성이 부족한 0개 항목을 제외했습니다."
+    },
+    {
+      "stage": "판정",
+      "note": "연습 결과는 실제 스킬로 등록할 수 없습니다."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "demo-004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552-1",
+      "digest": "004328a96fb092b0cb04ec1dff20e7257c11843ebec3504d7d494dfce1f53552",
+      "split": "검증"
+    },
+    {
+      "id": "demo-449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3-1",
+      "digest": "449bdf6839aeeb84382e18007667b614848e30b9116f8b4c7adfba1643c8f7a3",
+      "split": "검증"
+    },
+    {
+      "id": "demo-50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133-1",
+      "digest": "50295375d37f9c90ece3063286c45633ef7a9f0ffad42fceeac19fbc53d39133",
+      "split": "분석"
+    },
+    {
+      "id": "demo-6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af-1",
+      "digest": "6dcc0995119fd631788c36bef844b9ef8dc99a6d9cba406e4a24cf1b7c8431af",
+      "split": "분석"
+    },
+    {
+      "id": "demo-f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637-1",
+      "digest": "f27514858300f77befdaedabca618da1a52a589eb2d02ab094a5bc5ebcd30637",
+      "split": "분석"
+    }
+  ]
+}

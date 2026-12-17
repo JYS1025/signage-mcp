@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.otf binary
+*.png binary
+*.pdf binary
+*.webp binary
+*.zip binary
+*.cmd text eol=crlf
+docs/guides/*-prompts.txt text eol=crlf
+examples/** linguist-generated
+docs/evidence/** linguist-generated
+assets/fonts/** linguist-vendored
+# Preserve upstream license text and unified diff context, including blank hunk lines.
+assets/fonts/OFL.txt whitespace=-blank-at-eol
+patches/*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

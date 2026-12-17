@@ -1,0 +1,10 @@
+{
+  "printWidth": 115,
+  "trailingComma": "es5",
+  "overrides": [
+    {
+      "files": "jsx/*.jsx",
+      "options": { "parser": "babel", "trailingComma": "none", "quoteProps": "preserve" }
+    }
+  ]
+}

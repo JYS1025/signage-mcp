@@ -1,0 +1,30 @@
+{
+  "mode": "packaged",
+  "checks": [
+    "키 입력 없는 계정 선택, 설치 취소, Claude 확장 생성과 Google 모의 설정 보존·중복 방지",
+    "복사 전 무전송, Gemini 직접 전달, 승인 전 제안 검사와 임의 명령 거절",
+    "Claude 설정에서 별도 MCP 실행, 토큰 재사용 차단, 제안이 도착한 뒤 사용자가 확인",
+    "Gemini 설정에서 별도 MCP 실행, 토큰 재사용 차단, 제안이 도착한 뒤 사용자가 확인",
+    "검토용 PNG 복사 형식, 취소와 선택 해제, 모델 요청 0건, 원본 도면 접근 0건"
+  ],
+  "screens": [
+    "55-claude-signin",
+    "56-claude-extension",
+    "57-gemini-signin",
+    "58-google-tools",
+    "64-google-small",
+    "59-chat-paste",
+    "65-paste-small",
+    "60-claude-brief",
+    "61-suggestion-ready",
+    "62-image-handoff"
+  ],
+  "axe": "4.14.1",
+  "access": [],
+  "faults": [],
+  "clipboard": "fixture",
+  "network": "none",
+  "realAccounts": false,
+  "realSettings": false,
+  "illustrator": false
+}

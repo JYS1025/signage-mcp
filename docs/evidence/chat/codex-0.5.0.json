@@ -1,0 +1,98 @@
+{
+  "codex": "signage-proof/0.177.4",
+  "packages": {
+    "mac-arm64": {
+      "zip": "SignageMCP-0.5.0-mac-arm64.zip",
+      "bytes": 48268333,
+      "sha256": "289edb314d8a4c31bfb1e513fe61134198a58aa0f3d28aeedd98b2dd0b9d2757",
+      "files": 2901,
+      "nodeSHA256": "83f766c7d54f39f0f8f99bf6ae4364c1db505399c2fb270155d3d975d2789c37",
+      "nodeVersion": "24.24.0",
+      "executed": true
+    },
+    "windows-x64": {
+      "zip": "SignageMCP-0.5.0-windows-x64.zip",
+      "bytes": 44135224,
+      "sha256": "39ce9d8bfef78fc03c6387b5415e9a9e02a2f140c54cf0b95bd069a7ab136edf",
+      "files": 2901,
+      "nodeSHA256": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+      "nodeVersion": "24.24.0",
+      "executed": false
+    }
+  },
+  "localStudy": {
+    "syntheticInputs": 6,
+    "heldOut": 2,
+    "selected": [
+      "width",
+      "tone"
+    ],
+    "unchanged": true,
+    "referenceImagesSent": 0,
+    "globalInstallation": false
+  },
+  "server": "signage-illustrator",
+  "tools": [
+    "signage_status",
+    "signage_selection",
+    "signage_plan_edit",
+    "signage_plan_new",
+    "signage_apply",
+    "signage_clear",
+    "signage_references",
+    "signage_study",
+    "signage_local_skills"
+  ],
+  "status": {
+    "available": false,
+    "running": false,
+    "connection": "applescript",
+    "autoLaunch": false,
+    "privatePanel": false
+  },
+  "actions": [
+    "B · 문자   크기 105%",
+    "A · 벡터   크기 90%",
+    "C · 전화번호   오른쪽 3 mm"
+  ],
+  "practice": {
+    "operation": "practice",
+    "practice": true,
+    "illustrator": false,
+    "filesCreated": 0
+  },
+  "duplicateBlocked": true,
+  "directPngs": 4,
+  "examples": {
+    "total": 20,
+    "dentalWalls": 5,
+    "paletteCandidate": true,
+    "applied": false
+  },
+  "offlineConversation": {
+    "mockResponses": 11,
+    "turns": [
+      [
+        "signage_selection",
+        "signage_plan_edit"
+      ],
+      [
+        "signage_apply"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ]
+    ],
+    "beforeAfterImages": 2,
+    "customUI": false
+  },
+  "draftCleared": true,
+  "externalModelCalls": 0,
+  "illustratorTested": false
+}

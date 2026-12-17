@@ -1,0 +1,15 @@
+ ✓ tests/unit/resources-prompts.test.ts (7 tests) 41ms
+ ✓ tests/security/security.test.ts (25 tests) 40ms
+ ✓ tests/unit/production.test.ts (9 tests) 86ms
+ ✓ tests/unit/server.test.ts (17 tests) 202ms
+ ✓ tests/unit/utils.test.ts (11 tests) 4ms
+ ✓ tests/unit/file-menu.test.ts (5 tests) 34ms
+ ✓ tests/unit/advanced.test.ts (5 tests) 8ms
+ ✓ tests/unit/adapter.test.ts (4 tests) 5ms
+ ✓ tests/unit/transport.test.ts (7 tests) 66ms
+ ✓ tests/unit/jobs.test.ts (8 tests) 674ms
+ ✓ tests/unit/bridge.test.ts (11 tests) 2111ms
+ ✓ tests/unit/design-engine.test.ts (31 tests) 2581ms
+ Test Files  12 passed (12)
+      Tests  140 passed (140)
+   Duration  3.27s (transform 643ms, setup 0ms, collect 3.78s, tests 5.85s, environment 1ms, prepare 1.04s)

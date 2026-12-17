@@ -1,0 +1,73 @@
+{
+  "chrome": "159.0.8154.59",
+  "views": [
+    {
+      "viewport": 1440,
+      "preview": 1200,
+      "rendered": 1200,
+      "overflow": 0
+    },
+    {
+      "viewport": 1440,
+      "preview": 400,
+      "rendered": 400,
+      "overflow": 0
+    },
+    {
+      "viewport": 1440,
+      "preview": 160,
+      "rendered": 160,
+      "overflow": 0
+    },
+    {
+      "viewport": 390,
+      "preview": 1200,
+      "rendered": 364,
+      "overflow": 0
+    },
+    {
+      "viewport": 390,
+      "preview": 400,
+      "rendered": 364,
+      "overflow": 0
+    },
+    {
+      "viewport": 390,
+      "preview": 160,
+      "rendered": 160,
+      "overflow": 0
+    },
+    {
+      "viewport": 320,
+      "preview": 1200,
+      "rendered": 294,
+      "overflow": 0
+    },
+    {
+      "viewport": 320,
+      "preview": 400,
+      "rendered": 294,
+      "overflow": 0
+    },
+    {
+      "viewport": 320,
+      "preview": 160,
+      "rendered": 160,
+      "overflow": 0
+    }
+  ],
+  "downloads": [
+    {
+      "version": "v001",
+      "filename": "서울바른치과-v001.png",
+      "sha256": "50c18a57af5fbd17f292979a53f2b9dd8b25fabb536b6dbe36459d9b866af15c"
+    },
+    {
+      "version": "v002",
+      "filename": "서울바른치과-v002.png",
+      "sha256": "576d376983c3141a2e32c9af6bcd2d334eb9a71c4348920d2c8553c44704abe8"
+    }
+  ],
+  "requests": [],
+  "errors": []
+}

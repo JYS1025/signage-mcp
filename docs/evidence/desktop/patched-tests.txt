@@ -1,0 +1,14 @@
+ ✓ tests/unit/transport.test.ts (7 tests) 83ms
+ ✓ tests/unit/production.test.ts (9 tests) 97ms
+ ✓ tests/security/security.test.ts (25 tests) 81ms
+ ✓ tests/unit/server.test.ts (17 tests) 267ms
+ ✓ tests/unit/advanced.test.ts (5 tests) 8ms
+ ✓ tests/unit/adapter.test.ts (4 tests) 5ms
+ ✓ tests/unit/file-menu.test.ts (5 tests) 33ms
+ ✓ tests/unit/jobs.test.ts (8 tests) 643ms
+ ✓ tests/unit/resources-prompts.test.ts (7 tests) 93ms
+ ✓ tests/unit/utils.test.ts (11 tests) 6ms
+ ✓ tests/unit/bridge.test.ts (11 tests) 2109ms
+ ✓ tests/unit/design-engine.test.ts (31 tests) 2519ms
+ Test Files  12 passed (12)
+      Tests  140 passed (140)

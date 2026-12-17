@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>간판공방</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./pages.css" />
+    <link rel="stylesheet" href="./companion.css" />
+    <script type="module" src="./studio.js"></script>
+  </head>
+  <body class="compact" data-section="editor">
+    <section id="companion" aria-label="Illustrator 도우미">
+      <header class="compact-bar">
+        <h1>Illustrator 도우미</h1>
+        <div class="row">
+          <button
+            id="float"
+            class="symbol"
+            aria-label="다른 창 위에 고정"
+            aria-pressed="false"
+            title="다른 창 위에 고정"
+          >
+            <i data-icon="pin"></i>
+          </button>
+          <button id="panel-account" class="symbol" title="AI 연결 설정" aria-label="AI 연결 설정">
+            <i data-icon="settings"></i><span class="sr-only">AI 연결</span>
+          </button>
+        </div>
+      </header>
+      <div id="panel-body">
+        <div class="connection-line">
+          <button id="connection" class="quiet" title="Illustrator 실행 상태 다시 확인">
+            <span>확인 중</span><i data-icon="refresh"></i>
+          </button>
+          <button id="panel-help" class="quiet" title="선택과 수정 방법"><i data-icon="help"></i>사용 방법</button>
+        </div>
+        <div id="panel-action" tabindex="-1"></div>
+        <nav class="panel-tools" aria-label="작업 공간">
+          <div class="panel-section-label">작업 공간</div>
+          <div class="tool-list">
+            <button id="panel-design"><i data-icon="new"></i><span>새 간판</span><i data-icon="right"></i></button>
+            <button id="panel-library">
+              <i data-icon="library"></i><span>자료실</span><i data-icon="right"></i>
+            </button>
+            <button id="panel-skills">
+              <i data-icon="layers"></i><span>디자인 스킬</span><i data-icon="right"></i>
+            </button>
+            <button id="panel-history">
+              <i data-icon="clock"></i><span>작업 기록</span><i data-icon="right"></i>
+            </button>
+          </div>
+        </nav>
+        <footer class="panel-footer">
+          <button id="results" class="quiet"><i data-icon="folder"></i>결과 폴더</button>
+          <button id="panel-ai" class="quiet"><i data-icon="spark"></i><span>AI 연결</span></button>
+        </footer>
+      </div>
+    </section>
+    <div id="workspace">
+      <nav id="sidebar" aria-label="작업 화면">
+        <div class="sidebar-inset"></div>
+        <button id="companionReturn" class="sidebar-item"><i data-icon="cursor"></i>Illustrator 도우미</button>
+        <h2>작업</h2>
+        <button data-tab="editor" class="sidebar-item selected" aria-current="page">
+          <i data-icon="new"></i>시안 만들기
+        </button>
+        <button data-tab="history" class="sidebar-item"><i data-icon="clock"></i>작업 기록</button>
+        <h2>보관함</h2>
+        <button data-tab="library" class="sidebar-item"><i data-icon="library"></i>자료실</button>
+        <button data-tab="skills" class="sidebar-item"><i data-icon="layers"></i>디자인 스킬</button>
+        <div class="flexible"></div>
+        <button id="account" class="sidebar-item">
+          <i data-icon="spark"></i><span>AI 연결</span><i data-icon="right"></i>
+        </button>
+        <button id="help" class="sidebar-item"><i data-icon="help"></i>사용 방법</button>
+      </nav>
+      <div class="main-split">
+        <header id="top">
+          <button
+            class="symbol"
+            id="toggle-nav"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="사이드바 보기 전환"
+            title="사이드바 보기 전환"
+          >
+            <i data-icon="sidebar"></i>
+          </button>
+          <button
+            class="symbol"
+            id="quick-return"
+            aria-label="Illustrator 도우미로 돌아가기"
+            title="Illustrator 도우미로 돌아가기"
+          >
+            <i data-icon="cursor"></i>
+          </button>
+          <h1 id="workspace-title" tabindex="-1">시안 만들기</h1>
+          <span id="docStatus" class="pill">연습 시안</span>
+          <div class="flexible"></div>
+          <div id="workspace-actions" class="row"></div>
+          <div class="row" id="editor-actions">
+            <button id="reset" class="quiet" title="새 작업 시작"><i data-icon="plus"></i>새 작업</button>
+            <button id="reference" class="quiet" title="자료실에서 비슷한 사례 찾기">
+              <i data-icon="library"></i>비슷한 작업
+            </button>
+            <span class="divider"></span>
+            <button id="save" class="button" title="확인용 PNG 저장"><i data-icon="download"></i>PNG 저장</button>
+            <button id="illustrator" class="button" title="Illustrator에서 작업하기">
+              <i data-icon="external"></i>Illustrator로 보내기
+            </button>
+            <button
+              id="toggle-properties"
+              class="symbol"
+              aria-controls="inspector"
+              aria-label="간판 정보 보기 전환"
+              title="간판 정보 보기 전환"
+              aria-expanded="true"
+            >
+              <i data-icon="inspector"></i>
+            </button>
+          </div>
+        </header>
+        <main>
+          <section id="editor" class="editor" aria-label="간판 편집">
+            <div class="work">
+              <div id="studio" class="studio">
+                <div class="tools row between">
+                  <div id="versions" class="segment" role="group" aria-label="버전 선택">
+                    <button data-version="v001">초안</button>
+                    <button data-version="v002" class="selected">수정안</button>
+                    <button data-version="compare"><i data-icon="compare"></i>비교</button>
+                  </div>
+                  <div class="row">
+                    <button id="far" class="button light"><i data-icon="eye"></i>멀리서 보기</button>
+                    <button id="expand" aria-label="크게 보기" title="크게 보기" class="button square light">
+                      <i data-icon="full"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="art" id="art">
+                  <div class="proof">
+                    <div class="dim hdim"><span id="width">4,000 mm</span></div>
+                    <div class="sign-board">
+                      <img id="sign" src="../examples/dental/v002/preview-1200.png" alt="간판 시안" />
+                    </div>
+                    <div class="dim vdim"><span id="height">900 mm</span></div>
+                  </div>
+                </div>
+                <div class="footnote row between">
+                  <div class="row">
+                    <button id="checks" class="quiet"><i data-icon="check"></i><span>검토용 시안</span></button>
+                    <span id="scale">작업 축척 1/10</span>
+                  </div>
+                  <span id="hint">기본 심볼 · Pretendard ExtraBold</span>
+                </div>
+              </div>
+              <section id="composer" aria-label="AI 디자인 요청">
+                <div class="prompt">
+                  <textarea
+                    id="prompt"
+                    rows="2"
+                    maxlength="1500"
+                    aria-label="AI 요청"
+                    placeholder="글자 간격을 조금 넓히고 왼쪽 로고를 10% 줄여 줘."
+                  ></textarea>
+                  <div class="row between">
+                    <div class="row">
+                      <button id="service" class="quiet" title="AI와 계정 선택">
+                        <i data-icon="spark"></i><span>ChatGPT</span><i data-icon="down"></i>
+                      </button>
+                      <label class="checkbox"><input id="attach" type="checkbox" />현재 시안 첨부</label>
+                    </div>
+                    <button class="button" id="ask"><span>AI 연결하기</span><i data-icon="up"></i></button>
+                  </div>
+                </div>
+                <div class="row between composer-foot">
+                  <div class="row">
+                    <span id="billing" class="muted">선택 기능</span
+                    ><button id="usage" class="link" hidden>사용량 관리</button>
+                  </div>
+                  <span class="privacy"><i data-icon="lock"></i>전송 전에 내용을 확인합니다</span>
+                </div>
+              </section>
+            </div>
+            <aside id="inspector" aria-label="간판 정보">
+              <div class="form-scroll">
+                <form id="brief" autocomplete="off">
+                  <fieldset>
+                    <legend>간판 정보</legend>
+                    <div id="sectors" class="sectors" role="radiogroup" aria-label="업종">
+                      <label><input type="radio" name="category" value="dental_clinic" checked />치과</label>
+                      <label><input type="radio" name="category" value="academy" />학원</label>
+                      <label><input type="radio" name="category" value="hospital" />병원</label>
+                      <label><input type="radio" name="category" value="shop" />매장</label>
+                    </div>
+                    <label class="prop"
+                      >상호명<input
+                        id="businessName"
+                        maxlength="40"
+                        type="text"
+                        placeholder="상호명 입력"
+                        spellcheck="false"
+                    /></label>
+                    <label class="prop"
+                      >전화번호<input id="phone" type="tel" maxlength="15" placeholder="선택 사항"
+                    /></label>
+                  </fieldset>
+                  <fieldset>
+                    <legend>제작 크기</legend>
+                    <div class="dimensions">
+                      <label
+                        >가로<span
+                          ><input
+                            id="productionWidthMm"
+                            value="4000"
+                            type="number"
+                            min="1"
+                            max="57800"
+                            step="any"
+                          /><em>mm</em></span
+                        ></label
+                      >
+                      <label
+                        >세로<span
+                          ><input
+                            id="productionHeightMm"
+                            value="900"
+                            type="number"
+                            min="1"
+                            max="57800"
+                            step="any"
+                          /><em>mm</em></span
+                        ></label
+                      >
+                    </div>
+                  </fieldset>
+                  <fieldset class="color-set">
+                    <legend>색상</legend>
+                    <div class="colors">
+                      <label><input type="color" id="primary" value="#112F54" />글자</label>
+                      <label><input type="color" id="accent" value="#009D99" />포인트</label>
+                      <label><input type="color" id="background" value="#FFFFFF" />배경</label>
+                    </div>
+                    <div id="palettes" class="row" role="group" aria-label="추천 색상 조합"></div>
+                  </fieldset>
+                  <details id="fine">
+                    <summary>글자와 로고 조절<i data-icon="down"></i></summary>
+                    <label
+                      >상호 크기<output id="namePercentView">100%</output
+                      ><input type="range" min="80" max="100" value="100" id="namePercent"
+                    /></label>
+                    <label
+                      >심볼 크기<output id="logoPercentView">100%</output
+                      ><input type="range" min="65" max="115" value="100" id="logoPercent"
+                    /></label>
+                    <label
+                      >글자 간격<output id="trackingView">자동</output
+                      ><input type="range" min="-1" max="80" value="-1" id="tracking"
+                    /></label>
+                  </details>
+                </form>
+              </div>
+              <div class="aside-actions">
+                <button id="generate" class="button primary large"><i data-icon="save"></i>시안 만들기</button>
+                <div id="local-caption"><i data-icon="lock"></i>이 Mac에 새 작업으로 저장됩니다</div>
+              </div>
+            </aside>
+          </section>
+          <section class="page" id="page" hidden></section>
+        </main>
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <noscript>앱을 시작하지 못했어요. 간판공방을 다시 실행해 주세요.</noscript>
+  </body>
+</html>

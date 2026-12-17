@@ -1,0 +1,15 @@
+{
+  "zip": "Signage-Illustrator-0.3.0.zip",
+  "bytes": 1132547,
+  "sha256": "b19da5ddf61a7f38d9351669bdc344e79e146b3a6d6ed396fe1ac6a5c600088b",
+  "files": [
+    "00-시작하기.txt",
+    "01-연습간판.jsx",
+    "02-선택수정.jsx",
+    "fonts/OFL.txt",
+    "fonts/Pretendard-ExtraBold.otf",
+    "LICENSE-Illustrator-MCP.txt",
+    "SHA256SUMS.txt"
+  ],
+  "illustratorTested": false
+}

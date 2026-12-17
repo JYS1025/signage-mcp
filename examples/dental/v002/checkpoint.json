@@ -1,0 +1,20 @@
+{
+  "version": "v002",
+  "mode": "mock",
+  "productionApproved": false,
+  "files": {
+    "brief.json": "a63edcb3eda6e3fa81852a1e7e348e9220513934fba3d26a9bfe149e0bd34d1f",
+    "compiled.json": "3f381bdcf064721d3aecfd792193cea65025818e973e5700e7080299185bd34b",
+    "dimensions.json": "84979164f1084e9ca7dcb4c33cce532c19e2d94d3d14e8b659732d2d6356a34a",
+    "evaluation.json": "e420642fbb7576bab66a0577f749383fa24ff133f84ea8212d42262d2276937e",
+    "inspection.json": "1048dc175166b64d3faf3db35c3424c5a1cb6a33697e48365aebff7897414718",
+    "mock-mcp.json": "e3459d93e54df137c798eb4933c1160e3a2a71d927e3767040615bb62166fc04",
+    "plan.json": "c21f6e1134513fbdefe7d0728db01329d99e0cfb34bbbe2cea71fb1e654e76e4",
+    "preview-1200.png": "70a7c05c941c849c97f83eb0ee0471f4e675f930ba0b502d627c73f374af33db",
+    "preview-160.png": "d7bf30e8d671616adea1edefac2c49004e719f2d979304c0f2eaeba00539662d",
+    "preview-400.png": "24505e878a4c21da3b30e698c46811a29f83e38d6138dc9342909a69ec224bcb",
+    "preview.png": "576d376983c3141a2e32c9af6bcd2d334eb9a71c4348920d2c8553c44704abe8",
+    "revision.json": "2c2beaeaed90609889a4017ba328db32ec971c0520e0aba6ff754833cbc07d3c"
+  },
+  "parentSha256": "3f4b0af2463d551ee74ca4c169ca254ac19960c23cbe22b9e34dfebd3dbaec4c"
+}

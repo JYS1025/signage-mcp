@@ -1,0 +1,30 @@
+{
+  "server": {
+    "name": "signage-illustrator",
+    "version": "0.4.0"
+  },
+  "transport": "stdio",
+  "packaged": true,
+  "tools": [
+    "signage_apply",
+    "signage_clear",
+    "signage_plan_edit",
+    "signage_plan_new",
+    "signage_selection",
+    "signage_status"
+  ],
+  "privatePanel": false,
+  "developerKeyAdapters": false,
+  "autoLaunch": false,
+  "toolsTested": 6,
+  "actions": 3,
+  "practice": {
+    "operation": "practice",
+    "practice": true,
+    "illustrator": false,
+    "filesCreated": 0
+  },
+  "duplicateBlocked": true,
+  "cancelledBlocked": true,
+  "rawScriptBlocked": true
+}

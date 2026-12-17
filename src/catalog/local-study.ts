@@ -1,0 +1,295 @@
+import { randomInt } from "node:crypto";
+import { lstatSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { hash, readLocal, safeDir } from "../checkpoint.js";
+import { DeskError } from "../errors.js";
+import { Catalog } from "./catalog.js";
+import { exampleMeasurements } from "./chat.js";
+import { sector, kind, labels } from "./features.js";
+import { metric, minimum, SkillShelf, type Focus, type Study } from "./lab.js";
+import { changed, groupLabel, inputStamp, limit, reviewSet, sheet } from "./review-sheet.js";
+
+const pin = z.number().int().min(100000).max(999999);
+const cards = z.array(z.number().int().min(1).max(limit)).min(1).max(limit);
+const keys = z.array(metric).min(1).max(metric.options.length);
+export const localInput = z
+  .object({
+    action: z.enum(["prepare", "study", "save", "cancel"]),
+    category: sector.optional(),
+    kind: kind.optional(),
+    code: pin
+      .optional()
+      .describe("사용자가 검토표 또는 후보 파일에서 직접 읽어 알려준 해당 단계의 여섯 자리 번호"),
+    approved: cards.optional().describe("컴퓨터에서 검토 후 사용자가 명시적으로 허용한 그림 번호만"),
+    keys: keys.optional().describe("사용자가 후보에서 직접 골라 저장하라고 한 항목만"),
+  })
+  .strict();
+const command = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("prepare"), category: sector, kind }).strict(),
+  z.object({ action: z.literal("study"), code: pin, approved: cards }).strict(),
+  z.object({ action: z.literal("save"), code: pin, keys }).strict(),
+  z.object({ action: z.literal("cancel") }).strict(),
+]);
+
+type Snapshot = {
+  area: string;
+  folder: string;
+  scope: Focus;
+  stamp: string;
+  files: Map<string, string>;
+  code: number;
+  attempts: number;
+};
+type Work = Snapshot &
+  ({ stage: "review"; cards: ReturnType<typeof reviewSet>["cards"] } | { stage: "candidate"; study: Study });
+const nextCode = () => randomInt(100000, 1000000);
+const writeNew = (dir: string, name: string, bytes: Buffer | string, files: Map<string, string>) => {
+  const data = typeof bytes === "string" ? "\ufeff" + bytes.replace(/\r?\n/g, "\r\n") : bytes;
+  writeFileSync(join(dir, name), data, { flag: "wx", mode: 0o600 });
+  files.set(name, hash(data));
+};
+function checkFiles(w: Work) {
+  const area = safeDir(w.area);
+  if (area !== w.area || inputStamp(w.folder) !== w.stamp) throw changed();
+  const names = readdirSync(area).filter((n) => ![".DS_Store", "Thumbs.db", "desktop.ini"].includes(n));
+  if (names.length !== w.files.size) throw changed();
+  for (const file of names) {
+    const path = join(area, file);
+    if (
+      !w.files.has(file.normalize("NFC")) ||
+      lstatSync(path).nlink !== 1 ||
+      w.files.get(file.normalize("NFC")) !== hash(readLocal(path, 128 * 1024 ** 2))
+    )
+      throw changed();
+  }
+}
+function candidateReport(s: Study, code: number, ids: Map<string, number>) {
+  const refs = (hashes: string[]) => hashes.map((x) => ids.get(x) + "번").join(", ") || "없음";
+  const section = (label: string) => refs(s.evidence.filter((e) => e.split === label).map((e) => e.digest));
+  const lines = [
+    s.label + "    |    내 디자인 규칙 후보",
+    "",
+    "확인한 작업 " + s.count + "건    규칙을 찾은 그림 " + section("분석"),
+    "따로 확인한 그림 " + section("검증"),
+    "일치하지 않거나 확인하지 못한 번호는 검토표에서 다시 살펴보세요.",
+    "",
+    "선택할 수 있는 항목",
+    "",
+  ];
+  if (!s.canPublish) lines.push("반복된 규칙을 찾지 못해 저장을 보류했어요. 다른 작업을 모아 다시 검토하세요.");
+  for (const r of s.passed)
+    lines.push(
+      "· " + r.title + "    " + r.display,
+      `  분석 ${r.train}/${r.trainTotal}건 일치    별도 확인 ${r.check}/${r.checkTotal}건 일치`,
+      "  예외 또는 미확인    " + refs(r.exceptions),
+      ""
+    );
+  if (s.canPublish)
+    lines.push(
+      "저장번호 " + code,
+      "원하는 항목의 이름만 골라 같은 채팅으로 보내세요.",
+      "예시    저장번호 " + code + ". " + s.passed[0]!.title + " 항목만 내 디자인 스킬로 저장해 줘.",
+      ""
+    );
+  if (s.rules.some((r) => !r.pass)) lines.push("저장할 수 없는 항목", "");
+  for (const r of s.rules.filter((r) => !r.pass))
+    lines.push(
+      "· " + r.title + "    " + r.reason + "    예외 또는 미확인    " + refs(r.exceptions),
+      `  분석 ${r.train}/${r.trainTotal}건 일치    별도 확인 ${r.check}/${r.checkTotal}건 일치`,
+      ""
+    );
+  lines.push(
+    "",
+    "너비와 높이는 간판 전체에 대한 비율입니다. 예를 들어 65% ± 9%p라면 56~74%를 같은 경향으로 셉니다.",
+    "색과 여백은 PNG에서 측정한 근사값입니다. 출력 조건이나 서체는 판단하지 않습니다.",
+    "이 묶음에서만 관찰한 경향입니다. 다른 작업에 자동으로 적용하지 않습니다."
+  );
+  return lines.join("\n") + "\n";
+}
+
+function simpleGuide(s: Study, selected: Study["rules"]) {
+  return [
+    s.label + "    |    내가 고른 디자인 스킬",
+    "",
+    `확인한 작업 ${s.count}건에서 아래 ${selected.length}가지를 골랐습니다.`,
+    "비슷한 가로 간판을 만들 때 참고하세요. 작업마다 문구와 실제 치수를 먼저 확인하세요.",
+    "",
+    ...selected.flatMap((r, i) => [
+      `${i + 1}. ${r.title}    ${r.display}`,
+      `   분석 ${r.train}/${r.trainTotal}건, 별도 확인 ${r.check}/${r.checkTotal}건 일치    예외 또는 미확인 ${r.exceptions.length}건`,
+      "",
+    ]),
+    "너비와 높이는 전체 간판에서 상호가 차지하는 비율입니다.",
+    "± 값은 같은 경향을 세기 위한 범위입니다. 실제 제작 오차를 뜻하지 않습니다.",
+    "색은 그림에서 본 값입니다. 인쇄할 색과 글꼴은 작업 전에 따로 확인하세요.",
+    "",
+    "그림과 예외는 이 폴더의 검토표와 후보.txt에서 확인하세요.",
+    "시안이나 코덱스 설정은 바뀌지 않았습니다. 새 대화에 자동으로 적용되지 않습니다.",
+    "",
+  ].join("\n");
+}
+
+// One review at a time, tied to this stdio session. Neither approval code is returned to the model.
+// The only directory supplied to the constructor belongs to the portable installation, never the request.
+export class LocalSkillSession {
+  private work?: Work;
+  private busy = false;
+  constructor(private readonly root: string) {}
+  async invoke(input: unknown) {
+    const parsed = command.safeParse(input);
+    if (!parsed.success)
+      throw new DeskError(
+        "업종과 종류, 검토번호와 허용한 그림 번호, 저장번호와 항목을 단계별로 따로 알려 주세요."
+      );
+    const cmd = parsed.data;
+    if (this.busy) throw new DeskError("처리 중입니다. 앞선 요청이 끝날 때까지 기다려 주세요.");
+    this.busy = true;
+    try {
+      if (cmd.action === "cancel") {
+        this.work = undefined;
+        return {
+          stage: "cancelled",
+          message: "진행 중인 자료 검토를 취소했어요. 이미 만든 로컬 파일은 그대로 둡니다.",
+        };
+      }
+      if (cmd.action === "prepare") {
+        if (this.work)
+          throw new DeskError("이미 검토 중입니다. 새 검토표를 만들려면 기존 자료 검토를 먼저 취소하세요.");
+        return await this.prepare({ source: "local", category: cmd.category, kind: cmd.kind });
+      }
+      const w = this.work;
+      if (!w || (cmd.action === "study") !== (w.stage === "review"))
+        throw new DeskError(
+          "이 대화에 해당 단계의 검토가 없어요. 같은 채팅인지 확인하고, 연결이 끝났다면 새 검토표부터 시작하세요."
+        );
+      if (cmd.code !== w.code) {
+        if (++w.attempts >= 3) {
+          this.work = undefined;
+          throw new DeskError("번호가 세 번 달라 검토를 중단했어요. 새 검토표부터 시작하세요.");
+        }
+        throw new DeskError("번호가 맞지 않아요. 추측하지 말고 사용자가 직접 확인한 여섯 자리 번호를 요청하세요.");
+      }
+      safeDir(this.root);
+      checkFiles(w);
+      if (cmd.action === "study" && w.stage === "review") {
+        const ids = new Set(cmd.approved);
+        if (ids.size !== cmd.approved.length || !cmd.approved.every((n) => w.cards.some((c) => c.n === n)))
+          throw new DeskError("검토표에 있는 번호를 중복 없이 골라 주세요.");
+        if (ids.size < minimum)
+          throw new DeskError("서로 다른 작업 5건 이상을 확인한 뒤 분석할 수 있어요. 억지로 추가하지 마세요.");
+        this.work = undefined;
+        return this.study(w, ids);
+      }
+      if (cmd.action === "save" && w.stage === "candidate") {
+        if (
+          new Set(cmd.keys).size !== cmd.keys.length ||
+          !cmd.keys.every((k) => w.study.passed.some((rule) => rule.key === k))
+        )
+          throw new DeskError("저장 가능한 후보 중 직접 고른 항목 이름만 알려 주세요.");
+        this.work = undefined;
+        const db = new Catalog(w.area);
+        try {
+          const shelf = new SkillShelf(db, true);
+          const result = shelf.publish({ scope: w.scope, study: w.study.id, keys: cmd.keys });
+          const ok = shelf.load(result.id);
+          writeNew(w.area, "내-디자인-스킬.txt", simpleGuide(ok.study, ok.rules), w.files);
+          return {
+            stage: "saved",
+            applied: false,
+            installed: false,
+            productionApproved: false,
+            message:
+              "같은 검토 폴더의 내-디자인-스킬.txt에서 읽어 보세요. DesignSkills 아래의 SKILL.md와 rules.json을 저장하고 대조했어요. 자동 적용이나 전역 설치는 하지 않았습니다.",
+          };
+        } finally {
+          db.close();
+        }
+      }
+      throw changed();
+    } catch (e) {
+      if (e instanceof DeskError) throw e;
+      throw new DeskError(
+        "로컬 파일을 확인하지 못했어요. 기존 자료와 검토 폴더를 확인하세요. 자동으로 다시 실행하지 마세요."
+      );
+    } finally {
+      this.busy = false;
+    }
+  }
+  private async prepare(scope: Focus) {
+    const examples = await exampleMeasurements();
+    const root = safeDir(this.root);
+    const folder = join(root, labels.category[scope.category]);
+    const set = reviewSet(folder, scope, examples);
+    const id = "검토-" + randomInt(1000, 10000) + "-" + randomInt(1000, 10000);
+    const location = join(root, id);
+    mkdirSync(location, { mode: 0o700 });
+    const area = safeDir(location);
+    const files = new Map<string, string>();
+    const code = nextCode();
+    const pages = Math.ceil(set.cards.length / 4);
+    const eligible = set.cards.length >= minimum;
+    const help = eligible
+      ? "검토번호 " + code + "\n상호 영역과 설명이 맞고 스킬 근거로 써도 되는 그림 번호만 골라 주세요."
+      : "서로 다른 작업이 5건 이상 필요합니다. 조건에 맞는 자료를 더 모아 새 검토를 시작하세요.";
+    writeNew(
+      area,
+      "목록.txt",
+      [groupLabel(scope), "", help, "", "그림 번호와 원본 PNG 사본", "", ...set.log, ""].join("\n"),
+      files
+    );
+    for (let i = 0; i < pages; i++) {
+      const chunk = set.cards.slice(4 * i, 4 * i + 4);
+      const name = "검토표-" + String(i + 1).padStart(2, "0") + ".png";
+      writeNew(area, name, sheet(chunk, scope, eligible ? code : 0, i + 1, pages), files);
+    }
+    if (eligible)
+      this.work = {
+        stage: "review",
+        scope,
+        folder,
+        area,
+        stamp: set.stamp,
+        files,
+        code,
+        attempts: 0,
+        cards: set.cards,
+      };
+    return {
+      stage: eligible ? "review" : "insufficient",
+      folder: id,
+      message: eligible
+        ? "References 안의 해당 검토 폴더에서 검토표 PNG를 직접 열어 보세요. 업종, 초록 테두리와 설명이 맞는 서로 다른 작업 5건 이상만 골라 같은 대화에 검토번호와 허용할 그림 번호를 알려 주세요. 그림은 첨부하지 마세요."
+        : "사용 가능한 작업이 5건 미만이라 보류했어요. 해당 폴더의 목록.txt에서 제외 이유를 확인하세요.",
+    };
+  }
+  private study(w: Extract<Work, { stage: "review" }>, ids: Set<number>) {
+    const db = new Catalog(w.area);
+    let s: Study;
+    try {
+      for (const c of w.cards.filter((c) => ids.has(c.n))) {
+        db.transaction(() => db.add("local", String(c.n) + ".png", "png", c.sha, [c.board]));
+        db.revise("local-" + c.sha + "-1", { ...c.board.estimated, verified: true, allowLearning: true });
+      }
+      s = new SkillShelf(db, true).study(w.scope);
+    } finally {
+      db.close();
+    }
+    const files = w.files;
+    files.set("library.sqlite", hash(readLocal(join(w.area, "library.sqlite"), 128 * 1024 ** 2)));
+    let code = nextCode();
+    while (code === w.code) code = nextCode();
+    writeNew(w.area, "후보.txt", candidateReport(s, code, new Map(w.cards.map((c) => [c.sha, c.n]))), files);
+    if (s.canPublish) {
+      const { scope, area, folder, stamp } = w;
+      this.work = { stage: "candidate", study: s, scope, area, folder, stamp, files, code, attempts: 0 };
+    }
+    return {
+      stage: s.canPublish ? "candidate" : "held",
+      published: false,
+      message: s.canPublish
+        ? "같은 검토 폴더의 후보.txt에서 분석과 별도 확인 결과를 보세요. 저장하려면 저장번호와 원하는 항목 이름만 직접 알려 주세요."
+        : "저장을 보류했어요. 같은 검토 폴더의 후보.txt에서 근거를 확인하세요.",
+    };
+  }
+}

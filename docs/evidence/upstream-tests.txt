@@ -1,0 +1,29 @@
+ ✓ tests/unit/resources-prompts.test.ts (7 tests) 272ms
+ ❯ tests/unit/production.test.ts (9 tests | 1 failed) 329ms
+ ✓ tests/security/security.test.ts (25 tests) 166ms
+ ❯ tests/unit/server.test.ts (17 tests | 3 failed) 521ms
+ ✓ tests/unit/jobs.test.ts (8 tests) 712ms
+ ❯ tests/unit/utils.test.ts (11 tests | 1 failed) 28ms
+ ✓ tests/unit/advanced.test.ts (5 tests) 14ms
+ ✓ tests/unit/adapter.test.ts (4 tests) 16ms
+ ❯ tests/unit/file-menu.test.ts (5 tests | 2 failed) 74ms
+ ✓ tests/unit/transport.test.ts (7 tests) 112ms
+ ✓ tests/unit/bridge.test.ts (11 tests) 2113ms
+ ✓ tests/unit/design-engine.test.ts (31 tests) 3800ms
+ FAIL  tests/unit/file-menu.test.ts > File menu tools > save_copy validates the path and passes the format
+ ❯ tests/unit/file-menu.test.ts:44:83
+ FAIL  tests/unit/file-menu.test.ts > File menu tools > open_recent_file opens by index through the path sandbox
+ ❯ tests/unit/file-menu.test.ts:68:76
+ FAIL  tests/unit/production.test.ts > production tools over MCP > validates shear and converts print bleed to points
+ ❯ tests/unit/production.test.ts:103:88
+ FAIL  tests/unit/server.test.ts > MCP server > extended tools convert units, gate risky ops and loop exports
+ ❯ tests/unit/server.test.ts:119:101
+ FAIL  tests/unit/server.test.ts > MCP server > enforces path restrictions and overwrite protection
+ ❯ tests/unit/server.test.ts:124:31
+ FAIL  tests/unit/server.test.ts > MCP server > save_file / open_file validate paths and pick the format from the extension
+ ❯ tests/unit/server.test.ts:132:84
+ FAIL  tests/unit/utils.test.ts > path policy (security boundary) > rejects traversal, other roots and UNC paths
+ ❯ tests/unit/utils.test.ts:62:65
+ Test Files  4 failed | 8 passed (12)
+      Tests  7 failed | 133 passed (140)
+   Duration  4.71s (transform 889ms, setup 0ms, collect 6.64s, tests 8.16s, environment 2ms, prepare 1.84s)

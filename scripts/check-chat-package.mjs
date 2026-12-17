@@ -1,0 +1,149 @@
+// Unpack only a known release or a freshly produced project artifact inside an isolated test home.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { lstatSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { join, resolve, basename, dirname } from "node:path";
+import { fileHash, root, unchanged } from "./workspace.mjs";
+import { chatDocuments, chatRelease, instructions, nodeVersion } from "./chat-release.mjs";
+import { pkg } from "./release.mjs";
+import { chatConfigs } from "./chat-workspace.mjs";
+
+export function inspectChat(home, windows, argument) {
+  const { target, name } = chatRelease(windows);
+  const published = join(root, "deliverables", name);
+  const zip = resolve(argument ?? published);
+  assert.equal(basename(zip), name);
+  const sha256 = fileHash(zip);
+  if (zip === published) {
+    const evidence = JSON.parse(
+      readFileSync(join(root, "docs/evidence/chat/packages-" + pkg.chatVersion + ".json"), "utf8")
+    );
+    assert.equal(evidence[target].sha256, sha256);
+  } else {
+    assert.equal(dirname(dirname(zip)), join(root, ".work/releases"));
+    assert(unchanged(dirname(zip)));
+  }
+  assert.equal(readFileSync(zip + ".sha256", "utf8").trim(), sha256 + "  " + name);
+  const dest = join(home, target + " 간판 시험");
+  mkdirSync(dest);
+  const paths = execFileSync("unzip", ["-Z1", zip], { encoding: "utf8", maxBuffer: 4 * 1024 ** 2 })
+    .trim()
+    .split("\n");
+  for (const file of paths) {
+    assert(file.startsWith("SignageMCP/"));
+    assert.doesNotMatch(
+      file,
+      /(?:\\|:|\/\.\.?\/|\.sqlite|\.ai$|\.env|accounts\.v1|\.mcp\.json|mcp_config\.json|config\.toml|\/dist\/src\/(?:subscription|desktop|illustrator\/(?:client|server|portable)\.js)|\/node_modules\/(?:electron|pdfjs-dist|@napi-rs|typescript|playwright-core)\/)/i
+    );
+  }
+  assert.equal(new Set(paths.map((s) => s.toLowerCase())).size, paths.length);
+  execFileSync("unzip", ["-qq", zip, "-d", dest]);
+  const app = join(dest, "SignageMCP"),
+    base = join(app, "engine"),
+    chat = join(app, "Chat");
+  const read = (file) => readFileSync(join(base, file), "utf8");
+  for (const file of [
+    "LICENSE.node.txt",
+    "LICENSE-Apache-2.0.txt",
+    "Third-Party.txt",
+    "assets/fonts/OFL.txt",
+    "vendor/Illustrator-MCP/LICENSE",
+    "jsx/approve.jsx",
+    "jsx/confirm.jsx",
+    "jsx/selection.jsx",
+    "jsx/start-document.jsx",
+    "dist/src/illustrator/chat.js",
+    "dist/src/catalog/chat.js",
+    "dist/src/catalog/local-study.js",
+    "dist/src/catalog/review-sheet.js",
+  ])
+    assert(read(file).length > 0);
+  for (const file of readdirSync(app, { recursive: true })) assert(!lstatSync(join(app, file)).isSymbolicLink());
+  for (const rel of readdirSync(join(base, "dist", "src"), { recursive: true })) {
+    if (!rel.endsWith(".js")) continue;
+    assert.doesNotMatch(
+      read(join("dist", "src", rel)),
+      /from ["']electron|BrowserWindow|\.\/desktop\/|\.\/subscription\/|api\.openai\.com|auth\.openai\.com|--subscription|--panel|\bfetch\s*\(/
+    );
+  }
+  for (const file of readdirSync(join(base, "jsx")))
+    assert.doesNotMatch(read(join("jsx", file)), /new Window\(|ScriptUI/);
+  assert.match(read("jsx/approve.jsx"), /confirm\([\s\S]*?, true\) === true/);
+  const rules = readFileSync(join(root, "docs/CHAT_RULES.md"), "utf8");
+  for (const [file, source] of Object.entries(chatDocuments))
+    assert.equal(fileHash(join(app, file)), fileHash(join(root, source)), file);
+  assert.equal(
+    readFileSync(join(app, "START.txt"), "utf8"),
+    "\ufeff" + readFileSync(join(root, "docs/CHAT_START.txt"), "utf8")
+  );
+  assert(!paths.some((p) => p.includes("/References/")));
+  for (const file of instructions) assert.equal(readFileSync(join(chat, file), "utf8"), rules);
+  const nodes = paths.filter((file) => file.endsWith(".node"));
+  assert.equal(nodes.length, 1);
+  const runtime = join(base, windows ? "node.exe" : "node");
+  const info = {
+    zip: name,
+    bytes: lstatSync(zip).size,
+    sha256,
+    files: paths.filter((p) => !p.endsWith("/")).length,
+    nodeSHA256: fileHash(runtime),
+    nodeVersion,
+    executed: !windows,
+  };
+  if (windows) {
+    for (const file of [runtime, join(dest, nodes[0])]) {
+      const pe = readFileSync(file);
+      assert.equal(pe.toString("ascii", 0, 2), "MZ");
+      const index = pe.readUInt32LE(60);
+      assert.equal(pe.readUInt32LE(index), 0x4550);
+      assert.equal(pe.readUInt16LE(index + 4), 0x8664);
+    }
+    assert.match(nodes[0], /win32-x64-msvc/);
+    assert.match(
+      readFileSync(join(app, "1-Connect.cmd"), "utf8"),
+      /node\.exe" "%~dp0engine\\chat-workspace\.mjs" --portable/
+    );
+    assert.match(read(".work/mcp/dist/illustrator/bridge/com-adapter.js"), /-NoLaunch/);
+    const ps = read(".work/mcp/illustrator-scripts/run-jsx.ps1");
+    assert.match(ps, /::GetActiveObject\('Illustrator.Application'\)/);
+    assert.equal(ps.split(".DoJavaScriptFile(").length, 2);
+    return { info };
+  }
+  assert.match(nodes[0], /darwin-arm64/);
+  execFileSync("codesign", ["--verify", "--strict", runtime]);
+  const options = {
+    env: { HOME: home, USERPROFILE: home, PATH: "/usr/bin:/bin", LANG: "en_US.UTF-8" },
+    cwd: home,
+    encoding: "utf8",
+    timeout: 15000,
+  };
+  assert.equal(execFileSync(runtime, ["--version"], options).trim(), "v" + info.nodeVersion);
+  const connect = () => execFileSync(join(app, "1-Connect.command"), [], options);
+  assert.match(connect(), /준비 완료/);
+  assert.match(connect(), /이미 준비/);
+  for (const section of ["치과", "학원", "병원", "매장"])
+    assert.deepEqual(readdirSync(join(app, "References", section)), []);
+  for (const [file, contents] of Object.entries(chatConfigs(runtime, base, true)))
+    assert.equal(readFileSync(join(chat, file), "utf8"), contents);
+  // Compile the shipped native scripts, without starting or contacting Illustrator.
+  execFileSync(
+    runtime,
+    [
+      "--input-type=module",
+      "-e",
+      `
+  import {compose} from './dist/src/illustrator/script.js';
+  import {training} from './dist/src/illustrator/training.js';
+  import {nativeJob} from './dist/src/native.js';
+  import {parseKorean,example} from './dist/src/brief.js';
+  import {initialPlan} from './dist/src/design.js';
+  const b=parseKorean(example);
+  compose({op:'inspect',privatePanel:false},'check.json');
+  compose({op:'copy',state:training().state,edits:[{key:'B',scale:105}],folder:'scratch',stamp:'test'},'check.json');
+  compose({op:'create',job:nativeJob(b,initialPlan(b),'v001'),folder:'scratch',stamp:'test'},'check.json');
+ `,
+    ],
+    { ...options, cwd: base }
+  );
+  return { info, chat };
+}

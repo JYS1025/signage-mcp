@@ -1,0 +1,66 @@
+--- a/src/illustrator/bridge/com-adapter.ts
++++ b/src/illustrator/bridge/com-adapter.ts
+@@ -28,9 +28,9 @@
+       throw new McpDesignError("BRIDGE_UNAVAILABLE", "The COM Illustrator bridge only runs on Windows.");
+     }
+     const scriptPath = req.resultPath.replace(/\.json$/, ".jsx");
+-    await writeFile(scriptPath, req.script, "utf8");
++    await writeFile(scriptPath, "\uFEFF" + req.script, { encoding: "utf8", flag: "wx", mode: 0o600 });
+     const runner = join(SCRIPT_DIR, "run-jsx.ps1");
+-    const args = ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", runner,
++    const args = ["-NoProfile", "-NonInteractive", "-File", runner,
+       "-ScriptPath", scriptPath, "-ResultPath", req.resultPath];
+     if (!this.opts.autoLaunch) args.push("-NoLaunch");
+ 
+--- a/illustrator-scripts/run-jsx.ps1
++++ b/illustrator-scripts/run-jsx.ps1
+@@ -21,17 +21,19 @@
+     exit 0
+   }
+   try {
+-    $app = New-Object -ComObject Illustrator.Application
++    if ($NoLaunch) {
++      $app = [Runtime.InteropServices.Marshal]::GetActiveObject('Illustrator.Application')
++    } else {
++      $app = New-Object -ComObject Illustrator.Application
++    }
+   } catch {
+     Write-Envelope 'ILLUSTRATOR_NOT_INSTALLED' ("Could not create COM object Illustrator.Application: " + $_.Exception.Message)
+     exit 0
+   }
+   # ExecutionMode 1 = aiNeverStartDebugger (AiJavaScriptExecutionMode).
+-  try {
+-    $ret = $app.DoJavaScriptFile($ScriptPath, [Type]::Missing, 1)
+-  } catch [System.Management.Automation.MethodException] {
+-    $ret = $app.DoJavaScriptFile($ScriptPath)
+-  }
++  # A COM error may arrive after Illustrator has already applied the request.
++  # Do not run the same script a second time to probe a different signature.
++  $ret = $app.DoJavaScriptFile($ScriptPath, [Type]::Missing, 1)
+   if (-not (Test-Path -LiteralPath $ResultPath)) {
+     if ($ret) { [IO.File]::WriteAllText($ResultPath, [string]$ret) }
+     else { Write-Envelope 'ILLUSTRATOR_SCRIPT_ERROR' 'Illustrator returned no result. The script may have failed to parse.' }
+--- a/illustrator-scripts/run-jsx.applescript
++++ b/illustrator-scripts/run-jsx.applescript
+@@ -20,7 +20,9 @@
+ 		tell application id "com.adobe.illustrator"
+ 			if noLaunch is not "true" then activate
+ 			-- Equivalent to Windows DoJavaScriptFile; never opens the ExtendScript debugger.
+-			do javascript file jsxFile show debugger never
++			with timeout of 145 seconds
++				do javascript file jsxFile show debugger never
++			end timeout
+ 		end tell
+ 
+ 		try
+--- a/src/illustrator/bridge/applescript-adapter.ts
++++ b/src/illustrator/bridge/applescript-adapter.ts
+@@ -27,7 +27,7 @@
+       throw new McpDesignError("BRIDGE_UNAVAILABLE", "The AppleScript Illustrator bridge only runs on macOS.");
+     }
+     const scriptPath = req.resultPath.replace(/\.json$/, ".jsx");
+-    await writeFile(scriptPath, req.script, "utf8");
++    await writeFile(scriptPath, "\uFEFF" + req.script, { encoding: "utf8", flag: "wx", mode: 0o600 });
+     const runner = join(SCRIPT_DIR, "run-jsx.applescript");
+     const args = [runner, scriptPath, req.resultPath, this.opts.autoLaunch ? "false" : "true"];
+ 

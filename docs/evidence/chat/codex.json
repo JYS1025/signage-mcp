@@ -1,0 +1,57 @@
+{
+  "codex": "signage-proof/0.177.4",
+  "server": "signage-illustrator",
+  "tools": [
+    "signage_status",
+    "signage_selection",
+    "signage_plan_edit",
+    "signage_plan_new",
+    "signage_apply",
+    "signage_clear",
+    "signage_references",
+    "signage_study"
+  ],
+  "status": {
+    "available": false,
+    "running": false,
+    "connection": "applescript",
+    "autoLaunch": false,
+    "privatePanel": false
+  },
+  "actions": [
+    "B · 문자   크기 105%",
+    "A · 벡터   크기 90%",
+    "C · 전화번호   오른쪽 3 mm"
+  ],
+  "practice": {
+    "operation": "practice",
+    "practice": true,
+    "illustrator": false,
+    "filesCreated": 0
+  },
+  "duplicateBlocked": true,
+  "directPngs": 4,
+  "examples": {
+    "total": 20,
+    "dentalWalls": 5,
+    "paletteCandidate": true,
+    "applied": false
+  },
+  "offlineConversation": {
+    "mockResponses": 5,
+    "turns": [
+      [
+        "signage_selection",
+        "signage_plan_edit"
+      ],
+      [
+        "signage_apply"
+      ]
+    ],
+    "beforeAfterImages": 2,
+    "customUI": false
+  },
+  "draftCleared": true,
+  "externalModelCalls": 0,
+  "illustratorTested": false
+}

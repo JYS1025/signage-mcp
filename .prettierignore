@@ -1,0 +1,9 @@
+.work/
+vendor/
+dist/
+output/
+private/
+docs/evidence/
+assets/
+examples/
+pnpm-lock.yaml

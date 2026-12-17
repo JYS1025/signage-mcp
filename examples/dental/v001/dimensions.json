@@ -1,0 +1,16 @@
+{
+  "productionWidthMm": 4000,
+  "productionHeightMm": 900,
+  "workingScale": 0.1,
+  "documentWidthMm": 400,
+  "documentHeightMm": 90,
+  "widthPt": 1133.8582677165355,
+  "heightPt": 255.1181102362205,
+  "enlargement": 10,
+  "previewWidthPx": 2400,
+  "previewScalePercent": 211.66666666666666,
+  "previewPpiAtFullSize": 15.24,
+  "printProfile": null,
+  "rasterEffectsPpi": null,
+  "outputApproved": false
+}

@@ -1,0 +1,33 @@
+{
+  "mode": "mock",
+  "source": "local-fontkit",
+  "selected": "v002",
+  "productionApproved": false,
+  "delta": {
+    "width": 1200,
+    "height": 270,
+    "changed": 49442,
+    "outsideNameSlot": 0
+  },
+  "versions": [
+    {
+      "version": "v001",
+      "mode": "mock",
+      "sha256": "3f4b0af2463d551ee74ca4c169ca254ac19960c23cbe22b9e34dfebd3dbaec4c",
+      "parentSha256": null,
+      "productionApproved": false
+    },
+    {
+      "version": "v002",
+      "mode": "mock",
+      "sha256": "ebd7a20fc97761d2ddfa91de4afca5e7d0428850d4f28ad63f2657bcce0b6ec5",
+      "parentSha256": "3f4b0af2463d551ee74ca4c169ca254ac19960c23cbe22b9e34dfebd3dbaec4c",
+      "productionApproved": false
+    }
+  ],
+  "visualCritic": "local-pixel-metrics",
+  "modelUsed": false,
+  "nativeVerified": false,
+  "referenceSource": "none",
+  "logomark": "test-vector"
+}

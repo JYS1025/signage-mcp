@@ -1,0 +1,26 @@
+{
+  "node": "v23.10.0",
+  "arch": "arm64",
+  "host": {
+    "platform": "darwin",
+    "installs": [],
+    "comRegistered": false,
+    "automationAvailable": false,
+    "bridge": "applescript",
+    "running": false,
+    "notes": [
+      "No Illustrator.app found under /Applications or ~/Applications."
+    ]
+  },
+  "localFont": "Pretendard-ExtraBold",
+  "glyphs": [
+    6940,
+    8376,
+    5652,
+    4984,
+    10328,
+    1788
+  ],
+  "illustratorFontChecked": false,
+  "autoLaunch": false
+}

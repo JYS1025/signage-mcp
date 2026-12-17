@@ -1,0 +1,129 @@
+{
+  "source": "local-fontkit",
+  "widthPt": 1133.8582677165355,
+  "heightPt": 255.1181102362205,
+  "layers": [
+    "01 상호",
+    "02 심볼",
+    "03 배경"
+  ],
+  "items": [
+    {
+      "name": "Background",
+      "type": "PathItem",
+      "layer": "03 배경",
+      "uuid": "local:Background",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1133.8582677165355,
+        "height": 255.1181102362205
+      },
+      "fill": {
+        "hex": "#FFFFFF"
+      },
+      "hidden": false,
+      "locked": true,
+      "opacity": 100,
+      "pointCount": 4,
+      "closed": true
+    },
+    {
+      "name": "logo_navy",
+      "type": "PathItem",
+      "layer": "02 심볼",
+      "uuid": "local:logo_navy",
+      "bounds": {
+        "x": 79.9827651977539,
+        "y": 52.326622009277344,
+        "width": 92.76053619384766,
+        "height": 148.13653564453125
+      },
+      "fill": {
+        "hex": "#112F54"
+      },
+      "hidden": false,
+      "locked": false,
+      "opacity": 100,
+      "pointCount": 10,
+      "closed": true
+    },
+    {
+      "name": "logo_teal",
+      "type": "PathItem",
+      "layer": "02 심볼",
+      "uuid": "local:logo_teal",
+      "bounds": {
+        "x": 125.29133605957031,
+        "y": 101.89199829101562,
+        "width": 93.56965637207031,
+        "height": 99.20484924316406
+      },
+      "fill": {
+        "hex": "#009D99"
+      },
+      "hidden": false,
+      "locked": false,
+      "opacity": 100,
+      "pointCount": 8,
+      "closed": true
+    },
+    {
+      "name": "logo_glint",
+      "type": "PathItem",
+      "layer": "02 심볼",
+      "uuid": "local:logo_glint",
+      "bounds": {
+        "x": 181.9275665283203,
+        "y": 51.02362060546875,
+        "width": 45.92124938964844,
+        "height": 45.9212646484375
+      },
+      "fill": {
+        "hex": "#009D99"
+      },
+      "hidden": false,
+      "locked": false,
+      "opacity": 100,
+      "pointCount": 4,
+      "closed": true
+    },
+    {
+      "name": "business_name",
+      "type": "TextFrame",
+      "layer": "01 상호",
+      "uuid": "local:business_name",
+      "bounds": {
+        "x": 342.7993700787402,
+        "y": 70.06367077525535,
+        "width": 649.8028346456691,
+        "height": 114.99076868570981
+      },
+      "fill": {
+        "hex": "#112F54"
+      },
+      "hidden": false,
+      "locked": false,
+      "opacity": 100,
+      "contents": "서울바른치과",
+      "font": "Pretendard-ExtraBold",
+      "fontSize": 127.98972514583353,
+      "tracking": -18,
+      "overflow": false,
+      "glyphs": [
+        6940,
+        8376,
+        5652,
+        4984,
+        10328,
+        1788
+      ],
+      "fontHash": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
+      "advance": 652.177643998961
+    }
+  ],
+  "truncated": false,
+  "failed": [],
+  "warnings": [],
+  "colorMode": "RGB"
+}

@@ -1,0 +1,29 @@
+{
+  "browser": "159.0.8154.59",
+  "widths": [
+    1340,
+    375,
+    1024,
+    320
+  ],
+  "filtersByName": true,
+  "darkMode": true,
+  "compare": {
+    "cards": 2,
+    "swatches": 6,
+    "boxes": 2
+  },
+  "axe": "4.14.1",
+  "violations": 0,
+  "approved": 0,
+  "externalRequests": 0,
+  "counts": [
+    20,
+    8,
+    5,
+    3,
+    20
+  ],
+  "archive": 5,
+  "errors": []
+}

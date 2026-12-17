@@ -1,0 +1,11 @@
+{
+  "platform": "darwin",
+  "installs": [],
+  "comRegistered": false,
+  "automationAvailable": false,
+  "bridge": "applescript",
+  "running": false,
+  "notes": [
+    "No Illustrator.app found under /Applications or ~/Applications."
+  ]
+}

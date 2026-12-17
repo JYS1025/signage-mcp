@@ -1,0 +1,11 @@
+{
+  "category": "dental_clinic",
+  "businessName": "서울바른치과",
+  "productionWidthMm": 4000,
+  "productionHeightMm": 900,
+  "background": "#FFFFFF",
+  "primary": "#112F54",
+  "accent": "#009D99",
+  "logo": "test-vector",
+  "font": "Pretendard-ExtraBold"
+}

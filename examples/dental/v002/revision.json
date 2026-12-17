@@ -1,0 +1,38 @@
+{
+  "proposal": {
+    "fraction": 1,
+    "tracking": 26,
+    "observed": [
+      "시안의 좌우 여백 차이가 큽니다.",
+      "상호를 확대할 여지가 있습니다.",
+      "축소 시 인접한 획 사이의 간격을 확인하세요."
+    ],
+    "reason": "상호 영역을 넓게 사용하고 좁은 획 간격을 완화"
+  },
+  "diff": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "name": "business_name",
+        "fields": [
+          "x",
+          "y",
+          "fontSize",
+          "tracking"
+        ]
+      }
+    ],
+    "paletteChanged": [],
+    "documentChanged": []
+  },
+  "updates": [
+    {
+      "name": "business_name",
+      "x": 280.9133858267717,
+      "y": 61.954973820347874,
+      "fontSize": 146.0403896715406,
+      "tracking": 26
+    }
+  ]
+}

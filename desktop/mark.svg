@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.27" y2="1"><stop stop-color="#62dcff"/><stop offset=".48" stop-color="#187cf5"/><stop offset="1" stop-color="#1647c5"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ddf1ff"/></linearGradient>
+ <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#166df8"/><stop offset="1" stop-color="#133d9b"/></linearGradient>
+ <path id="case" d="M512 66C300 66 203 66 135 135S66 300 66 512s0 309 69 377 165 69 377 69 309 0 377-69 69-165 69-377 0-309-69-377S724 66 512 66z"/>
+ <rect id="sign" x="177" y="341" width="670" height="401" rx="64"/>
+ </defs>
+ <use href="#case" fill="#111b34" opacity=".14" transform="translate(0,14)"/>
+ <use href="#case" fill="url(#sky)" stroke="#85caff" stroke-width="3"/>
+ <g fill="none" stroke="#dcf4ff" stroke-width="29" stroke-linecap="round">
+ <path d="M250 237h524M345 237v114M679 237v114"/>
+ </g>
+ <use href="#sign" fill="#00235d" opacity=".25" transform="translate(0,26)"/>
+ <use href="#sign" fill="#93caef" transform="translate(0,12)"/>
+ <use href="#sign" fill="url(#face)" stroke="white" stroke-width="4"/>
+ <path fill="url(#ink)" d="M260 461a38 38 0 0 1 38-38h143l-86 218H240l76-180z"/>
+ <path fill="#0dbbb7" d="M389 641l84-218 54 140-31 78z"/>
+ <g fill="none" stroke="#255ac9" stroke-width="32" stroke-linecap="round"><path d="M591 479h168m-168 79h129M591 637h72"/></g>
+ <g transform="translate(650 560) rotate(-6)">
+  <path fill="#182948" stroke="#fff" stroke-width="20" stroke-linejoin="round" d="M0 0l216 151-99 11 57 112-59 30-56-113L0 266z"/>
+ </g>
+</svg>
