@@ -27,6 +27,7 @@ const required = [
 ];
 
 function inspectName(name) {
+  if (/\.(?:onnx|onnx_data|wasm|safetensors)$/i.test(name)) throw Error("모델과 런타임은 빌드 전용 파일입니다.");
   if (/[\x00-\x1f\x7f]/.test(name)) throw Error("파일 이름에 제어 문자가 있습니다.");
   if (local.test(name)) throw Error("개인 자료 또는 로컬 산출물이 포함되었습니다. Git 파일 목록을 확인하세요.");
   if (

@@ -41,7 +41,9 @@ corepack pnpm run verify:codex
 
 ### 배포판 만들기
 
-Apple Silicon Mac에서 두 플랫폼용 패키지를 만든다. [배포 설정](../scripts/chat-release.mjs)은 패키지 이름과 [Node.js 배포본](https://nodejs.org/dist/v24.24.0/) 해시, [설치 안내서](guides/setup.pdf), [예문](guides/setup-prompts.txt)을 관리한다. 깨끗한 임시 경로에 컴파일하고 대상별 런타임을 확인한다.
+Apple Silicon Mac에서 두 플랫폼용 패키지를 만든다. [배포 설정](../scripts/chat-release.mjs)은 패키지 이름과 [Node.js 배포본](https://nodejs.org/dist/v24.24.0/) 해시, [인쇄용 안내서](guides/setup.pdf), [휴대폰 안내서](guides/setup-mobile.pdf), [예문](guides/setup-prompts.txt)을 관리한다. 깨끗한 임시 경로에 컴파일하고 대상별 런타임을 확인한다.
+
+문서를 바꾸면 [GitHub 설치 요청](../README.md#github-주소로-설치하기), [설치문장.txt](guides/설치문장.txt) 전체, 세 안내서와 예문의 주소·명령·대상 폴더를 대조한다. GitHub 설치는 인쇄용 2쪽과 휴대폰용 3~4쪽, ZIP 설치는 인쇄용 9쪽과 휴대폰용 17~18쪽에서 시작한다. [FIRST.txt](guides/FIRST.txt)의 한 줄은 학습판 `Chat`에서 쓴다. [문서 검사](../tests/repository.test.mjs)는 검토표, 후보 저장, 첫 시안 대조 순서와 문서의 이동 링크를 확인한다. GitHub로 설치할 때는 인쇄용 9쪽, 휴대폰용 17쪽에서 시작한다. [검사기](../scripts/check-chat-package.mjs)는 새로 만든 ZIP의 문서를 원본과 비교한다. 기존 `deliverables`의 0.5.0은 당시 ZIP 해시와 당시 안내 파일 3개의 고정 해시로 검사한다.
 
 ```sh
 corepack pnpm run chat:pack
@@ -50,6 +52,31 @@ corepack pnpm run verify:chat "Mac ZIP 경로" "Windows ZIP 경로"
 ```
 
 빌드 결과는 `.work/releases/` 아래 새 폴더에 남는다. 마지막 명령에는 빌드가 출력한 두 ZIP 경로를 순서대로 넣는다. ZIP의 인접한 `.sha256`과 생성 기록도 필요하다. 인수 없는 `verify:chat`은 [기록된 두 ZIP](evidence/chat/packages-0.5.0.json)과 체크섬이 `deliverables/`에 따로 있을 때만 사용한다. 실행 확인은 Mac에 한정되며 Windows 파일은 정적 검사한다.
+
+### 학습판 0.6.0
+
+[GitHub 설치 요청](../README.md#소스에서-시작하기)은 새 빈 폴더에 복제한 다음 의존성과 서브모듈을 준비하고 아래 첫 명령까지 실행한다. 두 번째 명령은 Codex CLI가 있는 개발 환경의 별도 시험이다.
+
+```sh
+corepack pnpm run chat:setup:learning
+corepack pnpm run verify:github
+```
+
+[설치기](../scripts/setup-learning.mjs)가 공개 모델 파일을 받고 SHA-256을 확인한다. 저장소와 같은 상위 폴더에 `SignageMCP/Chat`과 `SignageMCP/References`를 만든다. 사용자 폴더 신뢰나 전역 설정은 바꾸지 않는다. 재실행 시 설치 표식과 문서, 연결 설정이 일치해야 한다. 다르면 새 빈 위치에서 설치하고 기존 자료는 원래 자리에 보존한다. [보호 시험](../tests/source-learning.test.mjs)은 충돌과 링크, 재실행, 연결된 모델 보존을 검사한다. `verify:github`는 임시 프로필과 합성 PNG로 실행한다. 결과는 [검증 기록](evidence/chat/codex-github.json)에 있다.
+
+모델 단독 시험과 ZIP 패키징은 기본 설치와 `setup` 뒤 아래 순서로 진행한다. `vision:setup`과 `chat:setup:learning`은 처음 한 번 [고정한 공개 파일](../scripts/prepare-vision.mjs) 약 200MB를 받아 해시를 검사한다. 별도로 받은 학습판 ZIP에는 실행용 모델이 들어 있다. 모델 파일과 설치본은 Git에 넣지 않는다.
+
+```sh
+corepack pnpm run vision:setup
+corepack pnpm run verify:vision
+corepack pnpm run chat:learning
+corepack pnpm run chat:learning:windows
+corepack pnpm run verify:learning "<Mac ZIP>" "<Windows ZIP>"
+```
+
+마지막 세 명령은 Apple Silicon Mac 기준이다. 배포본은 전용 새 스테이지에서 컴파일한다. 두 빌드의 모델 디렉터리와 고지를 확인하고 Mac ZIP에서 실제 Codex CLI를 임시 프로필과 모의 응답으로 실행한다. 경로 없이 실행하면 [기록한 두 배포본](evidence/chat/packages-0.6.0.json)과 체크섬이 `deliverables`에 있어야 한다. `verify:vision`은 배포 ZIP 없이 합성 자료로 [학습·철회](LEARNING.md)를 시험한다.
+
+`SIGNAGE_VISION_ARCHIVES`는 개발자가 고정 다운로드 7개를 이미 갖고 있을 때만 지정한다. 파일명과 SHA-256은 준비 스크립트를 따른다. 사용자 자료나 설치 폴더를 지정하지 않는다. 텍스트 모델은 빌드 때만 사용한다. 개발용 캐시는 `.work/vision-v1`에 약 100MiB를 쓴다. 독립 개발용 캐시는 `corepack pnpm run vision:clean`으로 지울 수 있다. GitHub 학습판에 연결된 저장소는 이 모델을 실행할 때도 사용하므로 정리를 중단한다. 구성·해시가 달라진 캐시는 보존하며 기존 ZIP이나 `References`를 건드리지 않는다.
 
 ## 예제 자료실 만들기
 

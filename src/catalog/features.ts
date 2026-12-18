@@ -217,16 +217,40 @@ export function analyzePixels(
 ): Features {
   if (width < 12 || height < 12 || width * height > 2_000_000 || data.length !== 4 * width * height)
     throw Error("분석용 이미지 크기 오류");
-  const bins = new Map<number, { count: number; border: number; r: number; g: number; b: number }>();
+  const bins = new Map<
+    number,
+    { count: number; border: number; interior: number; sum: RGB; r: number; g: number; b: number }
+  >();
   function at(i: number): RGB {
     return [data[i]!, data[i + 1]!, data[i + 2]!];
+  }
+  function bin(i: number) {
+    return (data[i]! >> 4) * 256 + (data[i + 1]! >> 4) * 16 + (data[i + 2]! >> 4);
   }
   const band = Math.max(1, Math.round(Math.min(width, height) * 0.04));
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
-      const [r, g, b] = at(4 * (x + y * width));
-      const key = (r >> 4) * 256 + (g >> 4) * 16 + (b >> 4);
-      const n = bins.get(key) ?? { count: 0, border: 0, r: 0, g: 0, b: 0 };
+      const i = 4 * (x + y * width);
+      const [r, g, b] = at(i);
+      const key = bin(i);
+      const n = bins.get(key) ?? { count: 0, border: 0, interior: 0, sum: [0, 0, 0] as RGB, r: 0, g: 0, b: 0 };
+      // Anti-aliased letter edges can outnumber a real accent in a small preview.
+      // Count the interior of each colour bin after one cross-shaped erosion.
+      if (
+        x > 0 &&
+        x + 1 < width &&
+        y > 0 &&
+        y + 1 < height &&
+        bin(i - 4) === key &&
+        bin(i + 4) === key &&
+        bin(i - 4 * width) === key &&
+        bin(i + 4 * width) === key
+      ) {
+        n.interior++;
+        n.sum[0] += r;
+        n.sum[1] += g;
+        n.sum[2] += b;
+      }
       n.count++;
       n.r += r;
       n.g += g;
@@ -239,16 +263,18 @@ export function analyzePixels(
     .sort((a, b) => b.count - a.count);
   const bg = palette.reduce((best, current) => (current.border > best.border ? current : best));
   const fg = palette.find((p) => distance(p.c, bg.c) > 64);
-  const ac = fg
-    ? palette.find(
-        (p) =>
-          distance(p.c, bg.c) > 64 &&
-          distance(p.c, fg.c) > 62 &&
-          p.count >= 0.004 * width * height &&
-          contrastRatio(code(p.c), code(bg.c)) >= 2
-      )
-    : undefined;
-  const colors = { background: code(bg.c), primary: code(fg?.c ?? bg.c), accent: ac ? code(ac.c) : null };
+  const background = code(bg.c);
+  let accent: string | null = null,
+    best = 0;
+  if (fg)
+    for (const { count, interior, sum } of palette) {
+      if (interior <= best || count < 0.004 * width * height) continue;
+      const c = sum.map((channel) => channel / interior) as RGB;
+      if (distance(c, bg.c) <= 64 || distance(c, fg.c) <= 62 || contrastRatio(code(c), background) < 2) continue;
+      accent = code(c);
+      best = interior;
+    }
+  const colors = { background, primary: code(fg?.c ?? bg.c), accent };
   const contrast = round(contrastRatio(colors.background, colors.primary));
   const rows = Array<number>(height).fill(0),
     cols = Array<number>(width).fill(0);

@@ -142,13 +142,21 @@ for (const key of [".mcp.json", ".agents/mcp_config.json"]) {
     const wide = await call("signage_study", { category: form.category });
     assert(!wide.candidates.includes("palette"));
     assert.equal(wide.tests.find((t) => t.key === "palette").exceptions, 3);
+    assert.equal(wide.comparison.total, 12);
+    assert.equal(wide.comparison.matches.find((m) => m.key === "logo").matched, 12);
+    assert(!wide.comparison.matches.some((m) => m.key === "palette"));
     const walls = await call("signage_study", { category: form.category, kind: "wall" });
     const tone = walls.tests.find((t) => t.key === "palette");
     assert.equal(walls.canPublish, false);
     assert.equal(walls.applied, false);
     assert.equal(walls.source, "synthetic");
     assert(tone.pass && tone.train === 3 && tone.check === 2);
+    assert.equal(walls.comparison.total, 8);
+    assert.equal(walls.comparison.matches.find((m) => m.key === "logo").matched, 8);
+    assert.equal(walls.comparison.matches.find((m) => m.key === "palette").matched, 0);
+    assert.equal((await call("signage_study", { category: form.category, mood: "clean" })).comparison.total, 4);
     const short = await call("signage_study", { category: "hospital" });
+    assert.equal(short.comparison, null);
     assert.equal(short.missing, 2);
     assert.equal(short.candidates.length, 0);
     for (const [tool, args] of [

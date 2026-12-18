@@ -39,7 +39,13 @@ const receipt = z.discriminatedUnion("operation", [
 export type Work =
   | { operation: "copy"; state: Snapshot; edits: Edit[]; sha256: string }
   | { operation: "create"; brief: Brief; plan: DesignPlan; version: "v001" | "v002" };
-export type Saved = { folderId: string; file: string; before?: Buffer; after: Buffer };
+export type Saved = {
+  folderId: string;
+  file: string;
+  before?: Buffer;
+  after: Buffer;
+  edited?: Snapshot["selected"];
+};
 export type HostInfo = { available: boolean; running: boolean; connection: "applescript" | "com" | "none" };
 export interface Host {
   status(): Promise<HostInfo>;
@@ -305,6 +311,6 @@ export class IllustratorHost implements Host {
       sha256: final,
       after: hash(after),
     });
-    return { folderId, file, before, after };
+    return { folderId, file, before, after, ...(record.operation === "copy" ? { edited: record.edited } : {}) };
   }
 }

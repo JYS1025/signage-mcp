@@ -10,6 +10,7 @@ export const questions = [
 ];
 export const prepareQuestion = "내 치과 폴더의 벽면 간판 PNG로 검토표만 만들어 줘. 스킬은 아직 저장하지 마.";
 export async function offlineConversation() {
+  let scripted, observed;
   let step = 0,
     ticket;
   const path = "/" + randomUUID() + "/v1";
@@ -37,6 +38,18 @@ export async function offlineConversation() {
       status: "completed",
       content: [{ type: "output_text", text }],
     });
+    if (id > 11 && scripted) {
+      assert(["signage_memory", "signage_plan_new"].includes(scripted.tool));
+      if (!scripted.called) {
+        assert(JSON.stringify(last).includes(scripted.question));
+        scripted.called = true;
+        return call(scripted.tool, scripted.args);
+      }
+      assert(last.output.every((x) => x.type === "input_text"));
+      observed = data();
+      scripted = undefined;
+      return say(observed.message ?? "변경안을 검토해 주세요.");
+    }
     switch (id) {
       case 1:
         assert(JSON.stringify(last).includes(questions[0]));
@@ -103,7 +116,12 @@ export async function offlineConversation() {
           return call("signage_local_skills", { action: "study", code, approved: [1, 2, 3, 4, 5, 6] });
         }
         assert(inputText.includes("상호 너비와 배경 밝기"));
-        return call("signage_local_skills", { action: "save", code, keys: ["width", "tone"] });
+        return call("signage_local_skills", {
+          action: "save",
+          code,
+          keys: ["width", "tone"],
+          ...(inputText.includes("정보 위계만") ? { visual: ["emphasis"] } : {}),
+        });
       }
       default:
         throw Error("예상하지 않은 대화 요청입니다.");
@@ -144,6 +162,15 @@ export async function offlineConversation() {
   return {
     url: "http://127.0.0.1:" + http.address().port + path,
     steps: () => step,
+    plan(tool, args, question) {
+      assert(step >= 11 && !scripted);
+      observed = undefined;
+      scripted = { tool, args, question };
+    },
+    observed() {
+      assert(!scripted && observed);
+      return observed;
+    },
     close() {
       http.close();
       http.closeAllConnections();

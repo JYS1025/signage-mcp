@@ -1,0 +1,121 @@
+{
+  "modelId": "clip-b32-6b7c523-q8-sign-v1",
+  "phrases": 16,
+  "imagesEncoded": 126,
+  "networkFetches": 0,
+  "examples": 7,
+  "approved": 6,
+  "heldOut": 2,
+  "selected": [
+    "emphasis"
+  ],
+  "restarts": 5,
+  "cycle": {
+    "confirmed": 3,
+    "heldAtTwo": true,
+    "guideCompared": true,
+    "proposedLogoPercent": 91,
+    "automaticTrackingExcluded": true,
+    "thumbnailHeightPx": [
+      18,
+      20
+    ],
+    "beforeAfterSHA256": [
+      "7f4a78bedf9091a16ba7d7f1ce7b08e532cf67cb601e8ff2ee7e4161dfbc8775",
+      "a2dd858ab90022140bd6679e309d2358134ad5f8f2d22f1c6d7662f2e758cfbb"
+    ],
+    "rejectionBlocked": true,
+    "withdrawalRestored": true,
+    "applied": false
+  },
+  "oppositePreferences": [
+    {
+      "syntheticPreference": "smaller",
+      "orders": 8,
+      "trained": {
+        "logoPercent": 90,
+        "leaveOneOut": "8/8"
+      },
+      "withdrawn": {
+        "logoPercent": 91,
+        "leaveOneOut": null
+      }
+    },
+    {
+      "syntheticPreference": "larger",
+      "orders": 8,
+      "trained": {
+        "logoPercent": 110,
+        "leaveOneOut": "8/8"
+      },
+      "withdrawn": {
+        "logoPercent": 109,
+        "leaveOneOut": null
+      }
+    }
+  ],
+  "colors": {
+    "cool": 4,
+    "warm": 4,
+    "abstained": 4
+  },
+  "variations": {
+    "total": {
+      "count": 48,
+      "held": {
+        "simplicity": 17,
+        "emphasis": 5,
+        "temperature": 0,
+        "variety": 15
+      }
+    },
+    "light": {
+      "count": 24,
+      "held": {
+        "simplicity": 6,
+        "emphasis": 5,
+        "temperature": 0,
+        "variety": 6
+      }
+    },
+    "dark": {
+      "count": 24,
+      "held": {
+        "simplicity": 11,
+        "emphasis": 0,
+        "temperature": 0,
+        "variety": 9
+      }
+    },
+    "byRatio": {
+      "3.2": {
+        "count": 16,
+        "held": {
+          "simplicity": 12,
+          "emphasis": 1,
+          "temperature": 0,
+          "variety": 7
+        }
+      },
+      "4.8": {
+        "count": 16,
+        "held": {
+          "simplicity": 4,
+          "emphasis": 2,
+          "temperature": 0,
+          "variety": 6
+        }
+      },
+      "6.4": {
+        "count": 16,
+        "held": {
+          "simplicity": 1,
+          "emphasis": 2,
+          "temperature": 0,
+          "variety": 2
+        }
+      }
+    }
+  },
+  "realIllustrator": false
+}

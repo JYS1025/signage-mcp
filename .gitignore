@@ -8,6 +8,10 @@ coverage/
 *.log
 *.zip
 *.zip.sha256
+*.onnx
+*.wasm
+*.onnx_data
+*.safetensors
 *.app/
 *.dmg
 *.exe
@@ -58,6 +62,7 @@ illustrator-proof-*/
 
 # Only reviewed artwork and documentation belong in source control.
 !/docs/guides/setup.pdf
+!/docs/guides/setup-mobile.pdf
 !/docs/guides/editing.pdf
 !/desktop/mark.svg
 !/desktop/chatgpt-logo-white.svg
@@ -66,6 +71,8 @@ illustrator-proof-*/
 !/docs/assets/signage-mcp-dark.webp
 !/examples/dental/v00[12]/preview*.png
 !/docs/evidence/chat/*.png
+!/docs/evidence/skill-research/layout-11.png
+!/docs/evidence/skill-research/layout-22.png
 !/docs/evidence/gallery/*.png
 !/docs/evidence/desktop/0[1-9]-*.png
 !/docs/evidence/desktop/1[0-9]-*.png

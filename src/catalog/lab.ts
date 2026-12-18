@@ -50,8 +50,9 @@ const scopeLabel = (s: Focus) =>
     .filter(Boolean)
     .join(" · ");
 
-type Sample = { item: Entry; confirmed: Review };
-function value(s: Sample, key: Metric): string | number | null {
+export type Sample = { item: Entry; confirmed: Review };
+export type Observation = { item: Pick<Entry, "observed">; confirmed: Pick<Review, "title" | "mood" | "logo"> };
+function value(s: Observation, key: Metric): string | number | null {
   const r = s.confirmed,
     o = s.item.observed,
     b = r.title!;
@@ -110,7 +111,34 @@ type Rule = {
   pass: boolean;
   reason: string;
 };
-function testHypothesis(key: Metric, train: Sample[], hold: Sample[]): Rule {
+// A missing observation is neither a match nor a measured difference.
+function match(s: Observation, { key, target, band }: Pick<Rule, "key" | "target" | "band">) {
+  const v = value(s, key);
+  if (v === null) return null;
+  return typeof v === "number" && typeof target === "number" ? Math.abs(v - target) <= band! + 1e-6 : v === target;
+}
+export function checkMetric(s: Observation, r: Pick<Rule, "key" | "target" | "band" | "display">) {
+  const actual = value(s, r.key),
+    ok = match(s, r);
+  const text = actual === null ? "미확인" : human(r.key, actual);
+  return {
+    key: r.key,
+    ok,
+    text,
+    line:
+      metricNames[r.key] +
+      "    기준 " +
+      r.display +
+      "    현재 " +
+      text +
+      "    " +
+      (ok === null ? "판정 보류" : ok ? "범위 안" : "범위 밖"),
+  };
+}
+export function repeated(matches: number, total: number, checked: number, held: number) {
+  return matches >= 3 && matches / total >= 0.7 && checked >= 2 && checked / held >= 0.66;
+}
+export function testHypothesis(key: Metric, train: Sample[], hold: Sample[]): Rule {
   const vals = train.map((s) => value(s, key)).filter((v) => v !== null);
   const band = tolerance[key] ?? null;
   let target: string | number = "자료 없음";
@@ -122,18 +150,11 @@ function testHypothesis(key: Metric, train: Sample[], hold: Sample[]): Rule {
       target = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))[0]![0];
     }
   }
-  function agrees(s: Sample) {
-    const v = value(s, key);
-    return (
-      v !== null &&
-      (typeof v === "number" && typeof target === "number" ? Math.abs(v - target) <= band! + 1e-6 : v === target)
-    );
-  }
+  const agrees = (s: Sample) => match(s, { key, target, band }) === true;
   const trainCount = train.filter(agrees).length,
     checkCount = hold.filter(agrees).length;
   const all = [...train, ...hold];
-  const pass =
-    trainCount >= 3 && trainCount / train.length >= 0.7 && checkCount >= 2 && checkCount / hold.length >= 0.66;
+  const pass = repeated(trainCount, train.length, checkCount, hold.length);
   const reason = pass
     ? "분리한 사례에서도 반복됨"
     : vals.length < 3
@@ -160,21 +181,12 @@ function testHypothesis(key: Metric, train: Sample[], hold: Sample[]): Rule {
   };
 }
 
-// Fixed measurement tools, finite decisions, one deterministic split per corpus.
-// Hypotheses are fitted only on train. Validation cases are never retried as training cases.
-export function study(entries: Entry[], input: Focus) {
-  const scope = focus.parse(input);
+function collect(entries: Entry[], scope: Focus, exclude: Sample[] = []) {
   const demo = scope.source === "demo";
-  const trace: Array<{ stage: string; note: string }> = [];
-  const record = (stage: string, note: string) => trace.push({ stage, note });
-  const seen = new Set<string>();
+  const seen = new Set(exclude.map((s) => s.item.sha));
   const examples = entries.filter((e) => e.source === "demo");
   const candidates: Sample[] = [];
   const counts = { category: 0, unconfirmed: 0, otherScope: 0, outside: 0, duplicate: 0, example: 0 };
-  record(
-    "범위 설정",
-    scopeLabel(scope) + " · " + (demo ? "연습 자료" : "사용을 승인한 작업") + " · 가로세로비 2.8~7"
-  );
   const rows = [...entries].filter((e) => e.source === scope.source).sort((a, b) => a.id.localeCompare(b.id));
   for (const item of rows) {
     const r = item.review;
@@ -196,13 +208,34 @@ export function study(entries: Entry[], input: Focus) {
       counts.example++;
       continue;
     }
-    if (seen.has(item.sha) || candidates.some((c) => sameExport(c.item.observed, item.observed))) {
+    const duplicate = (c: Sample) => sameExport(c.item.observed, item.observed);
+    if (seen.has(item.sha) || candidates.some(duplicate) || exclude.some(duplicate)) {
       counts.duplicate++;
       continue;
     }
     seen.add(item.sha);
     candidates.push({ item, confirmed: r });
   }
+  return { counts, candidates };
+}
+
+// Keep source files and review metadata out of Study, persisted v1 rules and MCP results.
+export function study(entries: Entry[], input: Focus) {
+  return studyWithCases(entries, input).result;
+}
+
+// Fixed measurement tools, finite decisions, one deterministic split per corpus.
+// Hypotheses are fitted only on train. Validation cases are never retried as training cases.
+export function studyWithCases(entries: Entry[], input: Focus) {
+  const scope = focus.parse(input);
+  const demo = scope.source === "demo";
+  const trace: Array<{ stage: string; note: string }> = [];
+  const record = (stage: string, note: string) => trace.push({ stage, note });
+  const { counts, candidates } = collect(entries, scope);
+  record(
+    "범위 설정",
+    scopeLabel(scope) + " · " + (demo ? "연습 자료" : "사용을 승인한 작업") + " · 가로세로비 2.8~7"
+  );
   record(
     "근거 확인",
     `업종 사례 ${counts.category}건 중 사용 가능 ${candidates.length}건. 미확인·사용 제외 ${counts.unconfirmed}건, 중복 ${counts.duplicate}건, 다른 조건 ${counts.otherScope}건, 규격 제외 ${counts.outside}건, 연습 중복 ${counts.example}건.`
@@ -254,7 +287,7 @@ export function study(entries: Entry[], input: Focus) {
     split: available ? (i < checkSize ? "검증" : "분석") : "보류",
   }));
   const id = stableHash({ version: 1, scope, dataset, rules, status });
-  return {
+  const result = {
     id,
     scope,
     label: scopeLabel(scope),
@@ -270,8 +303,42 @@ export function study(entries: Entry[], input: Focus) {
     passed,
     canPublish: status === "review",
   };
+  return { result, train, hold };
 }
 export type Study = ReturnType<typeof study>;
+
+// Preserve v1's single exception list on disk, but distinguish missing measurements at review time.
+export function evidenceFor(samples: Sample[], rule: Rule) {
+  const different: string[] = [],
+    unknown: string[] = [];
+  for (const sample of samples) {
+    const test = match(sample, rule);
+    if (test === null) unknown.push(sample.item.sha);
+    else if (!test) different.push(sample.item.sha);
+  }
+  return { matched: samples.length - different.length - unknown.length, different, unknown };
+}
+
+// Descriptive control only. Fit once, then use those exact targets and bands in the other sectors.
+export function compareDemo(entries: Entry[], { result, train, hold }: ReturnType<typeof studyWithCases>) {
+  const { scope, passed } = result;
+  if (scope.source !== "demo" || !passed.length) return null;
+  const peers: Sample[] = [];
+  for (const category of sector.options) {
+    if (category === scope.category) continue;
+    peers.push(...collect(entries, { ...scope, category }, [...train, ...hold, ...peers]).candidates);
+  }
+  if (!peers.length) return null;
+  return {
+    scope: "다른 업종의 합성 예제에 지정한 종류와 분위기 조건을 똑같이 적용했습니다.",
+    total: peers.length,
+    matches: passed.map((rule) => {
+      const { matched, unknown } = evidenceFor(peers, rule);
+      return { key: rule.key, matched, unknown: unknown.length };
+    }),
+    note: "다른 업종에서도 반복되는지 보는 참고 수치입니다. 업종 고유의 특징이나 취향으로 단정하지 마세요.",
+  };
+}
 // Exploratory subgroup search. Never optimize thresholds and never publish from discovery.
 export function discover(entries: Entry[], origin: Focus["source"]) {
   const mode = source.parse(origin);
@@ -352,7 +419,7 @@ const recordSchema = z
   .strict();
 type Stored = z.infer<typeof recordSchema>;
 export const selection = z.object({ study: digest, scope: focus, keys: z.array(metric).min(1).max(10) }).strict();
-const folderName = (scope: Focus, id: string) =>
+export const folderName = (scope: Focus, id: string) =>
   "signage-" + (scope.source === "demo" ? "demo-" : "") + scope.category.replace("_", "-") + "-" + id.slice(0, 16);
 function markdown(s: Study, chosen: Rule[], id: string, portable = false) {
   const title = s.scope.kind ? s.label + "(가로형)" : s.label + " 가로 간판";

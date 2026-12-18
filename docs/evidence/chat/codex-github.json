@@ -1,0 +1,177 @@
+{
+  "codex": "signage-proof/0.177.4",
+  "installation": "source-learning",
+  "isolatedWorkspace": true,
+  "localStudy": {
+    "syntheticInputs": 6,
+    "heldOut": 2,
+    "selected": [
+      "width",
+      "tone"
+    ],
+    "selectedVisual": [
+      "emphasis"
+    ],
+    "unchanged": true,
+    "referenceImagesSent": 0,
+    "globalInstallation": false
+  },
+  "revisionCycle": {
+    "confirmed": 3,
+    "heldAtTwo": true,
+    "guideCompared": true,
+    "proposedLogoPercent": 91,
+    "automaticTrackingExcluded": true,
+    "thumbnailHeightPx": [
+      18,
+      20
+    ],
+    "beforeAfterSHA256": [
+      "7f4a78bedf9091a16ba7d7f1ce7b08e532cf67cb601e8ff2ee7e4161dfbc8775",
+      "a2dd858ab90022140bd6679e309d2358134ad5f8f2d22f1c6d7662f2e758cfbb"
+    ],
+    "rejectionBlocked": true,
+    "withdrawalRestored": true,
+    "applied": false
+  },
+  "server": "signage-illustrator",
+  "tools": [
+    "signage_status",
+    "signage_selection",
+    "signage_plan_edit",
+    "signage_plan_new",
+    "signage_apply",
+    "signage_clear",
+    "signage_references",
+    "signage_study",
+    "signage_local_skills",
+    "signage_memory"
+  ],
+  "status": {
+    "available": false,
+    "running": false,
+    "connection": "applescript",
+    "autoLaunch": false,
+    "privatePanel": false
+  },
+  "actions": [
+    "B · 문자   크기 105%",
+    "A · 벡터   크기 90%",
+    "C · 전화번호   오른쪽 3 mm"
+  ],
+  "practice": {
+    "operation": "practice",
+    "practice": true,
+    "illustrator": false,
+    "filesCreated": 0
+  },
+  "duplicateBlocked": true,
+  "directPngs": 4,
+  "examples": {
+    "total": 20,
+    "dentalWalls": 5,
+    "paletteCandidate": true,
+    "applied": false
+  },
+  "offlineConversation": {
+    "mockResponses": 61,
+    "turns": [
+      [
+        "signage_selection",
+        "signage_plan_edit"
+      ],
+      [
+        "signage_apply"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ]
+    ],
+    "beforeAfterImages": 2,
+    "customUI": false
+  },
+  "draftCleared": true,
+  "externalModelCalls": 0,
+  "illustratorTested": false
+}

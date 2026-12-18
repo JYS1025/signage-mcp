@@ -8,7 +8,7 @@ import { DeskError } from "../errors.js";
 import { inputs } from "../illustrator/session.js";
 import { Catalog, filters } from "./catalog.js";
 import { analyzePixels, sector, kind, mood } from "./features.js";
-import { discover, study } from "./lab.js";
+import { compareDemo, discover, studyWithCases } from "./lab.js";
 import { seedSamples } from "./samples.js";
 
 // Populate only on the first request. No filesystem path, saved catalog or model-provided data source.
@@ -105,7 +105,8 @@ export async function studyExamples(raw: unknown) {
       })),
     };
   }
-  const s = study(rows, { source: "demo", category, kind, mood });
+  const cases = studyWithCases(rows, { source: "demo", category, kind, mood });
+  const s = cases.result;
   return {
     ...demo,
     group: s.label,
@@ -114,6 +115,7 @@ export async function studyExamples(raw: unknown) {
     missing: Math.max(0, s.minimum - s.count),
     canPublish: false,
     candidates: s.passed.map((r) => r.key),
+    comparison: compareDemo(rows, cases),
     tests: s.rules.map(({ support, exceptions, ...r }) => ({ ...r, exceptions: exceptions.length })),
     trace: s.trace,
   };

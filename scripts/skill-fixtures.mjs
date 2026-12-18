@@ -34,3 +34,36 @@ export function skillFixtures(target, count = 6) {
     });
   }
 }
+
+// A controlled stress test, not a library of independent designs. Geometry covaries with
+// the background. Left logo placement stays constant. The PNG reader never gets these labels.
+export function layoutFixtures(target) {
+  const prefixes = ["미소", "푸른", "솔빛", "가온", "은하", "하늘", "희망", "한강"];
+  for (let n = 0; n < 32; n++) {
+    const lower = n % 2 === 1;
+    const brief = BriefSchema.parse({
+      category: "dental_clinic",
+      businessName:
+        prefixes[(n + Math.floor(n / 8)) % 8] + ["연습", "실험", "시범", "예시"][Math.floor(n / 8)] + "치과",
+      productionWidthMm: 3650 + n * 25,
+      productionHeightMm: 900,
+      background: lower ? "#10305A" : "#FFFFFF",
+      primary: lower ? "#FFFFFF" : "#10305A",
+      accent: lower ? "#65D4BE" : "#009983",
+      logoPercent: 84 + (n % 5) * 2,
+    });
+    const { plan } = reviseName(initialPlan(brief), brief, 0.9, 17 + (n % 7) * 3);
+    const offset = (lower ? 0.15 : -0.15) * plan.document.height;
+    for (const el of plan.elements) {
+      if (el.type === "text") el.y += offset;
+      if (el.type === "path")
+        for (const point of el.points) {
+          point.y += offset;
+          point.in[1] += offset;
+          point.out[1] += offset;
+        }
+    }
+    const data = renderLocal(plan, [400]).images.get(400);
+    writeFileSync(join(target, String(n + 1).padStart(2, "0") + ".png"), data, { flag: "wx", mode: 0o600 });
+  }
+}

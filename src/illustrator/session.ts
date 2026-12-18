@@ -3,11 +3,10 @@ import { z } from "zod";
 import { OperationQueue } from "#mcp/illustrator/bridge/queue.js";
 import { asBrief, fields, version } from "../form.js";
 import { DeskError } from "../errors.js";
-import { initialPlan, reviseName } from "../design.js";
+import { buildDraft } from "./draft.js";
+import type { MemorySession } from "../learning/memory.js";
+import { memoryCode } from "../learning/protocol.js";
 import { dimensions } from "../brief.js";
-import { observe, lettering } from "../quality.js";
-import { renderLocal } from "../render.js";
-import { nativeJob } from "../native.js";
 import { changes, checkEdits, describe, describeEdit, localEdits, prompt, type Snapshot } from "./selection.js";
 import { problem } from "./script.js";
 import { training } from "./training.js";
@@ -38,6 +37,11 @@ export const inputs = {
   signage_clear: empty,
 };
 export type Tool = keyof typeof inputs;
+export const learningInputs = {
+  ...inputs,
+  signage_plan_new: inputs.signage_plan_new.extend({ memoryCode }),
+  signage_plan_edit: inputs.signage_plan_edit.extend({ memoryCode }),
+};
 export const names = Object.keys(inputs) as Tool[];
 export const serverId = { name: "signage-illustrator", version: "0.4.0" };
 export const help: Record<Tool, string> = {
@@ -53,7 +57,7 @@ export const help: Record<Tool, string> = {
   signage_clear: "미사용 계획과 선택 정보를 폐기한다. 열린 문서와 디스크의 결과물은 건드리지 않는다.",
 };
 type SelectionRef = { key: string; state: Snapshot; sha256: string; expires: number; practice: boolean };
-type Pending = { ticket: string; work: Work; expires: number; practice: boolean };
+type Pending = { ticket: string; work: Work; expires: number; practice: boolean; recheck?: () => void };
 type Reply = Record<string, unknown> & { chatImages?: Buffer[] };
 const url = (b: Buffer) => "data:image/png;base64," + b.toString("base64");
 const ttl = 5 * 60 * 1000;
@@ -64,11 +68,24 @@ export class SignageSession {
   constructor(
     private host: Host,
     private panel = false,
-    private now = () => Date.now()
+    private now = () => Date.now(),
+    private memory?: MemorySession
   ) {}
   private clear() {
     this.ref = undefined;
     this.pending = undefined;
+  }
+  async learn(args: unknown) {
+    if (!this.memory) throw new DeskError("이 대화에 학습 도구가 연결되지 않았습니다.");
+    if (this.queue.size) throw new DeskError("다른 작업이 진행 중입니다.");
+    return this.queue.run(async () => {
+      const intent = args as { action?: unknown; decision?: unknown } | null;
+      // The user's rejection is effective even if later analysis or writing the review fails.
+      if (intent?.action === "review" && intent.decision === "reject") this.pending = undefined;
+      const reply = await this.memory!.invoke(args);
+      if (reply.stage === "suggestion") this.pending = undefined;
+      return reply;
+    });
   }
   async invoke(name: Tool, args: unknown): Promise<Reply> {
     if (!names.includes(name)) throw new DeskError("허용되지 않은 도구입니다.");
@@ -84,15 +101,18 @@ export class SignageSession {
         case "signage_clear":
           empty.parse(args);
           this.clear();
+          this.memory?.clear();
           return { cleared: true };
         case "signage_selection": {
           this.clear();
+          this.memory?.clear();
           const { practice } = inputs.signage_selection.parse(args);
           const sample = practice ? training() : undefined;
           const input = sample ? { state: sample.state, sha256: "" } : await this.host.inspect(this.panel);
           if (!input) return { cancelled: true };
           const key = randomUUID();
           this.ref = { key, ...input, practice, expires: this.now() + ttl };
+          if (!practice) this.memory?.selected(input.state);
           return {
             selection: key,
             practice,
@@ -102,15 +122,20 @@ export class SignageSession {
         }
         case "signage_plan_edit": {
           this.pending = undefined;
-          const spec = inputs.signage_plan_edit.parse(args),
+          const spec = (this.memory ? learningInputs : inputs).signage_plan_edit.parse(args),
             ref = this.ref;
           if (!ref || ref.key !== spec.selection) throw problem("stale");
           if (spec.includePreview && !ref.practice)
             throw new DeskError("실제 선택의 이미지는 채팅에 보내지 않아요. Illustrator에서 확인해 주세요.");
-          if (!!spec.prompt === !!spec.edits)
+          const code = "memoryCode" in spec ? (spec.memoryCode as number | undefined) : undefined;
+          if ([spec.prompt, spec.edits, code].filter(Boolean).length !== 1 || (ref.practice && code !== undefined))
             throw new DeskError("한글 요청이나 수정 값 중 한 가지만 지정해 주세요.");
           const selection = describe(ref.state, this.panel);
-          const edits = spec.prompt ? localEdits(selection, spec.prompt) : checkEdits(selection, spec.edits);
+          const proposal = code ? this.memory!.editSuggestion(code, ref.state) : undefined;
+          const edits = spec.prompt
+            ? localEdits(selection, spec.prompt)
+            : checkEdits(selection, proposal ? [proposal.edit] : spec.edits);
+          this.memory?.clear();
           const actions = edits.map((e) =>
             describeEdit(e, selection.items.find((i) => i.key === e.key)!, !this.panel)
           );
@@ -119,6 +144,7 @@ export class SignageSession {
           this.pending = {
             ticket,
             practice: ref.practice,
+            recheck: proposal?.recheck,
             expires: ref.expires,
             work: { operation: "copy", state: ref.state, edits, sha256: ref.sha256 },
           };
@@ -136,29 +162,37 @@ export class SignageSession {
         }
         case "signage_plan_new": {
           this.clear();
-          const spec = inputs.signage_plan_new.parse(args),
-            brief = asBrief(spec.form),
+          const input = (this.memory ? learningInputs : inputs).signage_plan_new.safeParse(args);
+          if (!input.success) {
+            this.memory?.clear();
+            throw input.error;
+          }
+          const spec = input.data;
+          const code = "memoryCode" in spec ? (spec.memoryCode as number | undefined) : undefined;
+          const proposal = code ? this.memory!.draftProposal(code, spec.form, spec.version) : undefined;
+          let draft;
+          try {
+            draft = proposal?.draft ?? buildDraft(asBrief(spec.form), spec.version);
+          } catch (e) {
+            this.memory?.clear();
+            throw e;
+          }
+          const { brief, plan } = draft,
             dims = dimensions(brief);
-          const first = initialPlan(brief),
-            out = renderLocal(first, [1200]);
-          const layout = lettering(brief, observe(out.images.get(1200)!, 1200, brief, out.inspection));
-          const plan =
-            spec.version === "v001" ? first : reviseName(first, brief, layout.fraction, layout.tracking).plan;
-          nativeJob(brief, plan, spec.version);
           const ticket = randomUUID();
-          const image =
-            this.panel || spec.includePreview
-              ? (plan === first ? out : renderLocal(plan, [1200])).images.get(1200)!
-              : undefined;
+          const image = this.panel || spec.includePreview ? draft.preview() : undefined;
+          this.memory?.drafted(draft, !!proposal);
           this.pending = {
             ticket,
             practice: false,
+            recheck: proposal?.recheck,
             expires: this.now() + ttl,
             work: { operation: "create", brief, plan, version: spec.version },
           };
           const actions = [
             brief.productionWidthMm + " × " + brief.productionHeightMm + " mm  ·  1/" + dims.enlargement,
             "새 RGB 문서  ·  " + (spec.version === "v001" ? "초안" : "수정안") + "  ·  편집 가능한 문자와 벡터",
+            ...(proposal?.actions ?? []),
           ];
           return {
             ticket,
@@ -173,6 +207,7 @@ export class SignageSession {
         case "signage_apply": {
           const p = this.pending;
           this.clear(); // Consume before the first asynchronous operation, even on failure/cancel.
+          this.memory?.clear();
           const { ticket } = inputs.signage_apply.parse(args);
           if (!p || p.ticket !== ticket || p.expires < this.now()) throw problem("stale");
           if (p.practice) {
@@ -186,8 +221,10 @@ export class SignageSession {
               ...(this.panel ? { images: [url(result.before), url(result.image)] } : {}),
             };
           }
+          p.recheck?.();
           const done = await this.host.perform(p.work);
           if (!done) return { cancelled: true };
+          if (p.work.operation === "copy") this.memory?.copied(p.work, done, !!p.recheck);
           return {
             operation: p.work.operation,
             practice: false,

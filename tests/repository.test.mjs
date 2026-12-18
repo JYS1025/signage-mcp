@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { checkLinks, verifyRepository } from "../scripts/check-repo.mjs";
+import { chatDocuments, kitDocs } from "../scripts/chat-release.mjs";
 import { root, scratch, upstream } from "../scripts/workspace.mjs";
 
 // Do not touch the developer's real index or use live configuration and artwork.
@@ -115,6 +116,138 @@ test("README 표지의 기본 이미지와 어두운 테마용 이미지가 모�
         ),
       /없는 경로/
     );
+});
+
+test("학습판 첫 질문은 파일을 열지 않고 내 작업에서 스킬을 만드는 순서로 안내한다", () => {
+  const prompt = readFileSync(join(root, chatDocuments["FIRST.txt"]), "utf8").trim();
+  assert.match(
+    prompt,
+    /^내 간판으로 디자인 스킬을 먼저 만들고 싶어\. 파일은 열지 말고 준비할 일부터 하나씩 알려 줘\.$/
+  );
+  const { start, learn, rules } = kitDocs(true);
+  const phrases = readFileSync(join(root, chatDocuments["PHRASES.txt"]), "utf8");
+  for (const text of [start, phrases, learn]) {
+    const steps = ["검토표만 만들어", "검토번호 [", "저장번호 [", "내-디자인-스킬.txt"];
+    if (text !== start) steps.push("시안 그림만 보여", "저장한 규칙과 비교");
+    let prev = -1;
+    for (const label of steps) {
+      const at = text.indexOf(label);
+      assert(at > prev, label);
+      prev = at;
+    }
+  }
+  assert(start.includes(prompt) && phrases.includes(prompt));
+  for (const path of ["README.md", "docs/CHAT.md"]) {
+    const doc = readFileSync(join(root, path), "utf8");
+    const first = doc.indexOf(prompt);
+    const save = doc.indexOf("내-디자인-스킬.txt");
+    const draft = doc.indexOf("상호 크기 설정 80%");
+    const compare = doc.indexOf("저장한 규칙과 비교해 줘.");
+    const install = doc.indexOf("https://github.com/JYS1025/signage-mcp");
+    assert(install >= 0 && install < first && first < save && save < draft && draft < compare, path);
+    assert(doc.includes("chat:setup:learning"), path);
+  }
+  assert.match(start, /마지막 비교 문장 한 줄/);
+  assert.doesNotMatch(kitDocs(false).start, /마지막 비교 문장/);
+  assert.match(rules, /검토표 확인 → 후보 선택·저장 → 첫 시안과 비교/);
+  assert.match(rules, /파일 열기, 검토표 생성, 시안 제작을 시작하지 않는다/);
+});
+
+test("인쇄·휴대폰 안내서의 스킬 우선 순서와 세 PDF의 설치법·복사용 문장이 일치한다", async () => {
+  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const url = "https://github.com/JYS1025/signage-mcp";
+  const normalize = (s) => s.replace(/\s+/g, " ").trim();
+  const guide = (name) => join(root, "docs/guides", name);
+  const prompts = readFileSync(guide("setup-prompts.txt"), "utf8").replaceAll("\r\n", "\n");
+  const install = normalize(prompts.split("\n\n").find((block) => block.startsWith(url + "\n")) ?? "");
+  assert.match(install, /서브모듈.*chat:setup:learning.*도구 10개/);
+  // 파일 전체를 복사해도 안내 문구가 채팅에 들어가지 않아야 한다.
+  assert.equal(normalize(readFileSync(guide("설치문장.txt"), "utf8")), install);
+  for (const path of [join(root, "README.md"), guide("editing-prompts.txt")])
+    assert(normalize(readFileSync(path, "utf8")).includes(install), path);
+
+  const first = normalize(readFileSync(guide("FIRST.txt"), "utf8"));
+  for (const { file, length, githubPage, zipPage, firstPage, choicesAt, targets } of [
+    {
+      file: "setup.pdf",
+      length: 10,
+      githubPage: 2,
+      zipPage: 9,
+      firstPage: 2,
+      choicesAt: 1,
+      targets: [2, 3, 5, 9],
+    },
+    {
+      file: "setup-mobile.pdf",
+      length: 20,
+      githubPage: 3,
+      zipPage: 17,
+      firstPage: 4,
+      choicesAt: 2,
+      targets: [3, 5, 9, 17],
+    },
+    { file: "editing.pdf", length: 3, githubPage: 3, zipPage: 3, firstPage: 3 },
+  ]) {
+    const task = getDocument({ data: new Uint8Array(readFileSync(guide(file))), useSystemFonts: false });
+    try {
+      const pdf = await task.promise;
+      assert.equal(pdf.numPages, length);
+      const github = await pdf.getPage(githubPage);
+      const text = async (page) => {
+        const { items } = await page.getTextContent();
+        return normalize(items.map((item) => item.str + (item.hasEOL ? "\n" : "")).join(""));
+      };
+      const githubText = await text(github);
+      assert(githubText.includes(install), file);
+      assert(
+        (await github.getAnnotations()).some((link) => link.url === url),
+        file
+      );
+      const zip = await text(await pdf.getPage(zipPage));
+      for (const label of ["Download ZIP", "1-Connect.command", "1-Connect.cmd"])
+        assert(zip.includes(label), file + " · " + label);
+      const intro = await text(await pdf.getPage(firstPage));
+      for (const label of [first, "Chat", "signage-illustrator", "윈도우", "맥"])
+        assert(intro.includes(label), file + " · " + label);
+      if (choicesAt) {
+        const choices = await pdf.getPage(choicesAt);
+        const links = (await choices.getAnnotations()).filter((link) => link.dest);
+        const jumps = await Promise.all(links.map(async (link) => (await pdf.getPageIndex(link.dest[0])) + 1));
+        assert.deepEqual(jumps.slice(0, 4), targets);
+        const copying = await text(choices);
+        for (const label of ["복사", "붙여넣기", "위쪽 화살표"])
+          assert(copying.includes(label), file + " · " + label);
+        for (const label of ["설치문장.txt", "Ctrl + A", "command + A"])
+          assert(githubText.includes(label), file + " · " + label);
+        assert(intro.includes("FIRST.txt") && intro.includes("새 채팅"), file);
+        const pages = [];
+        for (let page = 1; page <= length; page++) pages.push(await text(await pdf.getPage(page)));
+        const all = pages.join(" ");
+        let prev = -1;
+        for (const label of [
+          url,
+          first,
+          "검토표만 만들어",
+          "검토번호 [",
+          "저장번호 [",
+          "내-디자인-스킬.txt",
+          "상호 크기 설정 80%",
+          "맨 아래 한 줄만 복사",
+          "저장한 규칙과 비교",
+          "54.6%",
+          "65.5%",
+          "수정 기록표를 만들어",
+          "치과 벽면 간판 연습 예제 두 장",
+        ]) {
+          const at = all.indexOf(label);
+          assert(at > prev, file + " · " + label);
+          prev = at;
+        }
+      }
+    } finally {
+      await task.destroy();
+    }
+  }
 });
 
 test("고정 커밋과 다른 gitlink와 임의 서브모듈 추가를 거부한다", () => {

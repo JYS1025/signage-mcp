@@ -1,0 +1,144 @@
+{
+  "checkedOn": "2026-12-18",
+  "fileCount": 48,
+  "repositories": [
+    {
+      "repository": "microsoft/LayoutGeneration",
+      "branch": "main",
+      "commit": "1498ff300710b4fc204aece537582d37ca447fc7",
+      "archived": true,
+      "licenseFile": "MIT",
+      "blobIds": {
+        "LICENSE": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+        "LayoutPrompter/README.md": "1933e34df463ee485384fd0c04a48a24dc4e1942",
+        "LayoutPrompter/src/ranker.py": "09d97e02c40968ee90038b5fb866708ba492cb11",
+        "LayoutPrompter/src/selection.py": "fc46d45a13f5ca2ddcba202f34b309ed1811295b",
+        "LayoutPrompter/src/serialization.py": "f1fe953e88c4e8fc293a847bb223f89172a18028",
+        "LayoutPrompter/src/utils.py": "d82630f85f4c01ff408b61231af7d1f2d8516809",
+        "README.md": "7d885d925f2a86f8c10639f5dcc6bedd891d4742"
+      }
+    },
+    {
+      "repository": "CyberAgentAILab/RALF",
+      "branch": "main",
+      "commit": "c51db6032acbd0bd0ce72433becce08317e7874d",
+      "archived": true,
+      "licenseFile": "Apache-2.0",
+      "blobIds": {
+        "LICENSE": "dedd951f09289272948cef2cde4246d0634c35db",
+        "README.md": "81b6c236be1edbdd0ad8f300221a0e19b008c250",
+        "image2layout/train/helpers/metric.py": "34b9b729cff4194cf6c5d72afd27fa31c82a7e47",
+        "image2layout/train/helpers/retrieval_dataset_wrapper.py": "083bade1e5fb1f1f1a1c0879ab0417d74b779666",
+        "image2layout/train/models/retrieval/image.py": "7cca83fe4299a23a04e131674f6693e1b7ed69bb",
+        "image2layout/train/models/retrieval/reranker.py": "d3318245b7142870e70abab52e084ab20208a152",
+        "image2layout/train/models/retrieval/retriever.py": "cddc9b57e952768f6c1eb4e9d8f68c04e27fc553"
+      }
+    },
+    {
+      "repository": "CyberAgentAILab/tdc-typography-generation",
+      "branch": "main",
+      "commit": "cccab4abc2041bcfb18f299170736fcebe0464c2",
+      "archived": true,
+      "licenseFile": "Apache-2.0",
+      "blobIds": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "README.md": "8e9fa79d0e0620411b9bfef4a9b827f30e1cb613",
+        "src/typography_generation/config/attribute_config.py": "8e15c20ed8e6afbda09f5f27447239113609d139",
+        "src/typography_generation/io/crello_util.py": "bde64d8a38e948f164e1ced3327bf38636ad9c4c",
+        "src/typography_generation/model/bart.py": "581477f54953d5fce4878fb11bc1b2ba20f1a8f2"
+      }
+    },
+    {
+      "repository": "lica-world/lica-dataset",
+      "branch": "main",
+      "commit": "b24628f8aee9023d21505031b3dd4fd452a36bdc",
+      "archived": false,
+      "licenseFile": "CC-BY-4.0",
+      "blobIds": {
+        "LICENSE": "58ccc335566a5ec98af64b4061551610ced53cf5",
+        "README.md": "19fac83f4701977ade4d57881fdfd2542c979376",
+        "lica_dataset.py": "2a5d9591160e203c867b2fd4a83267dc53cf44d0"
+      }
+    },
+    {
+      "repository": "google-labs-code/design.md",
+      "branch": "main",
+      "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+      "archived": false,
+      "licenseFile": "Apache-2.0",
+      "blobIds": {
+        "LICENSE": "15e431c225cf463f87a61f4e2a76dfb09e2bf849",
+        "README.md": "72dd934720319226fc9cbda56d3c9b8b30223609",
+        "docs/spec.md": "fd9ba1d140a789f1e82230b286e4b539cc2ce679",
+        "packages/cli/src/commands/lint.ts": "5b29ae2819d114de0aa6bcf6935ee1ea62af5527"
+      }
+    },
+    {
+      "repository": "langchain-ai/design-agent",
+      "branch": "main",
+      "commit": "b9661f5bd5fc688dcd9bed37aca62002877d4e0f",
+      "archived": false,
+      "licenseFile": "Apache-2.0",
+      "blobIds": {
+        ".agents/skills/brand-onboarding/SKILL.md": "0a85557fa9df098079b66bf73928ba2c25d2d06f",
+        "LICENSE": "24f0ed70a0316a3163fa164c3e247261d6744b7e",
+        "README.md": "28f401fd22cea062f88f02162f4a2c341dc39cf4",
+        "skills/brand-design/SKILL.md": "083724335c7505b4e3bac31853f41f07ba16d572",
+        "skills/brand-design/references/reference-transformations.md": "11600d25590fa9ec13349c06c100128fa7df6973"
+      }
+    },
+    {
+      "repository": "jiemianduan/poster-style-transfer",
+      "branch": "main",
+      "commit": "b03e603aa4d511b435ddc35f0db28ee9d1607b3d",
+      "archived": false,
+      "licenseFile": "MIT",
+      "blobIds": {
+        "LICENSE": "02cbd5bbffc4970c2fd0421b64a71a498af55600",
+        "README.md": "e52245a7b527628a564418869ecee6e832a0f1d8",
+        "SKILL.md": "8ef78611c78eaa23d2b7d8d3fccf8ff7f3981ff5",
+        "references/fidelity-rubric.md": "3791b4f8c2eb4c963699ddee6571bf99deab24ae",
+        "references/poster-archetypes.md": "15ce299aa34680d67308967dc0c62cfd0f64b359",
+        "references/poster-style-spec.md": "2551eb82fc05d5cee2d61163f8e68292a142954f"
+      }
+    },
+    {
+      "repository": "nexu-io/open-design",
+      "branch": "main",
+      "commit": "a23b2a34d55db8ffc1159d877993c630c1f55f5f",
+      "archived": false,
+      "licenseFile": "Apache-2.0",
+      "blobIds": {
+        "LICENSE": "eb79c35bd865477e525b18e56f35d56fbe0f7110",
+        "README.md": "79f3134d8e6b30506cc10cc2a97f558e94f66026",
+        "skills/brand-extract/SKILL.md": "75c71a4fc0d5d4a4916a8d86334330cc8d21eec8"
+      }
+    },
+    {
+      "repository": "ECNU-ICALK/AutoSkill",
+      "branch": "main",
+      "commit": "94c47ca488d4ba4117d20272e66d49b9877e68cf",
+      "archived": false,
+      "licenseFile": null,
+      "blobIds": {
+        "AutoSkill4Doc/stages/extractor.py": "9aa3a7be6d8ee750ff79ad4df515fc8f5e9c45a3",
+        "AutoSkill4Doc/stages/merge.py": "95d2f5b04d01d1b1fc5cce49787456daf276b992",
+        "README.md": "c09424d727a97647a7793a658af766007b58ba48",
+        "autoskill/management/extraction.py": "fb31cb30d37d32eb13b778313054730292f26704"
+      }
+    },
+    {
+      "repository": "XSkill-Agent/XSkill",
+      "branch": "main",
+      "commit": "b65192501767f69fac7acc53321ac16e57fca86a",
+      "archived": false,
+      "licenseFile": null,
+      "blobIds": {
+        "README.md": "289315244b7a4e50f75f1a3bbad6fa535bb7d856",
+        "eval/exskill/experience_critique.py": "90072fbbdeccec101f6c19f004e47c937e422b88",
+        "eval/exskill/multimodal_analysis.py": "ee8e1232c8460a6061e279ea9cd5e5316a771f92",
+        "eval/exskill/skill_builder.py": "c21b677bb2e2831ee4d165923ed17a4d13bdffd0"
+      }
+    }
+  ]
+}

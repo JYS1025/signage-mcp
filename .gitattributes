@@ -5,7 +5,7 @@
 *.webp binary
 *.zip binary
 *.cmd text eol=crlf
-docs/guides/*-prompts.txt text eol=crlf
+docs/guides/*.txt text eol=crlf
 examples/** linguist-generated
 docs/evidence/** linguist-generated
 assets/fonts/** linguist-vendored

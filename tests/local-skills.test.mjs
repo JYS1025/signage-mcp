@@ -14,13 +14,17 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { PNG } from "pngjs";
+import { BriefSchema } from "../dist/src/brief.js";
+import { initialPlan } from "../dist/src/design.js";
+import { renderLocal } from "../dist/src/render.js";
 import { Catalog } from "../dist/src/catalog/catalog.js";
 import { references } from "../dist/src/catalog/chat.js";
 import { LocalSkillSession } from "../dist/src/catalog/local-study.js";
+import { reviewSet } from "../dist/src/catalog/review-sheet.js";
 import { SkillShelf } from "../dist/src/catalog/lab.js";
 import { bundleKey, scratch } from "../scripts/workspace.mjs";
 import { prepareReferences } from "../scripts/chat-workspace.mjs";
-import { skillFixtures } from "../scripts/skill-fixtures.mjs";
+import { layoutFixtures, skillFixtures } from "../scripts/skill-fixtures.mjs";
 
 const prep = { action: "prepare", category: "dental_clinic", kind: "wall" };
 const approved = [1, 2, 3, 4, 5, 6];
@@ -62,10 +66,16 @@ test("내 자료 검토 → 확인한 여섯 장 분석 → 두 항목만 로컬
   assert.equal(candidate.published, false);
   assert(!existsSync(join(dir, "DesignSkills")));
   const review = text(dir, "후보.txt");
+  assert.match(review, /다른 그림들과 가장 비슷한 예는 [1235]번/);
+  assert.match(review, /두 배치를 따로 확인할 그림이 부족/);
+  assert.doesNotMatch(review, /7번/);
   // The README shows these two retained rules and the held-out exception.
   assert.match(review, /상호 너비.*\r?\n +분석 4\/4건 일치 +별도 확인 2\/2건 일치/);
   assert.match(review, /배경 밝기.*\r?\n +분석 4\/4건 일치 +별도 확인 2\/2건 일치/);
-  assert.match(review, /주요 색상 계열.*6번.*\r?\n +분석 4\/4건 일치 +별도 확인 1\/2건 일치/);
+  assert.match(
+    review,
+    /주요 색상 계열.*값이 다른 그림 +6번 +미확인 +없음\r?\n +분석 4\/4건 일치 +별도 확인 1\/2건 일치/
+  );
   const pin = getCode(dir, "후보.txt");
   assert.notEqual(pin, code);
   const save = { action: "save", code: pin, keys: ["width", "tone"] };
@@ -80,6 +90,7 @@ test("내 자료 검토 → 확인한 여섯 장 분석 → 두 항목만 로컬
     assert(!json.includes(String(pin)) && !json.includes(dir));
   }
   assert.match(text(dir, "내-디자인-스킬.txt"), /내가 고른 디자인 스킬/);
+  assert.doesNotMatch(text(dir, "내-디자인-스킬.txt"), /방금 만든|비교해 줘/);
   const db = new Catalog(dir);
   try {
     const items = db.entries();
@@ -97,6 +108,7 @@ test("내 자료 검토 → 확인한 여섯 장 분석 → 두 항목만 로컬
     const md = text(loaded.dir, "SKILL.md");
     assert.match(md, /배경 밝기/);
     assert.doesNotMatch(md, /검증용|연습치과|\.png|간판공방/);
+    assert.doesNotMatch(md + text(loaded.dir, "rules.json"), /검토표에서 함께 볼 그림|representative|comparisons/);
     appendFileSync(join(loaded.dir, "rules.json"), "!");
     assert.throws(() => shelf.load(active.id), /근거/);
   } finally {
@@ -105,6 +117,91 @@ test("내 자료 검토 → 확인한 여섯 장 분석 → 두 항목만 로컬
   await assert.rejects(session.invoke(save), /해당 단계/);
   assert.equal(bundleKey(folder), before);
 });
+
+test("두 배치를 섞은 한글 PNG 32건에서 공통 로고와 다른 배경을 검토표 번호로만 대조한다", async () => {
+  const { folder, session, begin } = situation(0);
+  layoutFixtures(folder);
+  for (const n of [11, 22]) {
+    const original = readFileSync(join(folder, n + ".png"));
+    const example = readFileSync("docs/evidence/skill-research/layout-" + n + ".png");
+    assert.deepEqual(PNG.sync.read(original).data, PNG.sync.read(example).data);
+  }
+  const before = bundleKey(folder);
+  const { dir, study } = await begin();
+  const response = await session.invoke({ ...study, approved: Array.from({ length: 32 }, (_, i) => i + 1) });
+  assert.equal(response.stage, "candidate");
+  assert.doesNotMatch(JSON.stringify(response), /배치|배경|로고|[0-9]번|#[0-9a-f]{6}|\.png/i);
+  const report = text(dir, "후보.txt");
+  const representatives = [...report.matchAll(/배치 [12] +대표 (\d+)번 +분석 (\d+)건 +별도 확인 (\d+)건/g)];
+  assert.equal(representatives.length, 2);
+  assert.notEqual(Number(representatives[0][1]) % 2, Number(representatives[1][1]) % 2);
+  assert.equal(
+    representatives.reduce((n, m) => n + Number(m[2]), 0),
+    24
+  );
+  assert.equal(
+    representatives.reduce((n, m) => n + Number(m[3]), 0),
+    8
+  );
+  assert.match(report, /로고 위치 +공통/);
+  assert.match(report, /배경 밝기 +차이/);
+  assert.match(report, /배치 [12] +어두운 배경/);
+  assert.match(report, /배치 [12] +밝은 배경/);
+  assert.match(report, /반복 색상 조합 +차이/);
+  const db = new Catalog(dir);
+  try {
+    const rows = db.entries();
+    assert.equal(rows.length, 32);
+    for (const { file, observed, review } of rows) {
+      const lower = Number.parseInt(file, 10) % 2 === 0;
+      assert.equal(review.title[1] + review.title[3] / 2 > 0.5, lower);
+      assert.equal(review.logo, "left");
+      assert.equal(observed.colors.accent, lower ? "#65D4BE" : "#009983");
+    }
+  } finally {
+    db.close();
+  }
+  const save = { action: "save", code: getCode(dir, "후보.txt"), keys: ["tone"] };
+  await assert.rejects(session.invoke(save), /저장 가능/);
+  assert(!existsSync(join(dir, "DesignSkills")));
+  assert.equal((await session.invoke({ ...save, keys: ["logo"] })).stage, "saved");
+  assert.doesNotMatch(text(dir, "내-디자인-스킬.txt"), /배경 밝기|배치 1|배치 2/);
+  assert.equal(bundleKey(folder), before);
+});
+
+test("네 업종의 400·1200·2400px PNG에서 글자 경계, 실제 회색 면과 유채색 면을 구별한다", () => {
+  const names = {
+    dental_clinic: "시범가람치과",
+    academy: "예시국어학원",
+    hospital: "푸른연습병원",
+    shop: "실험상점",
+  };
+  for (const [category, businessName] of Object.entries(names)) {
+    for (const accent of ["#111111", "#777777", "#DC614A"]) {
+      const brief = BriefSchema.parse({
+        category,
+        businessName,
+        productionWidthMm: 4000,
+        productionHeightMm: 900,
+        primary: "#111111",
+        accent,
+      });
+      const { images } = renderLocal(initialPlan(brief), [400, 1200, 2400]);
+      for (const [width, data] of images) {
+        const dir = temp();
+        writeFileSync(join(dir, "시험.png"), data, { flag: "wx" });
+        const { cards } = reviewSet(dir, { source: "local", category, kind: "wall" }, []);
+        assert.equal(cards.length, 1);
+        assert.equal(
+          cards[0].board.observed.colors.accent,
+          accent === brief.primary ? null : accent,
+          category + " " + width
+        );
+      }
+    }
+  }
+});
+
 test("연습 중복, 같은 그림과 손상된 PNG를 제외하며 5건 미만에는 번호를 내지 않는다", async () => {
   const { folder, begin, session } = situation(4);
   copyFileSync(join(folder, "검증용-1.png"), join(folder, "사본.png"));

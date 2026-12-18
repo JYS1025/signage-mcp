@@ -18,6 +18,11 @@
 - Adobe Illustrator는 별도로 설치해야 합니다. Signage MCP는 독립적으로 개발한 프로젝트입니다. Adobe, OpenAI, Anthropic, Google의 공식 제품으로 배포하지 않습니다.
 - [편집 전후 PNG](docs/evidence/chat/checks.json)는 합성 예제를 로컬에서 렌더링한 결과입니다. [규칙 검토 도표](docs/assets/skill-check.svg)는 [합성 시험 기록](docs/TEST_REPORT.md)을 요약합니다.
 
+## 학습판 0.6.0의 이미지 모델
+
+- [OpenAI CLIP](https://github.com/openai/CLIP/blob/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/LICENSE)의 [Xenova ONNX 변환본](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523)을 사용합니다. 텍스트 인코더는 빌드 시 정해 둔 문장을 처리할 때만 사용합니다. 배포본에는 이미지 인코더와 문장 벡터, `engine/vision/clip-LICENSE`를 포함합니다.
+- ONNX Runtime Web 1.31.1의 실행 모듈과 함께 Microsoft의 [라이선스](https://github.com/microsoft/onnxruntime/blob/v1.31.1/LICENSE)와 [제3자 고지](https://github.com/microsoft/onnxruntime/blob/v1.31.1/ThirdPartyNotices.txt)를 `engine/vision/ort-LICENSE`와 `ort-ThirdPartyNotices.txt`로 제공합니다. [개발용 준비 절차](scripts/prepare-vision.mjs)와 [파일별 해시](src/learning/vision.ts)를 확인할 수 있습니다. 모델 파일은 Git에 포함하지 않습니다.
+
 ## README 표지
 
 [주간](docs/assets/signage-mcp.webp)과 [야간](docs/assets/signage-mcp-dark.webp) 표지는 같은 돌출 간판을 서로 다른 조명으로 표현한 AI 생성 이미지입니다. [Order의 Standards](https://order.design/project/standards)에서 타이포그래피를, [studio fnt의 Space K](https://studiofnt.com/Space-K)에서 건축 형태를 그래픽으로 옮기는 방식을 참고했습니다. 화면 구성과 재료 표현은 [Pentagram의 MoMA](https://www.pentagram.com/work/moma/story)와 [DNCO의 Building 12](https://dnco.com/work/building-12-wayfinding)를 참고했습니다. 각 스튜디오의 원본 이미지와 로고는 사용하지 않았습니다.

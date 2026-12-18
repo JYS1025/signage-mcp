@@ -7,8 +7,12 @@ import { DeskError } from "../errors.js";
 import { Catalog } from "./catalog.js";
 import { exampleMeasurements } from "./chat.js";
 import { sector, kind, labels } from "./features.js";
-import { metric, minimum, SkillShelf, type Focus, type Study } from "./lab.js";
+import { evidenceFor, metric, minimum, SkillShelf, studyWithCases, type Focus, type Study } from "./lab.js";
+import { layoutEvidence } from "./layout-evidence.js";
 import { changed, groupLabel, inputStamp, limit, reviewSet, sheet } from "./review-sheet.js";
+import { axis, type Vision } from "../learning/vision.js";
+import { concepts, studyPictures, visualReport, type VisualStudy } from "../learning/visual-study.js";
+import { comparisonInstructions, saveGuide, visualGuide } from "../learning/guide.js";
 
 const pin = z.number().int().min(100000).max(999999);
 const cards = z.array(z.number().int().min(1).max(limit)).min(1).max(limit);
@@ -25,10 +29,14 @@ export const localInput = z
     keys: keys.optional().describe("사용자가 후보에서 직접 골라 저장하라고 한 항목만"),
   })
   .strict();
+const visual = z.array(axis).min(1).max(axis.options.length);
+export const learningInput = localInput.extend({
+  visual: visual.optional().describe("시각 후보 중 사용자가 직접 고른 항목만"),
+});
 const command = z.discriminatedUnion("action", [
   z.object({ action: z.literal("prepare"), category: sector, kind }).strict(),
   z.object({ action: z.literal("study"), code: pin, approved: cards }).strict(),
-  z.object({ action: z.literal("save"), code: pin, keys }).strict(),
+  z.object({ action: z.literal("save"), code: pin, keys: keys.optional(), visual: visual.optional() }).strict(),
   z.object({ action: z.literal("cancel") }).strict(),
 ]);
 
@@ -42,7 +50,10 @@ type Snapshot = {
   attempts: number;
 };
 type Work = Snapshot &
-  ({ stage: "review"; cards: ReturnType<typeof reviewSet>["cards"] } | { stage: "candidate"; study: Study });
+  (
+    | { stage: "review"; cards: ReturnType<typeof reviewSet>["cards"] }
+    | { stage: "candidate"; study: Study; pictures?: VisualStudy }
+  );
 const nextCode = () => randomInt(100000, 1000000);
 const writeNew = (dir: string, name: string, bytes: Buffer | string, files: Map<string, string>) => {
   const data = typeof bytes === "string" ? "\ufeff" + bytes.replace(/\r?\n/g, "\r\n") : bytes;
@@ -64,38 +75,83 @@ function checkFiles(w: Work) {
       throw changed();
   }
 }
-function candidateReport(s: Study, code: number, ids: Map<string, number>) {
+function candidateReport(
+  cases: ReturnType<typeof studyWithCases>,
+  code: number,
+  ids: Map<string, number>,
+  pictures?: VisualStudy
+) {
+  const s = cases.result;
   const refs = (hashes: string[]) => hashes.map((x) => ids.get(x) + "번").join(", ") || "없음";
   const section = (label: string) => refs(s.evidence.filter((e) => e.split === label).map((e) => e.digest));
+  const exceptions = (r: Study["rules"][number]) => {
+    const { different, unknown } = evidenceFor([...cases.train, ...cases.hold], r);
+    return "값이 다른 그림    " + refs(different) + "    미확인    " + refs(unknown);
+  };
   const lines = [
     s.label + "    |    내 디자인 규칙 후보",
     "",
     "확인한 작업 " + s.count + "건    규칙을 찾은 그림 " + section("분석"),
     "따로 확인한 그림 " + section("검증"),
-    "일치하지 않거나 확인하지 못한 번호는 검토표에서 다시 살펴보세요.",
-    "",
-    "선택할 수 있는 항목",
+    "같은 주문의 수정본이 여러 장이면 한 장만 골라 다시 검토하세요.",
+    "우연히 같을 수도 있습니다. 다음 주문에도 일부러 쓰고 싶은 특징만 고르세요.",
     "",
   ];
-  if (!s.canPublish) lines.push("반복된 규칙을 찾지 못해 저장을 보류했어요. 다른 작업을 모아 다시 검토하세요.");
+  const layout = layoutEvidence(cases);
+  if (layout) {
+    lines.push("검토표에서 함께 볼 그림", "");
+    if (layout.groups) {
+      for (const [i, group] of layout.groups.entries())
+        lines.push(
+          `배치 ${i + 1}    대표 ${refs([group.representative])}    분석 ${group.train}건    별도 확인 ${group.check}건`
+        );
+      const summary = (r: Study["rules"][number]) =>
+        `${r.display} (분석 ${r.train}/${r.trainTotal}, 별도 확인 ${r.check}/${r.checkTotal})`;
+      for (const { first, second, shared } of layout.comparisons)
+        lines.push(
+          `· ${first.title}    ${shared ? "공통" : "차이"}`,
+          "  배치 1    " + summary(first),
+          "  배치 2    " + summary(second)
+        );
+      if (!layout.comparisons.length) lines.push("두 배치에서 모두 반복된 색이나 로고 항목이 없습니다.");
+      lines.push("상호 위치와 크기로 나눠 본 결과입니다. 배치별 비교는 참고만 하고 따로 저장하지 않습니다.");
+    } else {
+      lines.push(
+        "분석한 그림 중 상호 위치와 크기가 다른 그림들과 가장 비슷한 예는 " +
+          refs([layout.representative]) +
+          "입니다.",
+        layout.reason
+      );
+    }
+    lines.push("");
+  }
+  if (pictures) lines.push(...visualReport(pictures, refs));
+  const idea = pictures?.rules.find((r) => r.pass);
+  lines.push("측정한 항목", "");
+  if (!s.canPublish && !idea)
+    lines.push("반복된 규칙을 찾지 못해 저장을 보류했어요. 다른 작업을 모아 다시 검토하세요.");
   for (const r of s.passed)
     lines.push(
       "· " + r.title + "    " + r.display,
       `  분석 ${r.train}/${r.trainTotal}건 일치    별도 확인 ${r.check}/${r.checkTotal}건 일치`,
-      "  예외 또는 미확인    " + refs(r.exceptions),
+      "  " + exceptions(r),
       ""
     );
-  if (s.canPublish)
+  if (s.canPublish || idea)
     lines.push(
       "저장번호 " + code,
       "원하는 항목의 이름만 골라 같은 채팅으로 보내세요.",
-      "예시    저장번호 " + code + ". " + s.passed[0]!.title + " 항목만 내 디자인 스킬로 저장해 줘.",
+      "예시    저장번호 " +
+        code +
+        ". " +
+        (s.passed[0]?.title ?? concepts[idea!.key].label) +
+        " 항목만 내 디자인 스킬로 저장해 줘.",
       ""
     );
   if (s.rules.some((r) => !r.pass)) lines.push("저장할 수 없는 항목", "");
   for (const r of s.rules.filter((r) => !r.pass))
     lines.push(
-      "· " + r.title + "    " + r.reason + "    예외 또는 미확인    " + refs(r.exceptions),
+      "· " + r.title + "    " + r.reason + "    " + exceptions(r),
       `  분석 ${r.train}/${r.trainTotal}건 일치    별도 확인 ${r.check}/${r.checkTotal}건 일치`,
       ""
     );
@@ -135,7 +191,10 @@ function simpleGuide(s: Study, selected: Study["rules"]) {
 export class LocalSkillSession {
   private work?: Work;
   private busy = false;
-  constructor(private readonly root: string) {}
+  constructor(
+    private readonly root: string,
+    private readonly model?: Vision
+  ) {}
   async invoke(input: unknown) {
     const parsed = command.safeParse(input);
     if (!parsed.success)
@@ -154,6 +213,8 @@ export class LocalSkillSession {
         };
       }
       if (cmd.action === "prepare") {
+        if (this.model && cmd.kind === "unknown")
+          throw new DeskError("시각 항목을 비교하려면 간판 종류를 먼저 확인해 주세요.");
         if (this.work)
           throw new DeskError("이미 검토 중입니다. 새 검토표를 만들려면 기존 자료 검토를 먼저 취소하세요.");
         return await this.prepare({ source: "local", category: cmd.category, kind: cmd.kind });
@@ -179,32 +240,50 @@ export class LocalSkillSession {
         if (ids.size < minimum)
           throw new DeskError("서로 다른 작업 5건 이상을 확인한 뒤 분석할 수 있어요. 억지로 추가하지 마세요.");
         this.work = undefined;
-        return this.study(w, ids);
+        return await this.study(w, ids);
       }
       if (cmd.action === "save" && w.stage === "candidate") {
+        const metrics = cmd.keys ?? [],
+          picked = cmd.visual ?? [];
+        const selected = w.pictures?.rules.filter((r) => r.pass && picked.includes(r.key)) ?? [];
         if (
-          new Set(cmd.keys).size !== cmd.keys.length ||
-          !cmd.keys.every((k) => w.study.passed.some((rule) => rule.key === k))
+          (!metrics.length && !picked.length) ||
+          picked.length !== selected.length ||
+          new Set(metrics).size !== metrics.length ||
+          !metrics.every((k) => w.study.passed.some((rule) => rule.key === k))
         )
           throw new DeskError("저장 가능한 후보 중 직접 고른 항목 이름만 알려 주세요.");
         this.work = undefined;
-        const db = new Catalog(w.area);
-        try {
-          const shelf = new SkillShelf(db, true);
-          const result = shelf.publish({ scope: w.scope, study: w.study.id, keys: cmd.keys });
-          const ok = shelf.load(result.id);
-          writeNew(w.area, "내-디자인-스킬.txt", simpleGuide(ok.study, ok.rules), w.files);
-          return {
-            stage: "saved",
-            applied: false,
-            installed: false,
-            productionApproved: false,
-            message:
-              "같은 검토 폴더의 내-디자인-스킬.txt에서 읽어 보세요. DesignSkills 아래의 SKILL.md와 rules.json을 저장하고 대조했어요. 자동 적용이나 전역 설치는 하지 않았습니다.",
-          };
-        } finally {
-          db.close();
+        const pages: string[] = [];
+        let id: string | undefined;
+        if (metrics.length) {
+          const db = new Catalog(w.area);
+          try {
+            const shelf = new SkillShelf(db, true);
+            const result = shelf.publish({ scope: w.scope, study: w.study.id, keys: metrics });
+            const ok = shelf.load(result.id);
+            id = result.id;
+            pages.push(simpleGuide(ok.study, ok.rules));
+          } finally {
+            db.close();
+          }
         }
+        if (selected.length) pages.push(visualGuide(w.study, selected));
+        if (this.model) pages.push(comparisonInstructions(w.area, w.study));
+        writeNew(w.area, "내-디자인-스킬.txt", pages.join("\n"), w.files);
+        if (this.model)
+          saveGuide(this.root, w.area, w.study, selected, metrics, id, (data) =>
+            writeNew(w.area, "visual.json", data, w.files)
+          );
+        return {
+          stage: "saved",
+          applied: false,
+          installed: false,
+          productionApproved: false,
+          message: this.model
+            ? "같은 검토 폴더의 내-디자인-스킬.txt에 고른 항목을 저장했어요. 첫 시안을 만든 뒤 이 파일의 마지막 한 줄만 복사해 보내면 비교할 수 있어요. 자동으로 적용하지 않습니다."
+            : "같은 검토 폴더의 내-디자인-스킬.txt에서 읽어 보세요. DesignSkills 아래의 SKILL.md와 rules.json을 저장하고 대조했어요. 자동 적용이나 전역 설치는 하지 않았습니다.",
+        };
       }
       throw changed();
     } catch (e) {
@@ -263,31 +342,46 @@ export class LocalSkillSession {
         : "사용 가능한 작업이 5건 미만이라 보류했어요. 해당 폴더의 목록.txt에서 제외 이유를 확인하세요.",
     };
   }
-  private study(w: Extract<Work, { stage: "review" }>, ids: Set<number>) {
+  private async study(w: Extract<Work, { stage: "review" }>, ids: Set<number>) {
     const db = new Catalog(w.area);
-    let s: Study;
+    let cases: ReturnType<typeof studyWithCases>;
     try {
       for (const c of w.cards.filter((c) => ids.has(c.n))) {
         db.transaction(() => db.add("local", String(c.n) + ".png", "png", c.sha, [c.board]));
         db.revise("local-" + c.sha + "-1", { ...c.board.estimated, verified: true, allowLearning: true });
       }
-      s = new SkillShelf(db, true).study(w.scope);
+      cases = studyWithCases(db.entries(), w.scope);
     } finally {
       db.close();
     }
+    const s = cases.result;
     const files = w.files;
     files.set("library.sqlite", hash(readLocal(join(w.area, "library.sqlite"), 128 * 1024 ** 2)));
+    const pictures = this.model
+      ? await studyPictures(
+          cases,
+          (sha) => w.cards.find((c) => ids.has(c.n) && c.sha === sha)!.board.preview,
+          this.model
+        )
+      : undefined;
+    if (this.model) checkFiles(w);
+    const eligible = s.canPublish || !!pictures?.rules.some((r) => r.pass);
     let code = nextCode();
     while (code === w.code) code = nextCode();
-    writeNew(w.area, "후보.txt", candidateReport(s, code, new Map(w.cards.map((c) => [c.sha, c.n]))), files);
-    if (s.canPublish) {
+    writeNew(
+      w.area,
+      "후보.txt",
+      candidateReport(cases, code, new Map(w.cards.map((c) => [c.sha, c.n])), pictures),
+      files
+    );
+    if (eligible) {
       const { scope, area, folder, stamp } = w;
-      this.work = { stage: "candidate", study: s, scope, area, folder, stamp, files, code, attempts: 0 };
+      this.work = { stage: "candidate", study: s, pictures, scope, area, folder, stamp, files, code, attempts: 0 };
     }
     return {
-      stage: s.canPublish ? "candidate" : "held",
+      stage: eligible ? "candidate" : "held",
       published: false,
-      message: s.canPublish
+      message: eligible
         ? "같은 검토 폴더의 후보.txt에서 분석과 별도 확인 결과를 보세요. 저장하려면 저장번호와 원하는 항목 이름만 직접 알려 주세요."
         : "저장을 보류했어요. 같은 검토 폴더의 후보.txt에서 근거를 확인하세요.",
     };

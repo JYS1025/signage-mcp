@@ -1,16 +1,21 @@
 // Minimal external MCP server for the local desktop clients. No editor, account store or hosted API.
 import { execFileSync } from "node:child_process";
-import { closeSync, copyFileSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, copyFileSync, mkdirSync, openSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { archiveRelease, exec, file, installFiles, licenses, pkg, stageBuild, verifyTree } from "./release.mjs";
-import { chatDocuments, chatRelease, instructions, nodeVersion } from "./chat-release.mjs";
+import { chatDocuments, chatRelease, instructions, nodeVersion, kitDocs } from "./chat-release.mjs";
 import { fileHash } from "./workspace.mjs";
 
-const windows = process.argv[2] === "--windows";
-if (process.argv.length !== (windows ? 3 : 2) || process.platform !== "darwin" || process.arch !== "arm64")
+const windows = process.argv.slice(2).includes("--windows"),
+  learning = process.argv.slice(2).includes("--learning");
+if (
+  process.argv.length !== 2 + Number(windows) + Number(learning) ||
+  process.platform !== "darwin" ||
+  process.arch !== "arm64"
+)
   throw Error("Apple Silicon Mac에서 chat:pack 또는 chat:windows를 사용하세요.");
-const { release, archive, digest, name: zipName } = chatRelease(windows);
-const platform = windows ? "chat-windows" : "chat-mac";
+const { release, archive, digest, name: zipName, version } = chatRelease(windows, learning);
+const platform = (learning ? "learning-" : "chat-") + (windows ? "windows" : "mac");
 const build = stageBuild(platform, windows, "tsconfig.chat.json");
 const app = join(build, "SignageMCP"),
   base = join(app, "engine"),
@@ -66,13 +71,28 @@ const includes = [
 const modules = installFiles(build, base, includes);
 copyFileSync(join(modules, "pdfjs-dist/LICENSE"), join(base, "LICENSE-Apache-2.0.txt"));
 for (const name of ["pdfjs-dist", "@napi-rs"]) rmSync(join(modules, name), { recursive: true });
-const { name, chatVersion: version, type, imports } = pkg;
+const { name, type, imports } = pkg;
+if (learning) {
+  const { checkModel, prepareVision } = await import("./prepare-vision.mjs");
+  const dir = await prepareVision(),
+    target = join(base, "vision");
+  const { modelFiles } = await import("../dist/src/learning/vision.js");
+  mkdirSync(target);
+  for (const f of Object.keys(modelFiles)) copyFileSync(join(dir, f), join(target, f));
+  checkModel(target);
+}
 file(join(base, "package.json"), JSON.stringify({ name, version, type, imports, private: true }, null, 2) + "\n");
 file(
   join(base, "Third-Party.txt"),
   licenses(modules, windows, [
     "Illustrator 간판 MCP · 외부 구성 요소",
     "Node.js " + nodeVersion + " · LICENSE.node.txt",
+    ...(learning
+      ? [
+          "CLIP ViT-B/32, OpenAI · MIT · vision/clip-LICENSE · Xenova/clip-vit-base-patch32 ONNX 6b7c523",
+          "ONNX Runtime Web 1.31.1, Microsoft · MIT · vision/ort-LICENSE · vision/ort-ThirdPartyNotices.txt",
+        ]
+      : []),
     "Illustrator-MCP MIT 651cd05 · vendor/Illustrator-MCP/LICENSE (경로와 단일 실행 패치 포함)",
     "Pretendard ExtraBold · assets/fonts/OFL.txt",
     "각 모듈의 고지는 node_modules 안의 해당 폴더를 참조하세요.",
@@ -81,9 +101,10 @@ file(
   ])
 );
 copyFileSync("scripts/chat-workspace.mjs", join(base, "chat-workspace.mjs"));
-file(join(app, "START.txt"), "\ufeff" + readFileSync("docs/CHAT_START.txt", "utf8"));
+const { start, rules, learn } = kitDocs(learning);
+file(join(app, "START.txt"), "\ufeff" + start);
+if (learn) file(join(app, "LEARN.txt"), "\ufeff" + learn);
 for (const [file, source] of Object.entries(chatDocuments)) copyFileSync(source, join(app, file));
-const rules = readFileSync("docs/CHAT_RULES.md", "utf8");
 for (const filename of instructions) file(join(chat, filename), rules);
 if (windows) {
   file(

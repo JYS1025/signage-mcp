@@ -4,7 +4,9 @@ import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { DeskError } from "../errors.js";
 import { IllustratorHost } from "./adapter.js";
-import { SignageSession, help, inputs, names, serverId } from "./session.js";
+import { SignageSession, help, inputs, learningInputs, names, serverId } from "./session.js";
+import type { MemorySession } from "../learning/memory.js";
+import { memoryInput } from "../learning/protocol.js";
 
 process.chdir(fileURLToPath(new URL("../../../", import.meta.url)));
 
@@ -38,9 +40,19 @@ export async function toolResult(invoke: () => Promise<Reply>) {
   }
 }
 
-export function illustratorServer(panelRoot?: string, guidance = "", version = serverId.version) {
+export function illustratorServer(
+  panelRoot?: string,
+  guidance = "",
+  version = serverId.version,
+  memory?: MemorySession
+) {
   const shared = join(homedir(), "Signage-Illustrator");
-  const service = new SignageSession(new IllustratorHost(panelRoot ?? shared, shared), panelRoot !== undefined);
+  const service = new SignageSession(
+    new IllustratorHost(panelRoot ?? shared, shared),
+    panelRoot !== undefined,
+    undefined,
+    memory
+  );
   const mcp = new McpServer(
     { ...serverId, version },
     {
@@ -57,8 +69,14 @@ export function illustratorServer(panelRoot?: string, guidance = "", version = s
     mcp.registerTool(
       name,
       {
-        description: help[name],
-        inputSchema: inputs[name],
+        description:
+          help[name] +
+          (memory && name === "signage_plan_new"
+            ? " 추천표의 제안번호를 사용자가 알려 주면 이전과 동일한 form 및 memoryCode로 새 변경안을 만든다."
+            : memory && name === "signage_plan_edit"
+              ? " 추천표를 승인한 경우 같은 selection과 memoryCode만 사용하고 prompt와 edits는 생략한다."
+              : ""),
+        inputSchema: (memory ? learningInputs : inputs)[name],
         annotations: {
           readOnlyHint: name !== "signage_apply",
           destructiveHint: false,
@@ -69,5 +87,16 @@ export function illustratorServer(panelRoot?: string, guidance = "", version = s
       (args: unknown) => toolResult(() => service.invoke(name, args))
     );
   }
+  if (memory)
+    mcp.registerTool(
+      "signage_memory",
+      {
+        description:
+          "사용자가 직접 요청한 경우만 사용. suggest는 현재 시안이나 선택에 kind와 같은 대상 정보로 비교표 작성. draft에만 사용자가 알려 준 검토 폴더 이름 전체를 guide로 지정한다. 수정 기록이 없어도 스킬 비교는 가능하다. review는 같은 상호의 최근 두 v002 시안(draft) 또는 확인된 Illustrator 사본(illustrator)의 수정 판단과 이유를 기록표로 만든다. kind와 decision, reason 필수. 사본은 category, title(상호 선택 글자), target(대상 글자), role도 필요. remember는 사용자가 표에서 읽은 code로만 기록. history는 이력표, withdraw는 철회번호 code와 행 row, cancel은 학습 검토 취소. 단계마다 멈춘다. 번호와 로컬 파일을 직접 읽지 않는다.",
+        inputSchema: memoryInput,
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      },
+      (args) => toolResult(() => service.learn(args))
+    );
   return mcp;
 }

@@ -15,12 +15,13 @@ export const tools = [
   "signage_study",
 ];
 export const kitTools = [...tools, "signage_local_skills"];
+export const learningTools = [...kitTools, "signage_memory"];
 const here = fileURLToPath(import.meta.url);
 const entry = "dist/src/illustrator/chat.js";
 const info = (file) => lstatSync(file, { throwIfNoEntry: false });
 
 // Absolute paths survive launches from subfolders and GUI apps with a minimal PATH.
-export function chatConfigs(command, base, portable = false) {
+export function chatConfigs(command, base, portable = false, learning = false) {
   const script = join(base, entry);
   for (const path of [command, script]) {
     if (!isAbsolute(path) || /[\x00-\x1f\x7f]|\$\{/.test(path) || !info(path)?.isFile())
@@ -30,7 +31,8 @@ export function chatConfigs(command, base, portable = false) {
     ILLUSTRATOR_AUTO_LAUNCH: "false",
     LOG_LEVEL: "error",
   };
-  const stdio = { command, args: portable ? [script, "--references"] : [script], env };
+  const option = portable ? (learning ? "--learning" : "--references") : learning ? "--source-learning" : null;
+  const stdio = { command, args: option ? [script, option] : [script], env };
   const json = (settings) =>
     JSON.stringify({ mcpServers: { [server]: { ...stdio, ...settings } } }, null, 2) + "\n";
   return {
@@ -40,7 +42,7 @@ export function chatConfigs(command, base, portable = false) {
       "args = " + JSON.stringify(stdio.args),
       "startup_timeout_sec = 20",
       "tool_timeout_sec = 180",
-      "enabled_tools = " + JSON.stringify(portable ? kitTools : tools),
+      "enabled_tools = " + JSON.stringify(learning ? learningTools : portable ? kitTools : tools),
       "",
       `[mcp_servers.${server}.env]`,
       ...Object.entries(env).map(([k, v]) => k + " = " + JSON.stringify(v)),
@@ -100,10 +102,15 @@ if (process.argv[1] && resolve(process.argv[1]) === here) {
     )
       throw Error("Illustrator MCP 파일 위치를 확인해 주세요.");
     if (portable) prepareReferences(dirname(base));
-    const changes = setupChat(folder, chatConfigs(process.execPath, base, portable));
+    const learning = portable && JSON.parse(readFileSync(join(base, "package.json"), "utf8")).version === "0.6.0";
+    const changes = setupChat(folder, chatConfigs(process.execPath, base, portable, learning));
     console.log(changes ? "간판 도구 연결 준비 완료" : "간판 도구가 이미 준비되어 있습니다.");
     console.log("Codex, Claude Code 또는 Antigravity에서 이 폴더를 열어 주세요.\n" + folder);
-    console.log("첫 대화에서 ‘Illustrator 연결 상태를 확인하고 예제로만 연습해 줘’라고 입력하세요.");
+    console.log(
+      portable
+        ? "새 채팅에서 FIRST.txt의 한 줄을 보내세요."
+        : "첫 대화에서 ‘Illustrator 연결 상태를 확인하고 예제로만 연습해 줘’라고 입력하세요."
+    );
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

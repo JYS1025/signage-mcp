@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { once } from "node:events";
@@ -11,7 +11,14 @@ import { root, scratch, bundleKey, fileHash } from "./workspace.mjs";
 import { offlineConversation, prepareQuestion, questions } from "./mock-conversation.mjs";
 import { skillFixtures } from "./skill-fixtures.mjs";
 import { inspectChat } from "./check-chat-package.mjs";
-import { chatConfigs, setupChat, server, tools as basicTools, kitTools } from "./chat-workspace.mjs";
+import {
+  chatConfigs,
+  setupChat,
+  server,
+  tools as basicTools,
+  kitTools,
+  learningTools,
+} from "./chat-workspace.mjs";
 
 // Compare the exact synthetic previews featured in the README with the live tool response.
 const evidence = join(root, "docs/evidence/chat");
@@ -22,16 +29,44 @@ const previews = {
   signage_references: ["reference.png"],
 };
 const home = scratch("signage-codex");
-const packed = process.argv[2] === "--packaged";
-const tools = packed ? kitTools : basicTools;
-if (packed ? ![3, 5].includes(process.argv.length) : process.argv.length !== 2)
+const github = process.argv[2] === "--github";
+const learning = process.argv[2] === "--learning" || github;
+const packed = process.argv[2] === "--packaged" || process.argv[2] === "--learning";
+const tools = learning ? learningTools : packed ? kitTools : basicTools;
+if (packed ? ![3, 5].includes(process.argv.length) : process.argv.length !== (github ? 3 : 2))
   throw Error("verify:chat [Mac ZIP 경로] [Windows ZIP 경로]");
-let cwd = join(home, "간판 채팅"),
+let published = false,
+  cwd = join(home, "간판 채팅"),
   packages;
-if (packed) {
-  const mac = inspectChat(home, false, process.argv[3]);
-  const windows = inspectChat(home, true, process.argv[4]);
+if (github) {
+  // Never open an installed Chat or use its References. Reproduce the checkout in the temporary test home.
+  const base = join(home, "간판 연습", "signage-mcp");
+  const { checkModel, modelDir } = await import("./prepare-vision.mjs");
+  const { installLearning, verifyConnection } = await import("./setup-learning.mjs");
+  const model = checkModel(modelDir());
+  for (const p of ["package.json", "dist/src", "assets/fonts", "jsx"])
+    cpSync(join(root, p), join(base, p), { recursive: true });
+  mkdirSync(join(base, ".work"));
+  for (const p of ["node_modules", ".work/mcp"]) symlinkSync(join(root, p), join(base, p), "junction");
+  const setup = await installLearning(base, async () => {
+    const dest = join(base, ".work", "vision-v1");
+    cpSync(model, dest, { recursive: true });
+    checkModel(dest);
+  });
+  cwd = setup.chat;
+  assert.equal(setup.existing, false);
+  assert.equal(await verifyConnection(base), learningTools.length);
+  assert(!existsSync(join(base, ".codex")));
+  assert(!existsSync(join(base, "References")));
+} else if (packed) {
+  const mac = inspectChat(home, false, process.argv[3], learning);
+  const windows = inspectChat(home, true, process.argv[4], learning);
+  if (learning) {
+    const { checkModel } = await import("./prepare-vision.mjs");
+    for (const kit of [mac, windows]) checkModel(join(kit.base, "vision"));
+  }
   cwd = mac.chat;
+  published = mac.published;
   packages = { "mac-arm64": mac.info, "windows-x64": windows.info };
 } else {
   mkdirSync(cwd);
@@ -71,7 +106,7 @@ const cli = spawn("codex", ["app-server", "--strict-config", "--stdio"], {
   stdio: ["pipe", "pipe", "inherit"],
 });
 const lines = createInterface({ input: cli.stdout })[Symbol.asyncIterator]();
-const timer = setTimeout(() => cli.kill(), 60000);
+const timer = setTimeout(() => cli.kill(), learning ? 150000 : 60000);
 const send = (data) => cli.stdin.write(JSON.stringify(data) + "\n");
 let next = 0;
 async function request(method, params) {
@@ -171,6 +206,12 @@ try {
   assert.equal(references.total, 20);
   const study = await call("signage_study", { category: "dental_clinic", kind: "wall" });
   assert(study.candidates.includes("palette") && !study.applied && !study.canPublish);
+  // The previously distributed kit has no cross-sector comparison.
+  if (!published || learning) {
+    assert.equal(study.comparison.total, 8);
+    assert.equal(study.comparison.matches.find((m) => m.key === "logo").matched, 8);
+    assert.equal(study.comparison.matches.find((m) => m.key === "palette").matched, 0);
+  }
   assert.equal(fixture.steps(), 0);
   const conversation = [];
   async function chat(text) {
@@ -198,8 +239,8 @@ try {
   for (const text of questions) await chat(text);
   assert.deepEqual(conversation, [["signage_selection", "signage_plan_edit"], ["signage_apply"]]);
   assert.equal(fixture.steps(), 5);
-  let localStudy;
-  if (packed) {
+  let localStudy, revisionCycle;
+  if (packed || github) {
     // Simulate the parent's local inspection in a freshly unzipped, isolated, synthetic test only.
     const library = join(dirname(cwd), "References"),
       folder = join(library, "치과");
@@ -215,10 +256,26 @@ try {
     const code = read("목록.txt").match(/검토번호 (\d{6})/)[1];
     await chat("검토번호 " + code + ". 1, 2, 3, 4, 5, 6번만 분석에 써도 돼. 규칙 후보만 만들어 줘.");
     assert(!existsSync(join(target, "DesignSkills")));
+    if (!published || learning) {
+      assert.match(read("후보.txt"), /검토표에서 함께 볼 그림/);
+      assert.match(read("후보.txt"), /값이 다른 그림 +6번 +미확인 +없음/);
+    }
     const pin = read("후보.txt").match(/저장번호 (\d{6})/)[1];
     assert.notEqual(pin, code);
-    await chat("저장번호 " + pin + ". 상호 너비와 배경 밝기 두 가지만 디자인 스킬로 저장해 줘.");
+    await chat(
+      "저장번호 " +
+        pin +
+        (learning
+          ? ". 상호 너비와 배경 밝기, 정보 위계만 디자인 스킬로 저장해 줘."
+          : ". 상호 너비와 배경 밝기 두 가지만 디자인 스킬로 저장해 줘.")
+    );
     assert.match(read("내-디자인-스킬.txt"), /6건/);
+    if (learning) {
+      assert.equal(
+        read("내-디자인-스킬.txt").trim().split(/\r?\n/).at(-1),
+        `방금 만든 치과 벽면 간판 시안을 ${folders[0].normalize("NFC")}에 저장한 규칙과 비교해 줘. 적용하지 마.`
+      );
+    }
     const [skill] = readdirSync(join(target, "DesignSkills"));
     assert.match(read(join("DesignSkills", skill, "SKILL.md")), /별도 확인/);
     const approved = JSON.parse(read(join("DesignSkills", skill, "rules.json")));
@@ -232,18 +289,40 @@ try {
       syntheticInputs: 6,
       heldOut: 2,
       selected: approved.record.keys,
+      ...(learning ? { selectedVisual: ["emphasis"] } : {}),
       unchanged: true,
       referenceImagesSent: 0,
       globalInstallation: false,
     };
+    if (learning) {
+      const guide = folders[0].normalize("NFC");
+      assert.deepEqual(
+        JSON.parse(read("visual.json")).rules.map((r) => r.key),
+        ["emphasis"]
+      );
+      const { learningCycle } = await import("./learning-cycle.mjs");
+      revisionCycle = await learningCycle({
+        root: library,
+        guide,
+        send: async (tool, args, question) => {
+          fixture.plan(tool, args, question);
+          await chat(question);
+          assert.deepEqual(conversation.at(-1), [tool]);
+          return fixture.observed();
+        },
+      });
+      assert.equal(bundleKey(folder), original);
+    }
   }
   assert(!existsSync(join(home, "Signage-Illustrator")));
   console.log(
     JSON.stringify(
       {
         codex: init.userAgent.split(" ")[0],
+        ...(github ? { installation: "source-learning", isolatedWorkspace: true } : {}),
         packages,
         localStudy,
+        revisionCycle,
         server,
         tools,
         status,

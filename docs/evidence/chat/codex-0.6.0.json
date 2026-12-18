@@ -1,0 +1,195 @@
+{
+  "codex": "signage-proof/0.177.4",
+  "packages": {
+    "mac-arm64": {
+      "zip": "SignageMCP-0.6.0-mac-arm64.zip",
+      "bytes": 122413035,
+      "sha256": "babbf2e70f7eaaeb24cba7540056cc664c3f8a6787b413f23cfe903f4b83308a",
+      "files": 2923,
+      "nodeSHA256": "83f766c7d54f39f0f8f99bf6ae4364c1db505399c2fb270155d3d975d2789c37",
+      "nodeVersion": "24.24.0",
+      "executed": true
+    },
+    "windows-x64": {
+      "zip": "SignageMCP-0.6.0-windows-x64.zip",
+      "bytes": 118279927,
+      "sha256": "e427ca0405b5573d69f0680adac582d199d6ec6d0cae0d271b91acaf47470408",
+      "files": 2923,
+      "nodeSHA256": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+      "nodeVersion": "24.24.0",
+      "executed": false
+    }
+  },
+  "localStudy": {
+    "syntheticInputs": 6,
+    "heldOut": 2,
+    "selected": [
+      "width",
+      "tone"
+    ],
+    "selectedVisual": [
+      "emphasis"
+    ],
+    "unchanged": true,
+    "referenceImagesSent": 0,
+    "globalInstallation": false
+  },
+  "revisionCycle": {
+    "confirmed": 3,
+    "heldAtTwo": true,
+    "guideCompared": true,
+    "proposedLogoPercent": 91,
+    "automaticTrackingExcluded": true,
+    "thumbnailHeightPx": [
+      18,
+      20
+    ],
+    "beforeAfterSHA256": [
+      "7f4a78bedf9091a16ba7d7f1ce7b08e532cf67cb601e8ff2ee7e4161dfbc8775",
+      "a2dd858ab90022140bd6679e309d2358134ad5f8f2d22f1c6d7662f2e758cfbb"
+    ],
+    "rejectionBlocked": true,
+    "withdrawalRestored": true,
+    "applied": false
+  },
+  "server": "signage-illustrator",
+  "tools": [
+    "signage_status",
+    "signage_selection",
+    "signage_plan_edit",
+    "signage_plan_new",
+    "signage_apply",
+    "signage_clear",
+    "signage_references",
+    "signage_study",
+    "signage_local_skills",
+    "signage_memory"
+  ],
+  "status": {
+    "available": false,
+    "running": false,
+    "connection": "applescript",
+    "autoLaunch": false,
+    "privatePanel": false
+  },
+  "actions": [
+    "B · 문자   크기 105%",
+    "A · 벡터   크기 90%",
+    "C · 전화번호   오른쪽 3 mm"
+  ],
+  "practice": {
+    "operation": "practice",
+    "practice": true,
+    "illustrator": false,
+    "filesCreated": 0
+  },
+  "duplicateBlocked": true,
+  "directPngs": 4,
+  "examples": {
+    "total": 20,
+    "dentalWalls": 5,
+    "paletteCandidate": true,
+    "applied": false
+  },
+  "offlineConversation": {
+    "mockResponses": 61,
+    "turns": [
+      [
+        "signage_selection",
+        "signage_plan_edit"
+      ],
+      [
+        "signage_apply"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_local_skills"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_plan_new"
+      ],
+      [
+        "signage_memory"
+      ],
+      [
+        "signage_memory"
+      ]
+    ],
+    "beforeAfterImages": 2,
+    "customUI": false
+  },
+  "draftCleared": true,
+  "externalModelCalls": 0,
+  "illustratorTested": false
+}

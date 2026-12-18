@@ -1,0 +1,20 @@
+{
+  "mac-arm64": {
+    "zip": "SignageMCP-0.6.0-mac-arm64.zip",
+    "bytes": 122413035,
+    "sha256": "babbf2e70f7eaaeb24cba7540056cc664c3f8a6787b413f23cfe903f4b83308a",
+    "files": 2923,
+    "nodeSHA256": "83f766c7d54f39f0f8f99bf6ae4364c1db505399c2fb270155d3d975d2789c37",
+    "nodeVersion": "24.24.0",
+    "executed": true
+  },
+  "windows-x64": {
+    "zip": "SignageMCP-0.6.0-windows-x64.zip",
+    "bytes": 118279927,
+    "sha256": "e427ca0405b5573d69f0680adac582d199d6ec6d0cae0d271b91acaf47470408",
+    "files": 2923,
+    "nodeSHA256": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+    "nodeVersion": "24.24.0",
+    "executed": false
+  }
+}

@@ -4,19 +4,25 @@ import { execFileSync } from "node:child_process";
 import { lstatSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve, basename, dirname } from "node:path";
 import { fileHash, root, unchanged } from "./workspace.mjs";
-import { chatDocuments, chatRelease, instructions, nodeVersion } from "./chat-release.mjs";
-import { pkg } from "./release.mjs";
+import { chatDocuments, chatRelease, instructions, nodeVersion, kitDocs } from "./chat-release.mjs";
 import { chatConfigs } from "./chat-workspace.mjs";
 
-export function inspectChat(home, windows, argument) {
-  const { target, name } = chatRelease(windows);
+// The original 0.5.0 archives predate the two installation paths and the mobile guide.
+const publishedGuides050 = {
+  "GUIDE.pdf": "ffcf6d402610f09b7dffdb6b48ff0e5720f6608439a473f920bf92d7f754a499",
+  "PHRASES.txt": "94d5589abd29580059c40cf9db45f6978567c5ad465c22062a92dff86d881f51",
+  "START.txt": "391e5bdd73dac9fe3bfda228afdb8cf0bf58f9ce8c88719fc31586d2e57f4fe2",
+};
+
+export function inspectChat(home, windows, argument, learning = false) {
+  const { target, name, version } = chatRelease(windows, learning);
   const published = join(root, "deliverables", name);
   const zip = resolve(argument ?? published);
   assert.equal(basename(zip), name);
   const sha256 = fileHash(zip);
   if (zip === published) {
     const evidence = JSON.parse(
-      readFileSync(join(root, "docs/evidence/chat/packages-" + pkg.chatVersion + ".json"), "utf8")
+      readFileSync(join(root, "docs/evidence/chat/packages-" + version + ".json"), "utf8")
     );
     assert.equal(evidence[target].sha256, sha256);
   } else {
@@ -69,18 +75,43 @@ export function inspectChat(home, windows, argument) {
   for (const file of readdirSync(join(base, "jsx")))
     assert.doesNotMatch(read(join("jsx", file)), /new Window\(|ScriptUI/);
   assert.match(read("jsx/approve.jsx"), /confirm\([\s\S]*?, true\) === true/);
-  const rules = readFileSync(join(root, "docs/CHAT_RULES.md"), "utf8");
-  for (const [file, source] of Object.entries(chatDocuments))
-    assert.equal(fileHash(join(app, file)), fileHash(join(root, source)), file);
-  assert.equal(
-    readFileSync(join(app, "START.txt"), "utf8"),
-    "\ufeff" + readFileSync(join(root, "docs/CHAT_START.txt"), "utf8")
-  );
+  const { rules, start, learn } = kitDocs(learning);
+  assert.equal(JSON.parse(read("package.json")).version, version);
+  if (learn) {
+    assert.equal(readFileSync(join(app, "LEARN.txt"), "utf8"), "\ufeff" + learn);
+    for (const name of [
+      "memory",
+      "journal",
+      "vision",
+      "visual-study",
+      "preferences",
+      "guide",
+      "revision",
+      "ranker",
+      "protocol",
+    ])
+      assert(read("dist/src/learning/" + name + ".js").length > 0);
+  }
+  if (zip === published && version === "0.5.0") {
+    for (const [file, digest] of Object.entries(publishedGuides050))
+      assert.equal(fileHash(join(app, file)), digest, file);
+  } else {
+    for (const [file, source] of Object.entries(chatDocuments))
+      assert.equal(fileHash(join(app, file)), fileHash(join(root, source)), file);
+    assert.equal(readFileSync(join(app, "START.txt"), "utf8"), "\ufeff" + start);
+  }
   assert(!paths.some((p) => p.includes("/References/")));
   for (const file of instructions) assert.equal(readFileSync(join(chat, file), "utf8"), rules);
+  if (learning) {
+    assert.doesNotMatch(rules, /code, keys만|0\.5\.0/);
+    assert.match(rules, /시각 항목 visual/);
+    assert.match(rules, /signage_memory/);
+    assert.match(start, /LEARN\.txt/);
+  }
   const nodes = paths.filter((file) => file.endsWith(".node"));
   assert.equal(nodes.length, 1);
   const runtime = join(base, windows ? "node.exe" : "node");
+  if (zip !== published) assert(read("dist/src/catalog/layout-evidence.js").length > 0);
   const info = {
     zip: name,
     bytes: lstatSync(zip).size,
@@ -107,7 +138,7 @@ export function inspectChat(home, windows, argument) {
     const ps = read(".work/mcp/illustrator-scripts/run-jsx.ps1");
     assert.match(ps, /::GetActiveObject\('Illustrator.Application'\)/);
     assert.equal(ps.split(".DoJavaScriptFile(").length, 2);
-    return { info };
+    return { info, base };
   }
   assert.match(nodes[0], /darwin-arm64/);
   execFileSync("codesign", ["--verify", "--strict", runtime]);
@@ -123,7 +154,7 @@ export function inspectChat(home, windows, argument) {
   assert.match(connect(), /이미 준비/);
   for (const section of ["치과", "학원", "병원", "매장"])
     assert.deepEqual(readdirSync(join(app, "References", section)), []);
-  for (const [file, contents] of Object.entries(chatConfigs(runtime, base, true)))
+  for (const [file, contents] of Object.entries(chatConfigs(runtime, base, true, learning)))
     assert.equal(readFileSync(join(chat, file), "utf8"), contents);
   // Compile the shipped native scripts, without starting or contacting Illustrator.
   execFileSync(
@@ -145,5 +176,5 @@ export function inspectChat(home, windows, argument) {
     ],
     { ...options, cwd: base }
   );
-  return { info, chat };
+  return { info, chat, base, published: zip === published };
 }

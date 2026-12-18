@@ -1,0 +1,2 @@
+﻿https://github.com/JYS1025/signage-mcp
+간판 학습판을 설치해 줘. 서브모듈과 함께 받아 README의 chat:setup:learning까지 진행해 줘. 추가 프로그램은 설치 전에 물어봐 줘. 기존 파일과 전역 설정은 그대로 두고 일러스트레이터는 열지 마. 도구 10개를 확인하고 Chat 폴더 위치를 알려 줘.

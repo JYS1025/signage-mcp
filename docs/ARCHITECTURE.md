@@ -8,9 +8,19 @@
 flowchart LR
   C[Codex · Claude Code · agy] <-->|stdio| M[로컬 간판 MCP]
   M --> E[합성 예제 검색 · 규칙 검증]
-  M -->|0.5.0 배포판| R[업종별 PNG 검토표]
+  M -->|0.5.0 · 0.6.0| R[업종별 PNG 검토표]
   R -->|검토번호와 확인한 작업| S[묶음별 SQLite와 규칙 후보]
   S -->|저장번호와 선택한 항목| T[로컬 디자인 스킬]
+  R -->|0.6.0 승인한 그림| F[로컬 CLIP과 측정]
+  F --> S
+  T -->|0.6.0에서 사용자가 비교 문장 전송| G[저장한 스킬과 시안 비교]
+  P -->|사용자가 만든 시안 한 장| G
+  G -->|선택한 기준과 현재 값| O[로컬 비교표]
+  P -->|두 시안의 평가와 확인| J[SQLite 수정 기록]
+  V -->|사본의 평가와 확인| J
+  J --> Q[수정 경험과 비교]
+  Q -->|제안 또는 보류| O
+  Q -->|새 제안 확인| P
   M --> P[선택과 변경 계획 · 새 시안]
   P --> L[요청한 로컬 연습 PNG]
   P -->|일회용 적용| B[AppleScript 또는 COM]
@@ -23,7 +33,9 @@ flowchart LR
 - [세션](../src/illustrator/session.ts)은 선택·계획을 메모리에만 유지한다. 선택을 다시 읽거나 계획을 바꾸거나 취소·실행하면 이전 적용 권한을 폐기한다. 채팅 지침은 다음 사용자 답변을 기다리도록 한다. 기술적 최종 승인 지점은 [Illustrator 기본 확인창](../jsx/approve.jsx)이다. 채팅 서버에 임의 JSX·고객 폴더·범용 저장 명령은 없다.
 - [어댑터](../src/illustrator/adapter.ts)는 공유 경로의 디렉터리 생성으로 여러 프로세스 사이의 동시 접근을 제한한다. 미실행 상태에서 앱을 시작하지 않는다. 원본 UUID·내용 해시와 문서 상태, 사본 소유권, 적용 후 객체와 PNG를 확인한다. 실행 중단 뒤 복구는 수동이다.
 - [예제 생성기](../src/catalog/samples.ts)는 기존 자료실과 공유한다. 메모리 SQLite에 합성 PNG만 넣고 조회 전용으로 전환한다. 이 검색의 결과는 개인 스킬로 발행하지 않는다.
-- [별도 검토 세션](../src/catalog/local-study.ts)은 0.5.0 묶음의 전용 인수로 활성화한다. 설치 경로에서 결정된 `References` 이외의 입력 경로를 받지 않는다. 원본 PNG와 검토표의 해시를 확인하고 [공통 실험실](../src/catalog/lab.ts)로 사람의 선택을 재검증한다. 사용자에게 남기는 파일, 모델에 반환하는 상태와 제한은 [자료 처리](REFERENCE_PIPELINE.md)에 있다.
+- [GitHub 설치기](../scripts/setup-learning.mjs)는 `chat:setup:learning`에서 저장소 옆에 `SignageMCP/Chat`과 `SignageMCP/References`를 만든다. [설치 확인](../src/learning/source.ts)은 실제 저장소 경로에서 만든 식별값과 폴더를 확인한다. `--source-learning`은 이 보관 위치와 저장소의 `.work/vision-v1`만 사용한다. ZIP은 묶음 안의 모델을 사용한다. 연결 확인에는 MCP 도구 목록만 요청한다.
+- [별도 검토 세션](../src/catalog/local-study.ts)은 0.5.0과 0.6.0의 전용 인수로 활성화한다. 설치 경로에서 결정된 `References` 이외의 입력 경로를 받지 않는다. 원본 PNG와 검토표의 해시를 확인하고 [공통 실험실](../src/catalog/lab.ts)로 사람의 선택을 재검증한다. 사용자에게 남기는 파일, 모델에 반환하는 상태와 제한은 [자료 처리](REFERENCE_PIPELINE.md)에 있다.
+- [학습판](LEARNING.md)의 [대화 상태](../src/learning/memory.ts)는 사용자 확인 전의 후보와 만료를 관리한다. [이력 저장소](../src/learning/journal.ts)에는 확인한 판단과 철회를 순서대로 추가한다. [사례 검색](../src/learning/preferences.ts)과 [순위 학습](../src/learning/ranker.ts)을 거친 추천도 [새 계획](../src/illustrator/session.ts)의 기존 검증과 적용 승인을 거친다.
 
 ## 이전 독립 앱의 구조
 
