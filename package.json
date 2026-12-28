@@ -2,7 +2,7 @@
   "name": "signage-agent",
   "version": "0.4.0",
   "chatVersion": "0.5.0",
-  "learningVersion": "0.6.0",
+  "learningVersion": "0.7.0",
   "description": "한국어 간판 시안과 Illustrator 선택 편집을 위한 로컬 MCP 서버",
   "private": true,
   "type": "module",

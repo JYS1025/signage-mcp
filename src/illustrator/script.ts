@@ -36,6 +36,10 @@ export const problems = {
   range: "크기는 75~125%, 자간 변화는 ±100, 이동은 문서 기준 ±500 mm 안에서 지정하세요.",
   unchanged: "바뀌는 값이 없어요. 수정할 항목을 확인해 주세요.",
   missingFont: "새 간판을 만들려면 Illustrator에 Pretendard ExtraBold가 필요합니다.",
+  studySet:
+    "선택한 업종 폴더의 저장된 비식별 AI 사본만 Illustrator에 열어 주세요. 다른 문서가 있으면 검토를 시작하지 않습니다.",
+  studyBoard:
+    "각 사본에서 가로세로비 2.8~7인 일반 아트보드를 선택하세요. 너무 작은 작업판은 PDF 호환 사본으로 검토하세요.",
   stopped:
     "Illustrator에서 검사를 마치지 못했어요. 열려 있는 창과 사본을 확인하세요. 자동으로 재시도하지 않습니다.",
 };
@@ -44,6 +48,7 @@ export function problem(code: string) {
 }
 type Call =
   | { op: "inspect"; privatePanel: boolean }
+  | { op: "study"; files: { path: string; bytes: number }[] }
   | { op: "copy"; state: Snapshot; edits: Edit[]; folder: string; stamp: string }
   | { op: "create"; job: Job; folder: string; stamp: string };
 export type Command = Call;
@@ -54,13 +59,17 @@ export function compose(
   expiry = Date.now() + 85000
 ) {
   const menu = call.op === "menu" || call.op === "lesson",
-    readOnly = call.op === "inspect",
+    readOnly = call.op === "inspect" || call.op === "study",
     make = call.op === "create" || call.op === "lesson";
   if (!menu && (!report || !report.endsWith(".json"))) throw Error("응답 파일 누락");
   if (call.op === "copy") checkEdits(describe(snapshot.parse(call.state), true), call.edits);
   const extensions = [
     "selection",
-    ...(!readOnly || !call.privatePanel ? [menu ? "menu-confirm" : "approve", "confirm"] : []),
+    ...(call.op === "study"
+      ? ["approve", "review-artwork"]
+      : call.op !== "inspect" || !call.privatePanel
+        ? [menu ? "menu-confirm" : "approve", "confirm"]
+        : []),
     ...(!readOnly ? ["modify"] : []),
     ...(call.op === "menu" ? ["menu"] : []),
     ...(make ? ["signage", "inventory", "start-document"] : []),
@@ -69,22 +78,24 @@ export function compose(
     .map((key) => (key === "menu-confirm" ? read(key).trimEnd() : read(key)))
     .join("\n");
   const launch =
-    call.op === "lesson"
-      ? "Guide.lesson(args.job);return {lesson:true};"
-      : menu
-        ? "Guide.menu();return {menu:true};"
-        : readOnly
-          ? (call.privatePanel
-              ? ""
-              : String.raw`if(!Guide.ask("선택한 항목을 MCP에 알려 줄까요?","연결한 프로그램에 위치, 크기와 항목 종류를 보냅니다.\n상호, 실제 문자, 파일명과 이미지는 보내지 않습니다.\n연결한 AI의 데이터 처리 기준을 확인하세요.","선택 정보 허용")) return {cancelled:true};`) +
-            "Guide.guard(Guide.now()<=until,'stale');return Guide.capture();"
-          : make
-            ? String.raw`
+    call.op === "study"
+      ? "return Guide.readBoards(args.files,new File(" + toJsxLiteral(report!) + ").parent,until);"
+      : call.op === "lesson"
+        ? "Guide.lesson(args.job);return {lesson:true};"
+        : menu
+          ? "Guide.menu();return {menu:true};"
+          : readOnly
+            ? (call.privatePanel
+                ? ""
+                : String.raw`if(!Guide.ask("선택한 항목을 MCP에 알려 줄까요?","연결한 프로그램에 위치, 크기와 항목 종류를 보냅니다.\n상호, 실제 문자, 파일명과 이미지는 보내지 않습니다.\n연결한 AI의 데이터 처리 기준을 확인하세요.","선택 정보 허용")) return {cancelled:true};`) +
+              "Guide.guard(Guide.now()<=until,'stale');return Guide.capture();"
+            : make
+              ? String.raw`
    var j=args.job;
    if(!Guide.ask("새 Illustrator 문서를 만들까요?",Guide.clean(j.required.business_name)+"\n"+Guide.clean(j.required.phone||"")+"\n"+j.size.productionWidthMm+" × "+j.size.productionHeightMm+" mm   ·   1/"+j.size.enlargement+"\n새 문서를 열고 편집본과 미리보기를 보관합니다.\n"+args.folder,"새 문서 만들기"))return {cancelled:true};
    Guide.guard(Guide.now()<=until,"stale");
    return Guide.create(j,new Folder(args.folder),args.stamp);`
-            : String.raw`
+              : String.raw`
    Guide.guard(Guide.same(Guide.capture(),args.state),"stale");
    var folder=new Folder(args.folder);
    if(!Guide.confirmEdit(args.state,args.edits,folder))return {cancelled:true};

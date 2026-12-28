@@ -1,10 +1,17 @@
 # 진행 기록
 
+## 2026-12-28 · AI·PDF 사본으로 디자인 스킬 추출
+
+- [학습판 0.7.0](AI_REFERENCES.md)의 `signage_local_skills`에 `format`을 추가했다. PNG 기본, PDF 호환 .ai와 .pdf, 명시적으로 요청하고 Illustrator에서 직접 승인한 활성 아트보드를 분리했다. 업무 폴더 탐색이나 문서 열기·저장·닫기를 하지 않는다. 기존 설치를 덮어쓰지 않는다.
+- [측정 규칙](../src/catalog/lab.ts)에 상호 글꼴, 글자 크기 비율과 Illustrator 자간을 추가했다. [출력면과 객체 정보](../src/catalog/artwork.ts)를 구분하고 서로 다른 작업 5건 이상, 파일당 한 면, 두 단계 승인과 이전 버전의 PNG 저장 형식을 유지했다. 여러 면 중 중간 것을 골랐을 때도 그 번호가 근거로 남는다.
+- [시험 결과](TEST_REPORT.md)에서 공개 시험 .ai 파일의 읽기와 제외, 한글 합성 간판으로 규칙 저장과 비교, 모의 Illustrator DOM 시험을 구분했다. [GitHub용 설치 절차](evidence/chat/codex-github.json), [Mac 검증과 Windows 구조 검사](evidence/chat/codex-0.7.0.json)를 통과했다. 소스와 ZIP은 로컬 검증 결과다. 원격 게시나 이미 설치한 환경의 갱신을 뜻하지 않는다.
+- 다음 순서는 [Illustrator 실기](IMPLEMENTATION_PLAN.md#ai-스킬-추출-실기-순서)다. 한 파일에서 PDF 호환 저장 켜기·끄기와 두 번째 아트보드부터 확인한다. 그 뒤 사본 6개로 글꼴 대체·다중 탭·저장 상태를 비교한다.
+
 ## 2026-12-18 · GitHub 주소 설치와 부모님용 안내서
 
 - 부모님용 첫 과제를 **기존 간판에서 반복되는 기준 하나를 직접 골라 저장하기**로 바꿨다. [인쇄용 3~5쪽](guides/setup.pdf#page=3)과 [휴대폰용 5~9쪽](guides/setup-mobile.pdf#page=5)에 간판 선정, 복사본 준비, 서로 다른 두 번호로 그림과 항목 승인, `내-디자인-스킬.txt` 확인을 배치했다. 연결 전에는 각 안내서 처음부터 본다.
 - 새 학습판 ZIP의 [첫 질문](guides/FIRST.txt), [시작 안내](CHAT_START.txt), [채팅 지침](LEARNING_RULES.md), [복사용 문장](guides/setup-prompts.txt), [첫 시안 확인](LEARN.txt)과 [편집 첫걸음](guides/editing.pdf)을 맞췄다. 기준이 이미 있는 경우 새 시안 대조로 바로 간다. 새로 저장하는 학습판 스킬 파일 끝에 검토 폴더 이름이 들어간 비교 요청 한 줄을 만든다. 사용자가 직접 복사해 보낼 때만 비교한다. [합성 간판 비교](LEARNING.md#첫-시안과-비교하기)로 기록을 남기기 전에도 두 시안을 따로 점검할 수 있음을 확인했다.
-- [GitHub 주소로 설치](../README.md#github-주소로-설치하기)하면 `chat:setup:learning`이 `SignageMCP/Chat`에서 10개 도구를 확인한다. [설치문장.txt](guides/설치문장.txt)는 인쇄용 2쪽, 휴대폰용 3~4쪽과 같다. 별도로 받은 ZIP은 인쇄용 9쪽, 휴대폰용 17~18쪽을 본다. [GitHub 설치 시험](evidence/chat/codex-github.json)과 [배포 시험](TEST_REPORT.md#github-설치와-안내서)에서 합성 자료로 승인과 수정 경험을 검증했다. 기존 0.5.0 압축본은 보존했다.
+- [GitHub 주소로 설치](../README.md#github-주소로-설치하기)하면 `chat:setup:learning`이 `SignageMCP/Chat`에서 10개 도구를 확인한다. [설치문장.txt](guides/설치문장.txt)는 인쇄용 2쪽, 휴대폰용 3~4쪽과 같다. 별도로 받은 ZIP은 인쇄용 9쪽, 휴대폰용 17~18쪽을 본다. [GitHub 설치 시험](evidence/chat/codex-github-0.6.0.json)과 [배포 시험](TEST_REPORT.md#github-설치와-안내서)에서 합성 자료로 승인과 수정 경험을 검증했다. 기존 0.5.0 압축본은 보존했다.
 
 ## 2026-12-18 · 오프라인 시각 비교와 수정 경험
 

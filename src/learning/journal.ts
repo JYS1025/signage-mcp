@@ -35,6 +35,7 @@ export const profile = group
     type: z.literal("guide"),
     folder: reviewId,
     document: digest,
+    structure: digest.optional(),
     database: digest,
     manual: digest,
     shelf: z.object({ id: digest, markdown: digest, record: digest }).strict().nullable(),

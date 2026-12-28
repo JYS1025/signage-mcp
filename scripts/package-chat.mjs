@@ -60,9 +60,16 @@ const includes = [
   "dist/src",
   "assets/fonts/OFL.txt",
   "assets/fonts/Pretendard-ExtraBold.otf",
-  ...["inventory", "signage", "selection", "modify", "approve", "confirm", "start-document"].map(
-    (s) => "jsx/" + s + ".jsx"
-  ),
+  ...[
+    "inventory",
+    "signage",
+    "selection",
+    "modify",
+    "approve",
+    "confirm",
+    "start-document",
+    ...(learning ? ["review-artwork"] : []),
+  ].map((s) => "jsx/" + s + ".jsx"),
   ".work/mcp/illustrator-scripts",
   ".work/mcp/package.json",
   "vendor/Illustrator-MCP/LICENSE",
@@ -70,7 +77,25 @@ const includes = [
 ];
 const modules = installFiles(build, base, includes);
 copyFileSync(join(modules, "pdfjs-dist/LICENSE"), join(base, "LICENSE-Apache-2.0.txt"));
-for (const name of ["pdfjs-dist", "@napi-rs"]) rmSync(join(modules, name), { recursive: true });
+if (!learning) {
+  for (const name of ["pdfjs-dist", "@napi-rs"]) rmSync(join(modules, name), { recursive: true });
+} else {
+  // The byte reader uses the Node legacy build, bundled fonts, CMaps, ICC data and decoders.
+  // Keep its worker. No browser viewer or PDF scripting sandbox is shipped.
+  const pdf = join(modules, "pdfjs-dist");
+  for (const part of [
+    "web",
+    "legacy/web",
+    "build",
+    "types",
+    "webpack.mjs",
+    "image_decoders",
+    ...["pdf.min", "pdf.sandbox", "pdf.sandbox.min", "pdf.worker.min", "pdf.renderer.min"].map(
+      (p) => "legacy/build/" + p + ".mjs"
+    ),
+  ])
+    rmSync(join(pdf, part), { recursive: true, force: true });
+}
 const { name, type, imports } = pkg;
 if (learning) {
   const { checkModel, prepareVision } = await import("./prepare-vision.mjs");

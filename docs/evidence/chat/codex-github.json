@@ -1,5 +1,5 @@
 {
-  "codex": "signage-proof/0.177.4",
+  "codex": "signage-proof/0.180.0",
   "installation": "source-learning",
   "isolatedWorkspace": true,
   "localStudy": {
@@ -15,6 +15,18 @@
     "unchanged": true,
     "referenceImagesSent": 0,
     "globalInstallation": false
+  },
+  "artworkStudy": {
+    "source": "synthetic-pdf",
+    "files": 6,
+    "keys": [
+      "font",
+      "typeRatio",
+      "width"
+    ],
+    "firstDraftCompared": true,
+    "unchanged": true,
+    "realIllustrator": false
   },
   "revisionCycle": {
     "confirmed": 3,

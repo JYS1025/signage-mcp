@@ -140,6 +140,13 @@ try {
   assert.equal(data[0].name, server);
   assert.equal(data[0].runtimeStatus, "connected");
   assert.deepEqual(Object.keys(data[0].tools).sort(), [...tools].sort());
+  if (learning)
+    assert.deepEqual(data[0].tools.signage_local_skills.inputSchema.properties.format.enum, [
+      "png",
+      "ai",
+      "pdf",
+      "illustrator",
+    ]);
 
   async function call(tool, args = {}, pictures = 0, fail = false) {
     const response = await request("mcpServer/tool/call", { threadId, server, tool, arguments: args });
@@ -239,7 +246,7 @@ try {
   for (const text of questions) await chat(text);
   assert.deepEqual(conversation, [["signage_selection", "signage_plan_edit"], ["signage_apply"]]);
   assert.equal(fixture.steps(), 5);
-  let localStudy, revisionCycle;
+  let localStudy, revisionCycle, artworkStudy;
   if (packed || github) {
     // Simulate the parent's local inspection in a freshly unzipped, isolated, synthetic test only.
     const library = join(dirname(cwd), "References"),
@@ -312,6 +319,8 @@ try {
         },
       });
       assert.equal(bundleKey(folder), original);
+      const { verifyDrawings } = await import("./artwork-fixtures.mjs");
+      artworkStudy = await verifyDrawings(library, call);
     }
   }
   assert(!existsSync(join(home, "Signage-Illustrator")));
@@ -322,6 +331,7 @@ try {
         ...(github ? { installation: "source-learning", isolatedWorkspace: true } : {}),
         packages,
         localStudy,
+        artworkStudy,
         revisionCycle,
         server,
         tools,

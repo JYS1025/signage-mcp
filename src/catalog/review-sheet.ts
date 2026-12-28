@@ -1,62 +1,79 @@
-import { lstatSync, readdirSync } from "node:fs";
+import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { PNG } from "pngjs";
-import { hash, readLocal, safeDir } from "../checkpoint.js";
+import { hash, safeDir } from "../checkpoint.js";
 import { DeskError } from "../errors.js";
 import { shape } from "../font.js";
 import { analyzePixels, labels, sameExport, type Board, type Measured } from "./features.js";
+import { attachStructure, fromNative, structureLabel, type NativePage, type Structure } from "./artwork.js";
+import { readOutput } from "./artwork-reader.js";
 import type { Focus } from "./lab.js";
 
 export const limit = 40;
-const maxBytes = 12 * 1024 ** 2;
+export type ReviewFormat = "png" | "ai" | "pdf" | "illustrator";
+type SourceFile = { name: string; sha: string; size: number };
 const options = { font: { loadSystemFonts: false } };
-type Card = { n: number; sha: string; board: Board };
-type Image = { name: string; sha: string; bytes: Buffer };
+export type Card = { n: number; sha: string; board: Board; format: "ai" | "pdf" | "png"; structure?: Structure };
 export const changed = () =>
   new DeskError("검토 중에 자료나 결과가 바뀌었어요. 이전 검토를 취소하고 새 검토표를 만드세요.");
 
-function scan(folder: string, onImage?: (img: Image) => void) {
-  const dir = safeDir(folder);
+function readInput(path: string, max: number) {
+  const prior = lstatSync(path);
+  if (!prior.isFile() || prior.nlink !== 1 || !prior.size || prior.size > max)
+    throw new DeskError(
+      "일반 사본만 사용해 주세요. 파일당 PNG 12MiB, AI·PDF 96MiB까지입니다. 링크는 사용할 수 없어요."
+    );
+  const fd = openSync(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+  try {
+    const same = (s: typeof prior) =>
+      s.isFile() &&
+      s.nlink === 1 &&
+      s.ino === prior.ino &&
+      s.dev === prior.dev &&
+      s.size === prior.size &&
+      s.mtimeMs === prior.mtimeMs &&
+      s.ctimeMs === prior.ctimeMs;
+    if (!same(fstatSync(fd))) throw changed();
+    const bytes = readFileSync(fd);
+    if (bytes.length !== prior.size || !same(fstatSync(fd)) || !same(lstatSync(path))) throw changed();
+    return bytes;
+  } finally {
+    closeSync(fd);
+  }
+}
+function scan(folder: string, format: ReviewFormat, onRead?: (item: SourceFile, bytes: Buffer) => void) {
+  const dir = safeDir(folder),
+    ext = format === "illustrator" ? "ai" : format;
   const names = readdirSync(dir)
-    .filter((n) => !n.startsWith(".") && /\.png$/i.test(n))
+    .filter((n) => !n.startsWith(".") && n.toLowerCase().endsWith("." + ext))
     .sort();
-  if (!names.length || names.length > limit)
-    throw new DeskError("해당 업종 폴더에 가로형 PNG 사본을 1~40장만 넣어 주세요. 하위 폴더는 읽지 않아요.");
+  const count = format === "illustrator" ? 12 : limit;
+  if (!names.length || names.length > count)
+    throw new DeskError(
+      "해당 업종 폴더에 가로형 " +
+        ext.toUpperCase() +
+        " 사본을 1~" +
+        count +
+        "개만 넣어 주세요. 하위 폴더는 읽지 않아요."
+    );
   let total = 0;
+  const inputs: SourceFile[] = [];
   const stamps = names.map((name) => {
-    const p = join(dir, name);
-    const info = lstatSync(p);
-    if (
-      !info.isFile() ||
-      info.nlink !== 1 ||
-      info.size > maxBytes ||
-      info.size === 0 ||
-      (total += info.size) > 200 * 1024 ** 2
-    )
-      throw new DeskError(
-        "일반 PNG 사본만 사용해 주세요. 파일당 12MiB, 한 폴더 200MiB까지입니다. 링크는 사용할 수 없어요."
-      );
-    const bytes = readLocal(p, maxBytes);
-    const end = lstatSync(p);
-    if (
-      !end.isFile() ||
-      end.ino !== info.ino ||
-      end.dev !== info.dev ||
-      end.size !== bytes.length ||
-      end.mtimeMs !== info.mtimeMs
-    )
-      throw changed();
+    const bytes = readInput(join(dir, name), (ext === "png" ? 12 : 96) * 1024 ** 2);
+    if ((total += bytes.length) > (ext === "png" ? 200 : 400) * 1024 ** 2)
+      throw new DeskError("한 폴더에 PNG 200MiB 또는 AI·PDF 400MiB 이내로 나눠 주세요.");
     const sha = hash(bytes);
-    onImage?.({ name, sha, bytes });
+    const file = { name, sha, size: bytes.length };
+    inputs.push(file);
+    onRead?.(file, bytes);
     return [name, sha];
   });
-  return hash(JSON.stringify(stamps));
+  return { stamp: hash(JSON.stringify(stamps)), inputs, dir };
 }
-export function inputStamp(folder: string) {
-  return scan(folder);
+export function inputStamp(folder: string, format: ReviewFormat = "png") {
+  return scan(folder, format).stamp;
 }
-
 function decode(bytes: Buffer, scope: Focus): Board | string {
   if (
     bytes.length < 45 ||
@@ -118,34 +135,104 @@ function decode(bytes: Buffer, scope: Focus): Board | string {
   };
 }
 
-export function reviewSet(folder: string, scope: Focus, examples: Measured[]) {
+function collect(scope: Focus, examples: Measured[], format: Card["format"]) {
   const cards: Card[] = [];
   const log: string[] = [];
-  const stamp = scan(folder, ({ name, bytes, sha }) => {
-    const label = name.normalize("NFC").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ");
+  const add = (source: SourceFile, item: Board | string, info?: Structure) => {
+    const name = source.name.normalize("NFC").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, " ");
+    const label = name + (info ? "    " + info.page + "/" + info.pages : "");
+    const exclude = (reason: string) => {
+      log.push("제외    " + label + "    " + reason);
+    };
+    if (typeof item === "string") return exclude(item);
+    const measured = item.observed;
+    if (measured.ratio < 2.8 || measured.ratio > 7)
+      return exclude("가로세로비가 2.8~7인 간판 한 면만 사용하세요.");
+    if (!item.estimated.title) return exclude("상호 영역을 찾지 못했어요. 간판 한 면만 보이게 준비하세요.");
+    if (examples.some((e) => sameExport(e, measured))) return exclude("내장 연습 자료와 중복");
+    if (cards.some((c) => sameExport(c.board.observed, measured))) return exclude("앞선 그림과 중복 추정");
+    if (cards.length >= limit) throw new DeskError("검토할 면이 40장을 넘었어요. 사본을 나눠서 다시 준비하세요.");
+    const n = cards.length + 1;
+    if (info) {
+      item.estimated = { ...item.estimated, category: scope.category, kind: scope.kind ?? "unknown" };
+      item.basis.push("requested-group");
+      attachStructure(item, info);
+    }
+    cards.push({ n, sha: source.sha, board: item, format, structure: info });
+    log.push(
+      String(n).padStart(2, "0") + "번    " + label + (info ? "\n        " + structureLabel(item, info) : "")
+    );
+  };
+  return { cards, log, add };
+}
+
+export function reviewSet(folder: string, scope: Focus, examples: Measured[]) {
+  const { cards, log, add } = collect(scope, examples, "png");
+  const { stamp } = scan(folder, "png", (file, bytes) => {
     let item: Board | string;
     try {
       item = decode(bytes, scope);
     } catch {
       item = "읽지 못한 PNG";
     }
-    if (typeof item === "string") {
-      log.push("제외    " + label + "    " + item);
-      return;
-    }
-    const measured = item.observed;
-    if (examples.some((e) => sameExport(e, measured))) {
-      log.push("제외    " + label + "    내장 연습 자료와 중복");
-      return;
-    }
-    if (cards.some((c) => c.sha === sha || sameExport(c.board.observed, measured))) {
-      log.push("제외    " + label + "    앞선 그림과 중복 추정");
-      return;
-    }
-    const n = cards.length + 1;
-    cards.push({ n, sha, board: item });
-    log.push(String(n).padStart(2, "0") + "번    " + label);
+    add(file, item);
   });
+  return { stamp, cards, log };
+}
+
+export type DrawingReader = (
+  files: { path: string; bytes: number }[]
+) => Promise<{ info: NativePage; preview: Buffer }[] | null>;
+export async function drawingSet(
+  folder: string,
+  scope: Focus,
+  examples: Measured[],
+  format: Exclude<ReviewFormat, "png">,
+  native?: DrawingReader
+) {
+  const { cards, log, add } = collect(scope, examples, format === "pdf" ? "pdf" : "ai");
+  const { stamp, inputs, dir } = scan(folder, format);
+  if (format === "illustrator") {
+    if (!native) throw new DeskError("이 학습판에서 Illustrator 연결을 확인하세요.");
+    const results = await native(inputs.map((f) => ({ path: join(dir, f.name), bytes: f.size })));
+    if (!results) return null;
+    if (results.length !== inputs.length || new Set(results.map((r) => r.info.index)).size !== inputs.length)
+      throw changed();
+    for (const { info, preview } of results.sort((a, b) => a.info.index - b.info.index)) {
+      const details = fromNative(info);
+      const board = decode(preview, scope);
+      if (typeof board !== "string") {
+        board.page = info.page;
+        const ratio = info.widthPt / info.heightPt;
+        if (Math.abs(board.observed.width / ratio - board.observed.height) > 2) throw changed();
+        board.observed = { ...board.observed, ratio, width: info.widthPt, height: info.heightPt, unit: "ai-pt" };
+      }
+      add(inputs[info.index]!, board, details);
+    }
+  } else {
+    const deadline = Date.now() + 110000;
+    let seenPages = 0;
+    for (const file of inputs) {
+      const remaining = deadline - Date.now();
+      if (remaining < 1000) throw new DeskError("검토 시간이 길어 중단했어요. 사본을 나눠서 준비하세요.");
+      const bytes = readInput(join(dir, file.name), 96 * 1024 ** 2);
+      if (hash(bytes) !== file.sha) throw changed();
+      const output = await readOutput(bytes, Math.min(remaining, 20000)).catch(() => null);
+      if (!output) {
+        add(
+          file,
+          format === "ai"
+            ? "PDF 호환 내용이 없거나 읽을 수 없는 AI입니다. Illustrator에서 사본을 열어 객체 검토를 요청하거나 PDF 호환 파일 만들기를 켜고 사본을 저장하세요."
+            : "읽을 수 없는 PDF입니다. 암호, 파일 손상, 24쪽 제한과 처리 시간을 확인하세요."
+        );
+        continue;
+      }
+      seenPages += output.length;
+      if (seenPages > limit) throw new DeskError("출력면이 40장을 넘었어요. 사본을 나눠서 준비하세요.");
+      for (const { board, structure } of output) add(file, board, structure);
+    }
+  }
+  if (inputStamp(folder, format) !== stamp) throw changed();
   return { stamp, cards, log };
 }
 export function groupLabel(s: Focus) {
@@ -168,16 +255,17 @@ export function sheet(cards: Card[], scope: Focus, code: number, page: number, p
     content.push(
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`
     );
-  const stride = 316;
+  const drawing = cards.some((c) => !!c.structure);
+  const stride = drawing ? 353 : 316;
   const height = 228 + cards.length * stride;
   box(0, 0, 1320, height, "#F0F5F6");
   text(42, 34, 42, groupLabel(scope) + "    " + page + " / " + pages, navy, 790);
   text(884, 40, 34, code ? "검토번호  " + code : "자료 부족 · 보류", teal);
   text(42, 103, 28, "초록 테두리가 상호만 감싸는지, 업종과 오른쪽 설명이 맞는지 확인하세요.");
   text(42, 145, 26, "고객 정보가 없는 서로 다른 작업만 골라 주세요. 이 그림은 채팅에 첨부하지 마세요.", teal);
-  cards.forEach(({ n, board: b }, i) => {
+  cards.forEach(({ n, board: b, structure }, i) => {
     const y = 201 + stride * i;
-    box(30, y, 1260, 294, "#FFFFFF", "#D4E2E5", 2, 14);
+    box(30, y, 1260, stride - 22, "#FFFFFF", "#D4E2E5", 2, 14);
     const w = Math.min(860, 246 * b.observed.ratio);
     const h = w / b.observed.ratio,
       x = 58 + (860 - w) / 2,
@@ -193,6 +281,25 @@ export function sheet(cards: Card[], scope: Focus, code: number, page: number, p
     ] as const)
       box(x + l * w - 3, top + t * h - 3, tw * w + 6, th * h + 6, "none", stroke, width, 2);
     text(957, y + 25, 40, String(n).padStart(2, "0") + "번", teal);
+    if (structure) {
+      const s = b.observed.titleStyle;
+      text(
+        1072,
+        y + 36,
+        21,
+        (structure.source === "pdf" ? "PDF" : "AI") + " " + structure.page + " / " + structure.pages + "면",
+        teal
+      );
+      const detail = s
+        ? "상호와 겹친 문자    " +
+          (s.font ?? "글꼴 미확인") +
+          "   ·   글자 크기 비율 " +
+          (s.typeRatio * 100).toFixed(1) +
+          "%" +
+          (s.tracking === undefined ? "" : "   ·   자간 " + s.tracking)
+        : "상호의 문자 서식 미확인    ·    배치와 색을 검토할 수 있습니다.";
+      text(58, y + 285, 23, detail, navy, 1190);
+    }
     text(957, y + 88, 25, labels.logo[b.estimated.logo]);
     text(957, y + 130, 25, labels.mood[b.estimated.mood] + " · " + labels.tone[b.observed.tone]);
     text(957, y + 172, 25, "상호 너비 " + Math.round(tw * 100) + "% · 높이 " + Math.round(th * 100) + "%");

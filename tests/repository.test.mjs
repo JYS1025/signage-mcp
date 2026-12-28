@@ -151,6 +151,15 @@ test("학습판 첫 질문은 파일을 열지 않고 내 작업에서 스킬을
   assert.doesNotMatch(kitDocs(false).start, /마지막 비교 문장/);
   assert.match(rules, /검토표 확인 → 후보 선택·저장 → 첫 시안과 비교/);
   assert.match(rules, /파일 열기, 검토표 생성, 시안 제작을 시작하지 않는다/);
+  for (const token of ["format=ai", "format=pdf", "format=illustrator", "상호 글꼴 font", "상호 자간 tracking"])
+    assert(rules.includes(token), token);
+  for (const text of [start, learn, phrases]) {
+    assert.match(text, /\.ai 사본으로 벽면 간판 검토표만/);
+    assert.match(text, /PDF 호환/);
+    assert.match(text, /Illustrator 객체/);
+    assert.doesNotMatch(text, /PNG만 (바로 )?넣/);
+  }
+  assert.doesNotMatch(kitDocs(false).rules, /format=illustrator/);
 });
 
 test("인쇄·휴대폰 안내서의 스킬 우선 순서와 세 PDF의 설치법·복사용 문장이 일치한다", async () => {

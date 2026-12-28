@@ -40,8 +40,15 @@ function checksum(area: string, name: string) {
   if (lstatSync(full).nlink !== 1) throw stale();
   return hash(readLocal(full, 128 * 1024 ** 2));
 }
-function fingerprints(root: string, folder: string, category: Profile["category"], id?: string) {
+function fingerprints(
+  root: string,
+  folder: string,
+  category: Profile["category"],
+  id?: string,
+  structure?: string
+) {
   const area = safeDir(join(safeDir(root), reviewId.parse(folder)));
+  if (structure && checksum(area, "구조.json") !== structure) throw stale();
   let shelf: Profile["shelf"] = null;
   if (id) {
     const dir = safeDir(join(safeDir(join(area, "DesignSkills")), folderName({ source: "local", category }, id)));
@@ -49,6 +56,7 @@ function fingerprints(root: string, folder: string, category: Profile["category"
   }
   return {
     document: checksum(area, "visual.json"),
+    ...(structure ? { structure } : {}),
     database: checksum(area, "library.sqlite"),
     manual: checksum(area, "내-디자인-스킬.txt"),
     shelf,
@@ -61,7 +69,8 @@ export function saveGuide(
   chosen: VisualStudy["rules"],
   metrics: Metric[],
   id: string | undefined,
-  write: (data: Buffer) => void
+  write: (data: Buffer) => void,
+  structure?: string
 ) {
   const measurements = s.passed
     .filter((r) => metrics.includes(r.key))
@@ -86,7 +95,7 @@ export function saveGuide(
     ) + "\n"
   );
   write(data);
-  const sealed = fingerprints(root, folder, s.scope.category, id);
+  const sealed = fingerprints(root, folder, s.scope.category, id, structure);
   if (sealed.document !== hash(data)) throw stale();
   const guide = profile.parse({
     type: "guide",
@@ -102,7 +111,13 @@ export function saveGuide(
   journal.append(prior.head, () => guide);
 }
 export function verifyGuide(root: string, guide: Profile) {
-  const { document, database, manual, shelf } = fingerprints(root, guide.folder, guide.category, guide.shelf?.id);
+  const { document, database, manual, shelf } = fingerprints(
+    root,
+    guide.folder,
+    guide.category,
+    guide.shelf?.id,
+    guide.structure
+  );
   if (
     document !== guide.document ||
     database !== guide.database ||

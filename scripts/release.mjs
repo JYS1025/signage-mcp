@@ -94,6 +94,7 @@ export function licenses(modules, windows, licenseLines) {
   }
   gather(modules);
   const mitText = readFileSync("vendor/Illustrator-MCP/LICENSE", "utf8");
+  const prefix = basename(dirname(modules)) + "/node_modules/";
   const start = mitText.indexOf("Permission is hereby");
   if (start < 0) throw Error("MIT 사용 조건을 확인하세요.");
   licenseLines.push(
@@ -105,8 +106,14 @@ export function licenses(modules, windows, licenseLines) {
       : [
           "@napi-rs/canvas-" +
             (windows ? "win32-x64-msvc" : "darwin-arm64") +
-            " · app/node_modules/@napi-rs/canvas/LICENSE",
-          "brotli의 Google 코드 · app/node_modules/brotli/dec 내 개별 고지와 app/node_modules/pdfjs-dist/LICENSE (Apache-2.0)",
+            " · " +
+            prefix +
+            "@napi-rs/canvas/LICENSE",
+          "brotli의 Google 코드 · " +
+            prefix +
+            "brotli/dec 내 개별 고지와 " +
+            prefix +
+            "pdfjs-dist/LICENSE (Apache-2.0)",
         ]),
     "",
     "fontkit, dfa, brotli · MIT · Devon Govett",

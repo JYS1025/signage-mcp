@@ -2,6 +2,7 @@ import { PNG } from "pngjs";
 import { type z } from "zod";
 import { DeskError } from "../errors.js";
 import { business } from "../design.js";
+import { round as ratioPrecision, titleStyle } from "../catalog/features.js";
 import { asBrief, fieldValues, type Fields } from "../form.js";
 import { evaluate, type Evaluation } from "../quality.js";
 import { renderLocal } from "../render.js";
@@ -79,13 +80,23 @@ export async function readDraft(model: Vision, draft: Draft) {
   const { brief, plan } = draft;
   const { inspection, images } = renderLocal(plan);
   const report = evaluate(brief, plan, inspection, images);
-  const box = inspection.items.find((i) => i.name === business)!.bounds;
+  const title = inspection.items.find((i) => i.name === business)!;
+  const box = title.bounds;
   const { widthPt: w, heightPt: h } = inspection;
   const image = images.get(1200)!;
   const reading = await readDesign(model, image, undefined, {
     title: [box.x / w, box.y / h, box.width / w, box.height / h],
     logo: "left",
   });
+  if (title.fontSize) {
+    const style = titleStyle.safeParse({
+      source: "draft",
+      font: title.font,
+      typeRatio: ratioPrecision(title.fontSize / h),
+      tracking: title.tracking,
+    });
+    if (style.success) reading.observation.item.observed.titleStyle = style.data;
+  }
   const view: Context = { source: "draft", role: "draft", ...context(brief.businessName, w, h, box) };
   return { reading, view, image, report };
 }

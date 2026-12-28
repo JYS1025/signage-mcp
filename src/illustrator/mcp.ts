@@ -40,19 +40,18 @@ export async function toolResult(invoke: () => Promise<Reply>) {
   }
 }
 
+export function chatHost(panelRoot?: string) {
+  const shared = join(homedir(), "Signage-Illustrator");
+  return new IllustratorHost(panelRoot ?? shared, shared);
+}
 export function illustratorServer(
   panelRoot?: string,
   guidance = "",
   version = serverId.version,
-  memory?: MemorySession
+  memory?: MemorySession,
+  host = chatHost(panelRoot)
 ) {
-  const shared = join(homedir(), "Signage-Illustrator");
-  const service = new SignageSession(
-    new IllustratorHost(panelRoot ?? shared, shared),
-    panelRoot !== undefined,
-    undefined,
-    memory
-  );
+  const service = new SignageSession(host, panelRoot !== undefined, undefined, memory);
   const mcp = new McpServer(
     { ...serverId, version },
     {

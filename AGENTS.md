@@ -7,7 +7,7 @@
 ## GitHub 주소로 학습판 설치를 요청받았을 때
 
 - [설치 순서](README.md#소스에서-시작하기)를 따른다. 사용자가 연 빈 폴더에 고정 서브모듈을 포함해 `signage-mcp`를 복제한다. 설치할 프로그램이 있으면 먼저 설명하고 확인한다. 저장소 안에서 `corepack pnpm install --frozen-lockfile --ignore-scripts`, `corepack pnpm run setup`, `corepack pnpm run chat:setup:learning` 순으로 실행한다.
-- 새로 만든 `SignageMCP/Chat`의 절대 경로와 [첫 질문](docs/guides/FIRST.txt)은 설치기가 도구 10개를 확인한 뒤 알려 준다. 사용자가 직접 해당 폴더를 열고 신뢰와 도구 연결을 허용한다. Illustrator와 개인 파일을 열지 않는다. 기존 설치나 설정이 다르면 덮어쓰지 않는다.
+- 새로 만든 `SignageMCP/Chat`의 절대 경로와 [첫 질문](docs/guides/FIRST.txt)은 설치기가 도구 10개와 도면 입력 형식을 확인한 뒤 알려 준다. 사용자가 직접 해당 폴더를 열고 신뢰와 도구 연결을 허용한다. Illustrator와 개인 파일을 열지 않는다. 기존 설치나 설정이 다르면 덮어쓰지 않는다.
 - 두 폴더를 함께 보관한다. `signage-mcp`에는 실행 코드와 모델이 있고 옆의 `SignageMCP/References`에는 개인 자료가 있다. 저장소 루트의 `chat:setup`은 기본 8개 도구 개발용이다.
 
 ## 채팅에서 간판을 요청받았을 때
@@ -22,18 +22,19 @@
 
 - [스킬 연구와 검증](docs/DESIGN_SKILL_RESEARCH.md)을 확인한다. 다른 업종 대조는 합성 예제에 한정한다. [배치 비교](src/catalog/layout-evidence.ts)는 지금 승인한 그림과 기존 분석·검증 분할만 사용한다. 검토표에만 표시하는 배치별 차이를 저장·자동 적용하거나 채팅으로 보내지 않는다. [대조 시험](tests/layout-evidence.test.ts)과 기존 v1 저장 호환성을 유지한다.
 
-- [GitHub 주소로 설치](README.md#github-주소로-설치하기)한 학습판이나 ZIP 0.6.0의 `Chat`에서는 [개인 PNG 검토](src/catalog/local-study.ts)와 수정 기록을 포함한 10개 도구를 쓴다. 이전 0.5.0은 9개, 0.4.0은 8개다. 사용자의 연결이나 신뢰 설정을 바꾸지 않는다.
-- 안내를 바꿀 때 [인쇄용 10쪽](docs/guides/setup.pdf), [휴대폰용 20쪽](docs/guides/setup-mobile.pdf), [첫 질문](docs/guides/FIRST.txt), [전체 복사용 설치 문장](docs/guides/설치문장.txt), [복사할 문장](docs/guides/setup-prompts.txt), [편집 연습](docs/guides/editing.pdf), README와 ZIP 동봉 문서를 맞춘다. 이전에 검증한 0.5.0 압축본과 그 안의 당시 안내서는 보존한다.
-- `signage_local_skills`는 [채팅 지침](docs/CHAT_RULES.md)에 따라 직접 준비한 비식별 PNG만 받는다. 셸 또는 파일 도구로 그림·목록·결과·승인 번호를 읽거나 승인을 대신하지 않는다. 업종·종류를 확인해 검토표를 만든 다음, 사용자가 알려 준 검토번호와 그림 번호로만 후보를 만든다. 별도 저장번호와 항목 선택 전 스킬을 저장하지 않는다. 입력 경로, 자동 적용, 전역 설치, 원본 .ai 처리 기능은 없다. 개발자 검증은 격리된 합성 자료로만 한다.
+- [GitHub 주소로 설치](README.md#github-주소로-설치하기)한 학습판이나 ZIP 0.7.0의 `Chat`에서는 [개인 사본 검토](src/catalog/local-study.ts)와 수정 기록을 포함한 10개 도구를 쓴다. 이전 0.6.0은 PNG 전용 10개, 0.5.0은 9개, 0.4.0은 8개다. 사용자의 연결이나 신뢰 설정을 바꾸지 않는다.
+- 안내를 바꿀 때 [인쇄용 10쪽](docs/guides/setup.pdf), [휴대폰용 20쪽](docs/guides/setup-mobile.pdf), [첫 질문](docs/guides/FIRST.txt), [전체 복사용 설치 문장](docs/guides/설치문장.txt), [복사할 문장](docs/guides/setup-prompts.txt), [편집 연습](docs/guides/editing.pdf), README와 ZIP 동봉 문서를 맞춘다. 이전에 검증한 0.5.0과 0.6.0 압축본과 그 안의 당시 안내서는 보존한다.
+- `signage_local_skills`는 [학습판 지침](docs/LEARNING_RULES.md)에 따라 본인이 준비한 비식별 사본만 받는다. 0.7.0의 `prepare`에서 기본은 PNG다. .ai는 `format=ai`로 PDF 호환 출력면을, PDF는 `format=pdf`로 읽는다. 파일 하나에 여러 면이 있어도 승인할 수 있는 면은 하나다. 셸 또는 파일 도구로 그림·목록·결과·승인 번호를 읽거나 승인을 대신하지 않는다. 업종·종류를 확인해 검토표를 만든 다음, 사용자가 알려 준 검토번호와 그림 번호로만 후보를 만든다. 별도 저장번호와 항목 선택 전 스킬을 저장하지 않는다. 경로 지정, 자동 적용, 전역 설치, 업무 원본 접근을 금지한다. 개발자 검증은 격리된 합성 자료로만 한다.
+- [Illustrator 객체 검토](docs/AI_REFERENCES.md)를 명시적으로 요청한 경우만 `signage_status`로 시작한다. 해당 업종 폴더의 저장된 .ai 사본만 모두 열고 각 작업판을 골랐는지 확인한 후 `signage_local_skills(action=prepare, format=illustrator)`를 사용한다. Illustrator의 기본 확인창을 유지한다. 문서나 선택 변경, 다른 방식으로 자동 재시도, 검토 폴더의 구조 파일 열람은 금지한다. 개발 중 [메모리 DOM](tests/artwork-dom.test.mjs)과 [가상 AI 입력](tests/artwork.test.mjs)을 실제 Illustrator 검증으로 보고하지 않는다.
 - [검사](tests/local-skills.test.mjs), `corepack pnpm run verify:chat`, [버전별 실행 기록](docs/evidence/chat/codex-0.5.0.json)과 [보관 범위](docs/REFERENCE_PIPELINE.md)를 함께 본다. 자료가 들어간 설치 폴더를 다시 압축해 전달하지 않는다. 코드와 고정 문서만 새 스테이지에 포함한다.
 
-## 학습판 0.6.0
+## 학습판 0.7.0
 
 - 학습판의 `Chat`에서 GitHub는 `--source-learning`, ZIP은 `--learning`으로 10개 도구를 연다. 기본 소스 8개와 0.5.0의 9개 도구는 유지한다. [학습 절차](docs/LEARNING_RULES.md), [저장과 검증 범위](docs/LEARNING.md), [사용 예문](docs/LEARN.txt)을 따른다. 압축본을 기존 설치 위에 풀지 않는다.
 - 첫 사용 안내는 [첫 질문](docs/guides/FIRST.txt)부터 시작해 기존 간판 선택, 검토표 확인, 선택한 규칙 저장, 첫 시안 대조 순으로 한 단계씩 진행한다. 이미 저장한 스킬은 다시 만들지 않는다. 비교할 때는 사용자가 `내-디자인-스킬.txt` 마지막 비교 문장을 복사해 보내거나 검토 폴더 이름 전체를 직접 지정한다. 준비 안내만 요청했을 때 파일을 열거나 시안을 만들지 않는다. 수정 이력이 없어 제안이 보류되어도 비교에 성공했다면 `추천.txt`를 사용자가 직접 확인하도록 안내한다.
 - `signage_local_skills`가 승인한 그림만 로컬 CLIP으로 비교한다. 측정과 시각 규칙을 구분해 사용자가 선택한 항목만 저장한다. 검토 폴더 이름을 사용자가 직접 제시할 때만 새 시안과 대조한다.
 - `signage_memory`의 기록·철회·추천 번호를 대신 찾거나 입력하지 않는다. 채택·반려와 두 시안의 직접 비교 선호를 구분한다. 작업자가 분명히 비교했을 때만 `preferred`를 전달한다. 저장할 때와 실제 Illustrator에 적용할 때 각각 확인한다. 고객·현장·브랜드 예외와 추천 자체를 일반 선호의 근거로 추가하지 않는다.
-- 개발 검증은 격리한 합성 입력으로만 한다. `corepack pnpm run vision:setup`으로 고정된 공개 모델을 준비하고 `verify:vision`으로 추론과 철회를, `verify:github`로 GitHub용 설정과 30턴의 모의 대화를 검사한다. `chat:learning`과 `chat:learning:windows`로 패키징하고 `verify:learning`에 Mac·Windows ZIP 경로를 순서대로 준다. 인수 없이 실행하면 전달용 0.6.0을 검증한다. `vision:clean`은 검증된 개발용 모델 캐시만 정리한다.
+- 개발 검증은 격리한 합성 입력으로만 한다. `corepack pnpm run vision:setup`으로 고정된 공개 모델을 준비하고 `verify:vision`으로 추론과 철회를, `verify:github`로 GitHub용 설정과 30턴의 모의 대화를 검사한다. `chat:learning`과 `chat:learning:windows`로 패키징하고 `verify:learning`에 Mac·Windows ZIP 경로를 순서대로 준다. 인수 없이 실행하면 전달용 0.7.0을 검증한다. `vision:clean`은 검증된 개발용 모델 캐시만 정리한다.
 
 ## 데이터와 Illustrator 보호
 
@@ -65,8 +66,8 @@
 
 ## 현재 인수인계
 
-- 2026-12-16 기준 Phase 0 완료. Phase 1의 로컬 시안과 한 번의 자동 수정, 4종 PNG, 오프라인 HTML, SQLite 합성 검색과 디자인 규칙 후보 검증이 동작한다. [기준 시안](examples/dental/review.html)은 로컬 글꼴 렌더링이다.
-- 이 Mac에서는 Illustrator를 찾지 못했다. 독립 JSX와 관리형 실기 경로는 **Mock-tested**다. 실제 AI, PDF, 제작용 아웃라인 파일이 검증됐다고 쓰지 않는다. 다음 작업은 [실기 계획](docs/IMPLEMENTATION_PLAN.md)에 따라 격리된 환경에서 가장 작은 사례부터 확인하는 것이다.
+- 2026-12-28 기준 Phase 0 완료. Phase 1의 로컬 시안과 한 번의 자동 수정, 4종 PNG, 오프라인 HTML, SQLite 합성 검색과 디자인 규칙 후보 검증이 동작한다. [기준 시안](examples/dental/review.html)은 로컬 글꼴 렌더링이다.
+- 이 Mac에서는 Illustrator를 찾지 못했다. 독립 JSX와 관리형 실기 경로는 **Mock-tested**다. 실제 AI, PDF, 제작용 아웃라인 파일이 검증됐다고 쓰지 않는다. 0.7.0의 [도면 검토 시험](docs/TEST_REPORT.md)은 공개 시험 도면의 호환성, 한글 합성 자료의 저장·비교와 모의 DOM을 구분한다. 다음 작업은 [실기 계획](docs/IMPLEMENTATION_PLAN.md)에 따라 격리된 환경에서 가장 작은 사례부터 확인하는 것이다.
 - 빠른 회귀 검증은 `corepack pnpm run verify:repo`, `corepack pnpm run verify`, `corepack pnpm run verify:sample`, `corepack pnpm run format:check`로 한다. 개별 시안은 `node dist/src/cli.js verify examples/dental/v002`로 검증한다.
 - 테스트 시안은 `examples/dental`, 사용 안내와 글꼴을 포함한 압축본은 [키트 명령](docs/DEVELOPMENT.md#격리-시험-키트-만들기)으로 생성한다. 코드와 기준 산출물이 달라지면 새로운 테스트 출력에서 먼저 비교하고 승인된 예시만 갱신한다. 모든 실행 결과를 일괄 Git에 넣지 않는다.
 - 채팅에서는 MCP가 고정 JSX를 조립한다. 별도 기준 시안 시험은 별도 서버로 검증하는 Mock과 제한된 JSX를 직접 실행하는 실기를 구별한다. [기술 결정 기록](docs/DECISIONS.md)에 선택 근거가 있다. 기본 렌더링과 자료 분석은 로컬이며 외부 모델은 선택 사항이다.

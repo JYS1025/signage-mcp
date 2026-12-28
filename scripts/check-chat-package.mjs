@@ -39,8 +39,9 @@ export function inspectChat(home, windows, argument, learning = false) {
     assert(file.startsWith("SignageMCP/"));
     assert.doesNotMatch(
       file,
-      /(?:\\|:|\/\.\.?\/|\.sqlite|\.ai$|\.env|accounts\.v1|\.mcp\.json|mcp_config\.json|config\.toml|\/dist\/src\/(?:subscription|desktop|illustrator\/(?:client|server|portable)\.js)|\/node_modules\/(?:electron|pdfjs-dist|@napi-rs|typescript|playwright-core)\/)/i
+      /(?:\\|:|\/\.\.?\/|\.sqlite|\.ai$|\.env|accounts\.v1|\.mcp\.json|mcp_config\.json|config\.toml|\/dist\/src\/(?:subscription|desktop|illustrator\/(?:client|server|portable)\.js)|\/node_modules\/(?:electron|typescript|playwright-core)\/)/i
     );
+    if (!learning) assert.doesNotMatch(file, /\/node_modules\/(?:pdfjs-dist|@napi-rs)\//i);
   }
   assert.equal(new Set(paths.map((s) => s.toLowerCase())).size, paths.length);
   execFileSync("unzip", ["-qq", zip, "-d", dest]);
@@ -103,13 +104,31 @@ export function inspectChat(home, windows, argument, learning = false) {
   assert(!paths.some((p) => p.includes("/References/")));
   for (const file of instructions) assert.equal(readFileSync(join(chat, file), "utf8"), rules);
   if (learning) {
+    for (const p of [
+      "dist/src/catalog/artwork-reader.js",
+      "dist/src/catalog/decode.js",
+      "jsx/review-artwork.jsx",
+      "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
+      "node_modules/pdfjs-dist/legacy/build/pdf.mjs",
+      "node_modules/@napi-rs/canvas/package.json",
+    ])
+      assert(read(p).length > 0);
+    assert.doesNotMatch(
+      read("jsx/review-artwork.jsx"),
+      /app\.open\(|\.close\(|\.save(?:As)?\(|\.activate\(|\.selection\s*=|setActiveArtboardIndex/
+    );
     assert.doesNotMatch(rules, /code, keys만|0\.5\.0/);
     assert.match(rules, /시각 항목 visual/);
+    for (const token of ["format=ai", "format=pdf", "format=illustrator", "상호 글꼴 font", "상호 자간 tracking"])
+      assert(rules.includes(token), token);
+    assert.match(start, /\.ai 사본으로 벽면 간판 검토표만/);
     assert.match(rules, /signage_memory/);
     assert.match(start, /LEARN\.txt/);
   }
   const nodes = paths.filter((file) => file.endsWith(".node"));
-  assert.equal(nodes.length, 1);
+  assert.equal(nodes.length, learning ? 2 : 1);
+  assert.equal(nodes.filter((n) => n.includes("/@resvg/")).length, 1);
+  assert.equal(nodes.filter((n) => n.includes("/@napi-rs/canvas-")).length, learning ? 1 : 0);
   const runtime = join(base, windows ? "node.exe" : "node");
   if (zip !== published) assert(read("dist/src/catalog/layout-evidence.js").length > 0);
   const info = {
@@ -122,14 +141,14 @@ export function inspectChat(home, windows, argument, learning = false) {
     executed: !windows,
   };
   if (windows) {
-    for (const file of [runtime, join(dest, nodes[0])]) {
+    for (const file of [runtime, ...nodes.map((n) => join(dest, n))]) {
       const pe = readFileSync(file);
       assert.equal(pe.toString("ascii", 0, 2), "MZ");
       const index = pe.readUInt32LE(60);
       assert.equal(pe.readUInt32LE(index), 0x4550);
       assert.equal(pe.readUInt16LE(index + 4), 0x8664);
     }
-    assert.match(nodes[0], /win32-x64-msvc/);
+    for (const file of nodes) assert.match(file, /win32-x64-msvc/);
     assert.match(
       readFileSync(join(app, "1-Connect.cmd"), "utf8"),
       /node\.exe" "%~dp0engine\\chat-workspace\.mjs" --portable/
@@ -140,7 +159,7 @@ export function inspectChat(home, windows, argument, learning = false) {
     assert.equal(ps.split(".DoJavaScriptFile(").length, 2);
     return { info, base };
   }
-  assert.match(nodes[0], /darwin-arm64/);
+  for (const file of nodes) assert.match(file, /darwin-arm64/);
   execFileSync("codesign", ["--verify", "--strict", runtime]);
   const options = {
     env: { HOME: home, USERPROFILE: home, PATH: "/usr/bin:/bin", LANG: "en_US.UTF-8" },
@@ -170,6 +189,7 @@ export function inspectChat(home, windows, argument, learning = false) {
   import {initialPlan} from './dist/src/design.js';
   const b=parseKorean(example);
   compose({op:'inspect',privatePanel:false},'check.json');
+  ${learning ? "compose({op:'study',files:[]},'check.json');" : ""}
   compose({op:'copy',state:training().state,edits:[{key:'B',scale:105}],folder:'scratch',stamp:'test'},'check.json');
   compose({op:'create',job:nativeJob(b,initialPlan(b),'v001'),folder:'scratch',stamp:'test'},'check.json');
  `,

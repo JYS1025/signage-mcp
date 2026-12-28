@@ -172,12 +172,16 @@ export class Catalog {
     }
   }
   hasFile(origin: Source, sha: string) {
-    return !!this.db.prepare("SELECT id FROM artwork WHERE id=?").get(origin + "-" + digest.parse(sha) + "-1");
+    return !!this.db
+      .prepare("SELECT id FROM artwork WHERE id GLOB ? LIMIT 1")
+      .get(origin + "-" + digest.parse(sha) + "-*");
   }
   add(origin: Source, file: string, format: Format, sha: string, boards: Board[], demo?: Review) {
     const insert = this.db.prepare("INSERT INTO artwork VALUES(?,?,?,?,?)");
     if (!boards.length || boards.length > 24 || (origin === "local" && (demo || !this.directory))) throw invalid();
-    let index = 1;
+    // Local review may retain just the single approved board, with its actual page number.
+    let index =
+      origin === "local" && boards.length === 1 && (format === "ai" || format === "pdf") ? boards[0]!.page : 1;
     for (const b of boards) {
       if (b.page !== index++) throw invalid();
       const record = entrySchema.parse({

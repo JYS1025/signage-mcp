@@ -96,15 +96,15 @@ if (process.argv[1] && resolve(process.argv[1]) === here) {
     const portable = process.argv[2] === "--portable";
     const base = portable ? dirname(here) : dirname(dirname(here));
     const folder = portable ? join(dirname(base), "Chat") : base;
-    if (
-      process.argv.length !== (portable ? 3 : 2) ||
-      JSON.parse(readFileSync(join(base, "package.json"), "utf8")).name !== "signage-agent"
-    )
+    const { name, version } = JSON.parse(readFileSync(join(base, "package.json"), "utf8"));
+    if (process.argv.length !== (portable ? 3 : 2) || name !== "signage-agent")
       throw Error("Illustrator MCP 파일 위치를 확인해 주세요.");
     if (portable) prepareReferences(dirname(base));
-    const learning = portable && JSON.parse(readFileSync(join(base, "package.json"), "utf8")).version === "0.6.0";
+    const learning = portable && ["0.6.0", "0.7.0"].includes(version);
     const changes = setupChat(folder, chatConfigs(process.execPath, base, portable, learning));
     console.log(changes ? "간판 도구 연결 준비 완료" : "간판 도구가 이미 준비되어 있습니다.");
+    if (learning && version === "0.7.0")
+      console.log("0.7.0 학습판 · AI, PDF, PNG 사본 검토 방법은 LEARN.txt 1번을 보세요.");
     console.log("Codex, Claude Code 또는 Antigravity에서 이 폴더를 열어 주세요.\n" + folder);
     console.log(
       portable

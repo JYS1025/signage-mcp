@@ -21,8 +21,11 @@ export const metricNames = {
   tint: "주요 색상 계열",
   palette: "반복 색상 조합",
   mood: "분위기",
+  font: "상호 글꼴",
+  typeRatio: "상호 글자 크기 비율",
+  tracking: "상호 자간",
 } as const;
-export const metric = z.enum([
+export const imageMetric = z.enum([
   "width",
   "height",
   "middle",
@@ -34,6 +37,8 @@ export const metric = z.enum([
   "palette",
   "mood",
 ]);
+export const typeMetrics = ["font", "typeRatio", "tracking"] as const;
+export const metric = z.enum([...imageMetric.options, ...typeMetrics]);
 export type Metric = z.infer<typeof metric>;
 export const minimum = 5;
 const tolerance: Partial<Record<Metric, number>> = {
@@ -42,6 +47,8 @@ const tolerance: Partial<Record<Metric, number>> = {
   middle: 0.06,
   margin: 0.06,
   density: 0.075,
+  typeRatio: 0.06,
+  tracking: 15,
 };
 const percentage = (n: number) => Math.round(n * 1000) / 10 + "%";
 const stableHash = (data: unknown) => hash(JSON.stringify(data));
@@ -79,10 +86,14 @@ function value(s: Observation, key: Metric): string | number | null {
         : null;
     case "mood":
       return r.mood === "unknown" ? null : r.mood;
+    case "font":
+    case "typeRatio":
+    case "tracking":
+      return o.titleStyle?.[key] ?? null;
   }
 }
 function human(key: Metric, v: string | number) {
-  if (typeof v === "number") return percentage(v);
+  if (typeof v === "number") return key === "tracking" ? String(v) : percentage(v);
   const map =
     key === "logo"
       ? labels.logo
@@ -163,7 +174,12 @@ export function testHypothesis(key: Metric, train: Sample[], hold: Sample[]): Ru
         ? "사례별 차이가 큼"
         : "별도 검증 사례에서 반복되지 않음";
   const display =
-    human(key, target) + (typeof target === "number" && band ? " ± " + Math.round(band * 1000) / 10 + "%p" : "");
+    human(key, target) +
+    (typeof target === "number" && band
+      ? key === "tracking"
+        ? " ± " + band + " (1/1000 em)"
+        : " ± " + Math.round(band * 1000) / 10 + "%p"
+      : "");
   return {
     key,
     title: metricNames[key],
@@ -252,10 +268,12 @@ export function studyWithCases(entries: Entry[], input: Focus) {
       "나누기",
       `서로 다른 원본 ${train.length}건으로 가설을 만들고 ${hold.length}건은 검증용으로 남겼습니다.`
     );
-    const tools = metric.options.filter((key) => !(key === "mood" && scope.mood));
+    // Preserve the exact v1 output for image-only studies. Never infer type from outlines.
+    const tools: Metric[] = imageMetric.options.filter((key) => !(key === "mood" && scope.mood));
+    for (const key of typeMetrics) if (train.some((sample) => value(sample, key) !== null)) tools.push(key);
     record(
       "가설 만들기",
-      `확인된 상호 영역과 픽셀 특성으로 ${tools.length}개 항목의 중앙값 또는 최빈값을 구했습니다.`
+      `확인된 상호 영역과 ${tools.some((k) => k === "typeRatio") ? "글자 속성, " : ""}픽셀 특성으로 ${tools.length}개 항목의 중앙값 또는 최빈값을 구했습니다.`
     );
     for (const key of tools) rules.push(testHypothesis(key, train, hold));
     record(
@@ -412,13 +430,15 @@ const recordSchema = z
     id: digest,
     study: digest,
     scope: focus,
-    keys: z.array(metric).min(1).max(10),
+    keys: z.array(metric).min(1).max(metric.options.length),
     created: z.number(),
     fileHash: digest,
   })
   .strict();
 type Stored = z.infer<typeof recordSchema>;
-export const selection = z.object({ study: digest, scope: focus, keys: z.array(metric).min(1).max(10) }).strict();
+export const selection = z
+  .object({ study: digest, scope: focus, keys: z.array(metric).min(1).max(metric.options.length) })
+  .strict();
 export const folderName = (scope: Focus, id: string) =>
   "signage-" + (scope.source === "demo" ? "demo-" : "") + scope.category.replace("_", "-") + "-" + id.slice(0, 16);
 function markdown(s: Study, chosen: Rule[], id: string, portable = false) {
@@ -449,6 +469,11 @@ function markdown(s: Study, chosen: Rule[], id: string, portable = false) {
     `원본 ${s.count}건, 가로세로비 ${s.ratio!.min.toFixed(2)}~${s.ratio!.max.toFixed(2)}. 각 원본은 한 번만 센다.`,
     (demo ? "상호 영역은 연습 시안의 설계에서 가져왔다. " : "상호 영역은 사용자가 확인했다. ") +
       "색과 여백은 미리보기 픽셀의 근사값이다. 서체, 실제 제작 치수, CMYK, 별색, 출력 조건을 추정하지 않는다.",
+    ...(chosen.some((r) => typeMetrics.some((key) => key === r.key))
+      ? [
+          "상호와 겹친 단일 문자 영역에서 확인한 속성만 쓴다. 글자 크기 비율은 글자 크기(pt)를 작업판 높이(pt)로 나눈 값이다. PDF의 글꼴 표기와 크기는 출력용이며 편집 가능 여부나 원래 서식을 보장하지 않는다. 자간은 Illustrator에서 확인한 경우만 사용한다.",
+        ]
+      : []),
     "",
     "## 선택한 항목",
     "",

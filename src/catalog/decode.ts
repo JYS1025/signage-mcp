@@ -1,7 +1,9 @@
 import { createCanvas, loadImage, type Canvas } from "@napi-rs/canvas";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { analyzePixels, type Board, type } from "./features.js";
+import { analyzePixels, round, type Board, type } from "./features.js";
+import { completeOutput, frame, safeFont, type Structure } from "./artwork.js";
+import type { PDFPageProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { DeskError } from "../errors.js";
 export type { Board } from "./features.js";
 const invalid = () => new DeskError("지원하는 미리보기 형식이 아니거나 해상도가 너무 큽니다.");
@@ -62,7 +64,126 @@ export async function decode(bytes: Buffer, format: z.infer<typeof type>, hint: 
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     return [record(canvas, { width: img.width, height: img.height, unit: "px" }, hint, 1)];
   }
-  if (!bytes.subarray(0, 1024).includes("%PDF-")) throw invalid();
+  return (await decodePages(bytes, hint, false)).map((p) => p.board);
+}
+
+export type RenderedPage = { board: Board; structure: Structure };
+export async function decodeArtwork(bytes: Buffer): Promise<RenderedPage[]> {
+  if (!completeOutput(bytes)) throw invalid();
+  const pages = await decodePages(bytes, "", true);
+  return pages.map(({ board, structure }) => {
+    if (!structure) throw invalid();
+    return { board, structure };
+  });
+}
+
+// The pinned PDF.js build exposes path extents in each constructPath operation.
+// Keep only finite geometry. Skip form and transparency internals whose transforms
+// are managed by a separate renderer, and never claim that clip paths are objects.
+function pathGeometry(
+  ops: Awaited<ReturnType<PDFPageProxy["getOperatorList"]>>,
+  base: number[],
+  pdf: typeof import("pdfjs-dist/legacy/build/pdf.mjs")
+) {
+  const { OPS, Util } = pdf;
+  const pathBoxes: number[][] = [],
+    stack: number[][] = [];
+  let matrix = base,
+    nested = 0;
+  for (const [i, op] of ops.fnArray.entries()) {
+    if (pathBoxes.length === 2000) break;
+    if (op === OPS.paintFormXObjectBegin || op === OPS.beginGroup) {
+      nested++;
+      continue;
+    }
+    if (op === OPS.paintFormXObjectEnd || op === OPS.endGroup) {
+      nested--;
+      continue;
+    }
+    if (nested !== 0) continue;
+    const args = ops.argsArray[i];
+    if (op === OPS.save) stack.push(matrix);
+    else if (op === OPS.restore) matrix = stack.pop() ?? base;
+    else if (op === OPS.transform) matrix = Util.transform(matrix, args);
+    else if (op === OPS.constructPath && args?.[2]?.length === 4) {
+      const [l, t, r, b] = args[2];
+      const [a, c, d, e, x, y] = matrix;
+      const x0 = x! + Math.min(a! * l, a! * r) + Math.min(d! * t, d! * b);
+      const y0 = y! + Math.min(c! * l, c! * r) + Math.min(e! * t, e! * b);
+      const bounds = [
+        x0,
+        y0,
+        Math.abs(a! * (r - l)) + Math.abs(d! * (b - t)),
+        Math.abs(c! * (r - l)) + Math.abs(e! * (b - t)),
+      ];
+      if (bounds.every((n) => Number.isFinite(n) && Math.abs(n) < 1e7)) pathBoxes.push(bounds.map(round));
+    }
+  }
+  return pathBoxes;
+}
+
+// PDF drawing commands are not Illustrator DOM objects. A subset prefix is not part of a font name.
+async function outputStructure(
+  p: PDFPageProxy,
+  content: Awaited<ReturnType<PDFPageProxy["getTextContent"]>>,
+  pages: number,
+  pdf: typeof import("pdfjs-dist/legacy/build/pdf.mjs")
+) {
+  const { OPS } = pdf;
+  const viewport = p.getViewport({ scale: 1 });
+  const ops = await p.getOperatorList({ annotationMode: pdf.AnnotationMode.DISABLE });
+  const { fnArray } = ops;
+  if (fnArray.length > 500000 || content.items.length > 12000) throw invalid();
+  const paints = new Set([
+    OPS.paintImageXObject,
+    OPS.paintInlineImageXObject,
+    OPS.paintImageMaskXObject,
+    OPS.paintImageXObjectRepeat,
+    OPS.paintImageMaskXObjectRepeat,
+    OPS.paintInlineImageXObjectGroup,
+    OPS.paintImageMaskXObjectGroup,
+  ]);
+  const frames: Structure["frames"] = [];
+  // Text extraction can return invisible OCR text and clipping paths. getTextContent
+  // cannot reliably map those back to individual draw operators. Fail closed for type.
+  const ambiguousText = fnArray.some((op, i) => op === OPS.setTextRenderingMode && ops.argsArray[i][0] >= 3);
+  let textCount = 0;
+  for (const item of content.items) {
+    if (!("str" in item) || !item.str.trim()) continue;
+    textCount++;
+    const style = content.styles[item.fontName];
+    if (!style || style.vertical || !p.commonObjs.has(item.fontName)) continue;
+    const [a, b, c, d, x, y] = pdf.Util.transform(viewport.transform, item.transform);
+    // Rotated/skewed runs and split/mixed titles are not reliable typography evidence.
+    if (!(a > 0 && d < 0) || Math.abs(b) + Math.abs(c) > 0.01 || item.width <= 0) continue;
+    const ascent = Number.isFinite(style.ascent) ? style.ascent : 0.8;
+    const size = Math.hypot(c, d);
+    const run = frame.safeParse({
+      box: [x, y - size * ascent, item.width * p.userUnit, size].map(round),
+      sizePt: round(size),
+      font: safeFont(p.commonObjs.get(item.fontName)?.name),
+    });
+    if (run.success) frames.push(run.data);
+  }
+  const pathBoxes = pathGeometry(ops, viewport.transform, pdf);
+  const vectorCount = fnArray.filter((op) => op === OPS.constructPath).length;
+  return {
+    source: "pdf",
+    page: p.pageNumber,
+    pages,
+    widthPt: viewport.width,
+    heightPt: viewport.height,
+    textCount,
+    vectorCount,
+    pathBoxes,
+    incompletePathBoxes: pathBoxes.length !== vectorCount,
+    ...(ambiguousText ? { ambiguousText: true } : {}),
+    imageCount: fnArray.filter((op) => paints.has(op)).length,
+    frames,
+  } satisfies Structure;
+}
+async function decodePages(bytes: Buffer, hint: string, details: boolean) {
+  if (!bytes.length || bytes.length > maxFile || !bytes.subarray(0, 1024).includes("%PDF-")) throw invalid();
   // An AI file can contain a PDF-compatible representation. It is never treated as Illustrator DOM data.
   const pdf = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const root = fileURLToPath(new URL("./", import.meta.resolve("pdfjs-dist/package.json")));
@@ -70,6 +191,8 @@ export async function decode(bytes: Buffer, format: z.infer<typeof type>, hint: 
     data: new Uint8Array(bytes),
     disableFontFace: true,
     useSystemFonts: false,
+    useWorkerFetch: false,
+    fontExtraProperties: details,
     enableXfa: false,
     disableStream: true,
     disableAutoFetch: true,
@@ -86,7 +209,7 @@ export async function decode(bytes: Buffer, format: z.infer<typeof type>, hint: 
   try {
     const doc = await loader.promise;
     if (doc.numPages < 1 || doc.numPages > 24) throw invalid();
-    const boards: Board[] = [];
+    const boards: { board: Board; structure?: Structure }[] = [];
     for (let page = 1; page <= doc.numPages; page++) {
       const p = await doc.getPage(page);
       const { width, height } = p.getViewport({ scale: 1 });
@@ -104,7 +227,19 @@ export async function decode(bytes: Buffer, format: z.infer<typeof type>, hint: 
         .map((item) => ("str" in item ? item.str : ""))
         .join(" ")
         .slice(0, 12000);
-      boards.push(record(canvas, { width, height, unit: "pdf-pt" }, hint, page, text));
+      if (
+        details &&
+        /savedwithoutpdfcontent|createpdfcompatiblefile|withoutpdfcompatibility|pdf내용없이저장/i.test(
+          text.replace(/\s+/g, "")
+        )
+      )
+        throw invalid();
+      const board = record(canvas, { width, height, unit: "pdf-pt" }, hint, page, details ? "" : text);
+      if (details) board.observed.readablePdfText = !!text.trim();
+      boards.push({
+        board,
+        structure: details ? await outputStructure(p, content, doc.numPages, pdf) : undefined,
+      });
       p.cleanup();
     }
     return boards;

@@ -50,7 +50,7 @@ function verifyExisting({ base, app, files, configs }) {
   }
 }
 
-// Publish only a complete tree. A second run never opens a reference PNG or rewrites an existing file.
+// Publish only a complete tree. A second run never opens references or rewrites an existing file.
 export async function installLearning(base = root, prepare = prepareVision) {
   const layout = installation(base);
   const { app, files, configs } = layout;
@@ -81,9 +81,14 @@ export async function verifyConnection(base = root) {
   const client = new Client({ name: "signage-install-check", version: "1.0.0" });
   try {
     await client.connect(new StdioClientTransport({ ...settings, cwd: chat, stderr: "inherit" }));
-    const actual = (await client.listTools()).tools.map((item) => item.name).sort();
+    const { tools } = await client.listTools();
+    const actual = tools.map((item) => item.name).sort();
     if (JSON.stringify(actual) !== JSON.stringify([...learningTools].sort()))
       throw Error("학습판 도구 목록이 예상과 다릅니다.");
+    const formats = tools.find((item) => item.name === "signage_local_skills").inputSchema.properties?.format
+      ?.enum;
+    if (!["png", "ai", "pdf", "illustrator"].every((mode) => formats?.includes(mode)))
+      throw Error("도면 검토 형식을 확인하지 못했습니다. 0.7.0 학습판의 Chat을 확인하세요.");
     return actual.length;
   } finally {
     await client.close();
@@ -96,6 +101,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const { chat, existing } = await installLearning();
     const count = await verifyConnection();
     console.log(existing ? "기존 간판 학습판을 확인했어요." : "간판 학습판을 준비했어요.");
+    console.log("0.7.0 학습판에서 AI·PDF·PNG 사본과 Illustrator 객체 검토를 지원합니다.");
     console.log("간판 도구 " + count + "개를 확인했어요. 코덱스에서 열 폴더입니다.\n" + chat);
     console.log("이 폴더에서 새 채팅을 열고 아래 한 줄을 보내세요.");
     console.log(readFileSync(join(dirname(chat), "FIRST.txt"), "utf8").trim());

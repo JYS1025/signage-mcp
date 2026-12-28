@@ -1,0 +1,94 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-28",
+  "publicFixturesOnly": true,
+  "illustratorAppRun": false,
+  "format": "ai",
+  "pdfSurfaces": [
+    {
+      "sha256": "e42ee6d8f47da08fc99595c783296b0a9d8adfe2f70ded10e8574c238f25961e",
+      "unchanged": true,
+      "surfaces": [
+        {
+          "page": 1,
+          "w": 612,
+          "h": 792,
+          "paths": 9,
+          "images": 0,
+          "text": 4,
+          "styles": 4,
+          "wide": false
+        }
+      ],
+      "creator": "Illustrator CC 2017 (Macintosh)",
+      "repoPath": "carloscabo/gradient-matrix-generator-illustrator/blob/6b5297b51a688bc2c4cd574250960e85b6a52722/test.ai",
+      "input": "gradient"
+    },
+    {
+      "sha256": "57dec03c9fffd996b84188c45f0f967c492672d8cfb7aa0c954a3ce8464bddc6",
+      "unchanged": true,
+      "surfaces": [
+        {
+          "page": 1,
+          "w": 595.276,
+          "h": 841.89,
+          "paths": 2,
+          "images": 0,
+          "text": 12,
+          "styles": 11,
+          "wide": false
+        },
+        {
+          "page": 2,
+          "w": 595.276,
+          "h": 841.89,
+          "paths": 1,
+          "images": 0,
+          "text": 11,
+          "styles": 11,
+          "wide": false
+        }
+      ],
+      "creator": "Illustrator 25.4 (Windows)",
+      "repoPath": "Zujaj/Text-Extraction-From-Adobe-Illustrator---Photoshop-To-Notepad/blob/6b61e2fc91a6cba02edc0fc4cf9c3122c0d48f04/Test.ai",
+      "input": "text"
+    }
+  ],
+  "noPdfContent": {
+    "repoPath": "newsdev/ai2html/tree/c73437878fcd6b8f2335ea2edf3b5e21ab757513/sample%20files",
+    "rejected": [
+      {
+        "file": "mask-test.ai",
+        "sha256": "b8f1d2e321288aa4422936022200c09b1f7ebaa5c8eb3bed62e2d182fa80bf20",
+        "unchanged": true
+      },
+      {
+        "file": "multiple-files-test.ai",
+        "sha256": "7651b1309f85a8cc51382ff00167d5f091a77102eb879db866a4bd53b81947fd",
+        "unchanged": true
+      },
+      {
+        "file": "sample-ai-file.ai",
+        "sha256": "8e71546d19139a2033f1ae740759a92e625aa501e231cb852945cb6ad80b4976",
+        "unchanged": true
+      },
+      {
+        "file": "text-placement-test.ai",
+        "sha256": "5500c839040400b5de55941076ede6d4f85933bf3edcb6907f1c07a7b5af116c",
+        "unchanged": true
+      }
+    ]
+  },
+  "packagedMac": {
+    "tool": "signage_local_skills",
+    "action": "prepare",
+    "inputFiles": 6,
+    "surfacesOutsideSignRatio": 3,
+    "filesWithoutPdfContent": 4,
+    "cards": 0,
+    "stage": "insufficient",
+    "filesUnchanged": true,
+    "reviewDatabaseCreated": false,
+    "learned": false
+  }
+}

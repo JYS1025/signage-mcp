@@ -37,19 +37,31 @@ export function kitDocs(learning) {
   const start = read("CHAT_START.txt"),
     rules = read("CHAT_RULES.md");
   if (!learning) return { start, rules };
-  const update = (text) => text.replaceAll(pkg.chatVersion, pkg.learningVersion);
+  // Keep legacy PNG instructions in the old kit only. Share the artwork walkthrough
+  // between the GitHub and ZIP learning installs.
+  const learn = read("LEARN.txt");
+  const intro = learn.slice(learn.indexOf("1   기존 간판"), learn.indexOf("2   내 스킬"));
+  const setup = start.slice(0, start.indexOf("기존 간판을 고르고"));
+  const practice = start.slice(start.indexOf("이 버전은 측정한"));
+  const editRules = rules.slice(0, rules.indexOf("## 내 간판으로"));
+  if (
+    !intro.includes("검토번호 [") ||
+    !setup.includes("FIRST.txt") ||
+    !practice.includes("고객 문구") ||
+    !editRules.includes("signage_apply")
+  )
+    throw Error("학습판 안내서의 단락 구성을 확인하세요.");
   return {
-    start: update(start).replace(
-      "이 버전은 측정한 규칙을 저장하는 단계까지예요. 저장한 기준은 파일에서 직접 확인하세요.",
-      "첫 시안을 만든 뒤 내-디자인-스킬.txt의 마지막 비교 문장 한 줄만 복사해 보내세요.\n인쇄용 5~6쪽, 휴대폰용 9~12쪽이나 LEARN.txt를 보세요."
-    ),
-    rules:
-      update(rules).replace(
-        "code, keys만 넣는다.",
-        "code와 사용자가 고른 측정 항목 keys 또는 시각 항목 visual을 넣는다. 둘 다 고르면 함께 보낸다."
-      ) +
-      "\n" +
-      read("LEARNING_RULES.md"),
-    learn: read("LEARN.txt"),
+    start:
+      setup.replaceAll(pkg.chatVersion, pkg.learningVersion) +
+      intro +
+      practice
+        .replace(
+          "이 버전은 측정한 규칙을 저장하는 단계까지예요. 저장한 기준은 파일에서 직접 확인하세요.",
+          "첫 시안을 만든 뒤 내-디자인-스킬.txt의 마지막 비교 문장 한 줄만 복사해 보내세요.\n인쇄용 5~6쪽, 휴대폰용 9~12쪽이나 LEARN.txt를 보세요."
+        )
+        .replace("PNG, 고객 문구", "AI·PDF·PNG, 고객 문구"),
+    rules: editRules + read("LEARNING_RULES.md"),
+    learn,
   };
 }

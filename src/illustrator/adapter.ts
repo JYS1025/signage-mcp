@@ -17,6 +17,8 @@ import type { DesignPlan } from "#mcp/schemas/design-plan.js";
 import { nativeJob } from "../native.js";
 import { compose, problem, type Command } from "./script.js";
 import { snapshot, selectedItem, inside, ptPerMm, type Snapshot, type Edit } from "./selection.js";
+import { nativePage } from "../catalog/artwork.js";
+import type { DrawingReader } from "../catalog/review-sheet.js";
 
 export const runId = z.string().regex(/^session-\d{14}-[a-zA-Z0-9]{6}$/);
 const preview = z
@@ -203,7 +205,11 @@ export class IllustratorHost implements Host {
       releaseEmpty(lock, reserved);
     }
   }
-  private async run(command: Command, bridge: "applescript" | "com") {
+  private async run<T = unknown>(
+    command: Command,
+    bridge: "applescript" | "com",
+    collect?: (response: unknown, dir: string) => T
+  ): Promise<T | null> {
     const dir = mkdtempSync(join(under(this.root), "bridge-"));
     const file = join(dir, "result.json");
     const adapter =
@@ -236,7 +242,7 @@ export class IllustratorHost implements Host {
           .safeParse(res.data).success
       )
         return null;
-      return res.data;
+      return collect ? collect(res.data, dir) : (res.data as T);
     } catch (err) {
       if (err instanceof DeskError) throw err;
       this.uncertain = true;
@@ -246,6 +252,42 @@ export class IllustratorHost implements Host {
       rmSync(dir, { recursive: true, force: true });
     }
   }
+  readonly readDrawings: DrawingReader = async (files) =>
+    this.exclusive(async (bridge) => {
+      const list = z
+        .array(
+          z
+            .object({
+              path: z.string().max(2048),
+              bytes: z
+                .number()
+                .int()
+                .positive()
+                .max(96 * 1024 ** 2),
+            })
+            .strict()
+        )
+        .min(1)
+        .max(12)
+        .parse(files);
+      for (const f of list) {
+        assertLocal(f.path);
+        const status = lstatSync(f.path);
+        if (!status.isFile() || status.nlink !== 1 || status.size !== f.bytes) throw problem("stale");
+      }
+      return this.run({ op: "study", files: list }, bridge, (data, dir) => {
+        const { boards } = z
+          .object({ boards: z.array(nativePage).length(list.length) })
+          .strict()
+          .parse(data);
+        if (safeDir(dir) !== dir) throw problem("destination");
+        return boards.map((info, i) => {
+          const path = join(dir, "art-" + i + ".png");
+          if (info.index !== i || lstatSync(path).nlink !== 1) throw problem("preview");
+          return { info, preview: readImage(path, info, info.widthPt / info.heightPt) };
+        });
+      });
+    });
   async inspect(privatePanel: boolean) {
     return this.exclusive(async (bridge) => {
       const response = await this.run({ op: "inspect", privatePanel }, bridge);

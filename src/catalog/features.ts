@@ -79,13 +79,27 @@ export const review = metadata.extend({ allowLearning: z.boolean(), verified: z.
 export type Review = z.infer<typeof review>;
 export const rgb = z.object({ background: color, primary: color, accent: color.nullable() }).strict();
 export const digest = z.string().regex(/^[a-f0-9]{64}$/);
+// No text, file/layer name, PDF font object id or arbitrary markup may enter a rule.
+export const fontId = z
+  .string()
+  .max(64)
+  .regex(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/);
+export const titleStyle = z
+  .object({
+    source: z.enum(["pdf", "illustrator", "draft"]),
+    font: fontId.optional(),
+    typeRatio: z.number().finite().positive().max(2),
+    tracking: z.number().int().min(-1000).max(10000).optional(),
+  })
+  .strict();
 export const measured = z
   .object({
     ratio: z.number().positive(),
     shape,
     width: z.number().positive(),
     height: z.number().positive(),
-    unit: z.enum(["px", "pdf-pt"]),
+    unit: z.enum(["px", "pdf-pt", "ai-pt"]),
+    titleStyle: titleStyle.optional(),
     grid: z.array(unit).length(64),
     colors: rgb,
     tone,

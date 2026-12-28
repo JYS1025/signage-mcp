@@ -1,12 +1,34 @@
 # 실행과 검증 보고서
 
-2026-12-15~18, macOS 15.2 (24C101) arm64. **Phase 0 완료. Phase 1의 로컬 모의 경로 통과. Adobe Illustrator 실기 경로는 Blocked.** 업무 문서, 실제 고객 사례, 외부 모델은 사용하지 않았다. 이 보고서는 생성 결과에 대한 인쇄 승인이 아니다.
+2026-12-15~28, macOS 15.2 (24C101) arm64. **Phase 0 완료. Phase 1의 로컬 모의 경로 통과. Adobe Illustrator 실기 경로는 Blocked.** 업무 문서, 실제 고객 사례, 외부 모델은 사용하지 않았다. 이 보고서는 생성 결과에 대한 인쇄 승인이 아니다.
+
+## 2026-12-28 · 학습판 0.7.0의 AI·PDF 사본 검토
+
+[사용 순서](AI_REFERENCES.md) · [도면 보관 범위](REFERENCE_PIPELINE.md) · [소스 설치 검증](evidence/chat/codex-github.json) · [압축본 검증](evidence/chat/codex-0.7.0.json) · [두 ZIP의 SHA-256](evidence/chat/packages-0.7.0.json)
+
+**실제 .ai 파일 호환성**과 **Illustrator를 실행하는 객체 검사**를 구분했다. 첫 번째는 [공개 시험 도면 6개](evidence/chat/ai-inputs-0.7.0.json)의 복사본으로 시험했다. 이 Mac에 Illustrator가 없어 두 번째는 모의 DOM에서만 실행했다. 개인 자료, 제작용 도면, 실제 고객이나 외부 모델 호출은 없었다.
+
+| 시험 | 결과 |
+| --- | --- |
+| [그라디언트 도구 시험](https://github.com/carloscabo/gradient-matrix-generator-illustrator/blob/6b5297b51a688bc2c4cd574250960e85b6a52722/test.ai) / [문자 추출 시험](https://github.com/Zujaj/Text-Extraction-From-Adobe-Illustrator---Photoshop-To-Notepad/blob/6b61e2fc91a6cba02edc0fc4cf9c3122c0d48f04/Test.ai) | Mac Illustrator CC 2017과 Windows Illustrator 25.4가 저장한 PDF 호환 .ai 2개에서 3면을 렌더링했다. 면별 문자 구간은 4·12·11개, 경로 명령은 9·2·1개다. PDF.js·Canvas 결과와 Poppler 렌더링을 육안 대조했다. 배치와 문자는 대응했고 색 차이가 있었다. 세 면 모두 세로형이어서 간판 규칙 대상에서는 제외했다. |
+| [ai2html 시험 도면](https://github.com/newsdev/ai2html/tree/c73437878fcd6b8f2335ea2edf3b5e21ab757513/sample%20files) | PDF 헤더가 있지만 실제 그림 없이 저장 안내 페이지만 있는 .ai 4개를 제외했다. Mac ZIP의 `format=ai`로 앞선 두 파일과 함께 읽어 3면 비율 제외와 4건 호환 제외, `insufficient`, 검토 DB 미생성, 입력 해시 불변을 확인했다. 예제 원본과 렌더링은 저장소나 ZIP에 넣지 않았다. |
+| 저장 중단 | [Apache Tika의 Illustrator PDF 시험 자료](https://github.com/apache/tika/blob/a3bcbca7924abb6cd74ee0159d85c505b130dbf5/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-pdf-module/src/test/resources/test-documents/testPDF_AdobeIllustrator.pdf)는 마지막 교차 참조·종료 표식이 없어도 복구 렌더링이 됐다. 출력면 검토에 헤더·끝 표식·참조 위치 검사를 더하고 해당 자료와 [PostScript 시험 자료](https://github.com/apache/tika/blob/a3bcbca7924abb6cd74ee0159d85c505b130dbf5/tika-parsers/tika-parsers-standard/tika-parsers-standard-integration-tests/src/test/resources/test-documents/testAI_PS.ai)의 제외를 재확인했다. 보이지 않는 OCR·클리핑 모드가 있는 면에서도 문자 규칙을 보류한다. |
+| [한글 합성 시험](../scripts/artwork-fixtures.mjs) | 1,000 × 225pt 그림 6개에서 상호 글꼴, 120pt / 225pt = 53.3%, 상호 너비를 저장했다. 첫 시안과 비교하고 원본 해시 불변을 확인했다. [검토표 한 칸](evidence/chat/artwork-output.png)의 오른쪽 48%는 화면에 보이는 영역 높이다. 원래 편집성을 판정한 수치가 아니다. |
+| [가상 .AI 파일명과 다중 면](../tests/artwork.test.mjs) | 시험 중에만 파일시스템 응답을 격리해 한글 합성 PDF를 .AI 입력으로 읽었다. 가짜 AI 저장은 하지 않았다. 파일 하나의 여섯 면은 한 근거로 처리했다. 세 면 중 두 번째를 골랐을 때 승인한 면만 DB·후보 번호·이미지 분석에 썼다. 구조 변경 후 비교도 차단했다. |
+| [Illustrator 모의 시험](../tests/artwork-dom.test.mjs) | 실제 조립한 JSX를 메모리 DOM에서 실행했다. 다중 탭 순서 대조, 활성 아트보드, 레이어·그룹·색·글꼴·자간, 원문·경로 미반환, 취소·다른 문서·변경·링크·만료 차단과 원본 불변을 확인했다. 실제 Adobe 연결, 글꼴 대체와 아트보드 내보내기는 미검증이다. |
+
+**실행 기록** · Node 23.10.0, pnpm 10.18.0, 배포용 Node 24.24.0. 샌드박스에서 로컬 통신·Mac Vision에 의존한 시험 15건이 실패해 권한을 받아 격리된 시험으로 다시 실행했다.
+
+- `corepack pnpm run verify`로 자체 202건과 upstream 단위 시험 140건이 통과했다. 도면 관련 13건이 포함된다. 열린 문서를 닫는 upstream 실기 시험은 실행하지 않았다.
+- `verify:github`와 `verify:learning`은 격리된 소스 설치와 압축 해제한 Mac에서 각각 도구 10개, `png/ai/pdf/illustrator` 입력 스키마, Codex CLI 30턴 모의 응답과 별도의 합성 PDF 검토·저장·비교를 확인했다. 외부 모델 호출은 0건이다. `verify:vision`은 이미지 126회 인코딩, 네트워크 요청 0회로 [기존 시험](evidence/chat/learning-0.6.0.json)과 결과가 일치했다.
+- Mac·Windows ZIP을 새로 만들고 양쪽 CRC, SHA-256, 문서 일치, 임시 자료·개인 파일·연결 설정 제외를 검사했다. `deliverables`의 두 최종 ZIP으로 `verify:learning`을 다시 실행해 동일한 결과를 얻었다. Windows는 파일·PE 검사까지만 했다. Mac 공증은 미검증이다.
+- `verify:codex`와 이전 0.5.0의 `verify:chat`, `verify:repo`, `verify:sample`, `format:check`와 `git diff --check`가 통과했다. 인쇄용 10쪽과 휴대폰용 20쪽의 변경 페이지를 렌더링해 확인했다. 링크 28개와 48개, 편집용 3쪽의 설치 문장과 첫 질문을 검사했다. 기존 0.5.0·0.6.0 ZIP은 변경하지 않았다.
 
 ## GitHub 설치와 안내서
 
 2026-12-18 · [설치 요청](../README.md#github-주소로-설치하기) · [인쇄용](guides/setup.pdf) · [휴대폰용](guides/setup-mobile.pdf) · [편집 연습](guides/editing.pdf)
 
-- **GitHub 설치 경로**는 별도 복제본에서 고정 서브모듈 `651cd05`, Node.js 23.10.0과 pnpm 10.18.0을 사용했다. `install --frozen-lockfile --ignore-scripts`와 `setup` 후 `chat:setup:learning`으로 공개 모델을 내려받고 같은 명령을 두 번 실행해 기존 설치를 보존하는지 확인했다. [설치 시험](../tests/source-learning.test.mjs)에서 충돌, 링크와 변경된 설정에 대한 거부도 검사했다. [`verify:github`](evidence/chat/codex-github.json)는 임시 프로필의 실제 Codex CLI와 모의 응답으로 학습판 도구 10개와 30턴을 검증한다. 합성 PNG 6장 중 2장을 검증에 남기고 규칙 선택, 첫 시안 비교, 수정 기록과 철회를 시험했다. 설치기는 계정이나 프로젝트 신뢰 설정을 대신 바꾸지 않는다.
+- **GitHub 설치 경로**는 별도 복제본에서 고정 서브모듈 `651cd05`, Node.js 23.10.0과 pnpm 10.18.0을 사용했다. `install --frozen-lockfile --ignore-scripts`와 `setup` 후 `chat:setup:learning`으로 공개 모델을 내려받고 같은 명령을 두 번 실행해 기존 설치를 보존하는지 확인했다. [설치 시험](../tests/source-learning.test.mjs)에서 충돌, 링크와 변경된 설정에 대한 거부도 검사했다. [`verify:github`](evidence/chat/codex-github-0.6.0.json)는 임시 프로필의 실제 Codex CLI와 모의 응답으로 학습판 도구 10개와 30턴을 검증한다. 합성 PNG 6장 중 2장을 검증에 남기고 규칙 선택, 첫 시안 비교, 수정 기록과 철회를 시험했다. 설치기는 계정이나 프로젝트 신뢰 설정을 대신 바꾸지 않는다.
 - **첫 사용 순서**는 [첫 질문](guides/FIRST.txt), 간판 선정, 검토표 확인, 후보 선택·저장, 첫 시안과 비교, 선택적인 수정 경험 기록이다. GitHub와 ZIP 학습판은 같은 승인 절차를 쓴다. 내장 예제 연습은 별도 장이다. [저장소 시험](../tests/repository.test.mjs)은 안내 순서, 학습판 지침, 저장 파일 끝에서 비교 문장을 복사하는 단계, [설치문장.txt](guides/설치문장.txt) 전체와 README·PDF에서 추출한 실제 요청의 일치를 확인한다.
 - **안내서**는 인쇄용 10쪽, 휴대폰용 20쪽, 편집 연습 3쪽을 모두 렌더링했다. 글꼴과 문자표, 쪽별 글자 위치, 내부 이동과 외부 URL 총 85개, 두 종류의 PDF 텍스트 추출기로 복사용 예문 46곳을 검사했다. 처음 연결하는 사람, 연결만 마친 사람, 스킬을 저장한 사람, ZIP을 받은 사람의 이동 링크도 확인했다. 앱 조작 그림은 설명용 예시다. 실계정 화면과 운영체제 단축키 조작은 별도로 시험하지 않았다.
 - **수정 기록이 없는 첫 시안**은 외부 전송을 막은 로컬 CLIP과 합성 PNG 7장 중 승인한 6장으로 시험했다. 4장으로 분석하고 2장으로 확인했다. 상호 너비·배경 밝기와 정보 위계를 골라 저장했다. `내-디자인-스킬.txt`의 맨 아래 한 줄에 적힌 검토 폴더 이름으로 첫 시안을 비교했다. 초기 크기 설정 80%와 변경한 96%에서 간판 폭 대비 상호 너비는 54.6%와 65.5%다. 비교 기준은 65.2% ±9.5%p였다. 두 경우 모두 수정 이력 0건이라 제안만 보류했다. 7가지 크기의 결과와 PNG 해시가 안내서 작성 때와 같고 원래 시험 자료와 승인 기록도 그대로였다. [자동 회귀 시험](../tests/visual-study.test.mjs)은 모의 이미지 모델로 선택 종류별 비교 문장과 두 보고서의 보존을 확인한다. 이 결과로 실제 작업자의 선호나 디자인 품질 향상을 단정할 수 없다.
@@ -15,7 +37,7 @@
 
 ## 학습판 0.6.0
 
-2026-12-18 · [학습 절차와 전후 그림](LEARNING.md) · [재현 명령](DEVELOPMENT.md#학습판-060) · [플랫폼별 파일과 SHA-256](evidence/chat/packages-0.6.0.json)
+2026-12-18 · [학습 절차와 전후 그림](LEARNING.md) · [재현 명령](DEVELOPMENT.md#학습판-070) · [플랫폼별 파일과 SHA-256](evidence/chat/packages-0.6.0.json)
 
 | 확인한 범위 | 결과 |
 | --- | --- |
