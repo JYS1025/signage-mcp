@@ -44,7 +44,14 @@ if (github) {
   const { checkModel, modelDir } = await import("./prepare-vision.mjs");
   const { installLearning, verifyConnection } = await import("./setup-learning.mjs");
   const model = checkModel(modelDir());
-  for (const p of ["package.json", "dist/src", "assets/fonts", "jsx"])
+  for (const p of [
+    "package.json",
+    "dist/src",
+    "assets/fonts",
+    "jsx",
+    "scripts/chat-workspace.mjs",
+    "scripts/update.mjs",
+  ])
     cpSync(join(root, p), join(base, p), { recursive: true });
   mkdirSync(join(base, ".work"));
   for (const p of ["node_modules", ".work/mcp"]) symlinkSync(join(root, p), join(base, p), "junction");
@@ -147,6 +154,11 @@ try {
       "pdf",
       "illustrator",
     ]);
+  if (learning) {
+    const local = await call("signage_update", { action: "status" });
+    assert.deepEqual(local, { stage: "ready", version: "0.8.0", restart: false });
+    await call("signage_update", { action: "status", url: "https://example.invalid" }, 0, true);
+  }
 
   async function call(tool, args = {}, pictures = 0, fail = false) {
     const response = await request("mcpServer/tool/call", { threadId, server, tool, arguments: args });
@@ -330,6 +342,7 @@ try {
         codex: init.userAgent.split(" ")[0],
         ...(github ? { installation: "source-learning", isolatedWorkspace: true } : {}),
         packages,
+        ...(learning ? { maintenance: { version: "0.8.0", offlineStatus: true, customURLRejected: true } } : {}),
         localStudy,
         artworkStudy,
         revisionCycle,

@@ -19,7 +19,7 @@ function fresh() {
   return { ...layout, library: join(layout.app, "References") };
 }
 
-test("링크 설치는 Git 밖의 Chat에만 학습 도구 10개를 연결하고 반복해도 개인 자료를 바꾸지 않는다", async () => {
+test("링크 설치는 Git 밖의 Chat에만 학습 도구 11개를 연결하고 반복해도 개인 자료를 바꾸지 않는다", async () => {
   const { base, app, library, id } = fresh();
   const before = bundleKey(base);
   assert.doesNotThrow(() => assertDevelopmentCache(base));
@@ -36,7 +36,8 @@ test("링크 설치는 Git 밖의 Chat에만 학습 도구 10개를 연결하고
     assert.match(text, /--source-learning/);
     assert.doesNotMatch(text, /--references|--panel|--subscription|--portable/);
   }
-  assert.equal(learningTools.length, 10);
+  assert.equal(learningTools.length, 11);
+  assert(learningTools.includes("signage_update"));
   assert(read(".codex/config.toml").includes(JSON.stringify(learningTools)));
   for (const name of ["AGENTS.md", "CLAUDE.md", "GEMINI.md"]) {
     assert.match(read(name), /signage_local_skills/);

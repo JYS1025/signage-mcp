@@ -13,6 +13,14 @@
 
 ## 시작하기
 
+**이미 설치했다면 쓰던 Chat을 여세요.** 학습판 0.8.0부터 아래 한 줄로 업데이트합니다. 기존 0.5.0~0.7.0은 [첫 업데이트 문장](docs/UPDATE.md)을 한 번만 보내세요. 저장한 디자인 스킬, 검토표와 수정 이력을 옮길 필요가 없습니다.
+
+> 간판 프로그램 업데이트해 줘.
+
+새 버전을 설치한 경우에만 코덱스를 완전히 종료했다가 **같은 Chat**에서 새 채팅을 여세요. 현재 버전만 알려면 “지금 연결된 간판 프로그램 버전만 알려 줘.”라고 보내세요.
+
+[최신 배포본 받기](https://github.com/JYS1025/signage-mcp/releases/latest) · [업데이트 동작과 복구](docs/UPDATE.md#설치가-멈췄을-때)
+
 **다음에도 이렇게 만들고 싶은 간판을 먼저 고르세요.** 예를 들어 예전에 만든 치과 간판에서 상호가 차지하는 폭이 늘 비슷했다면, 이 비율을 내 디자인 스킬로 저장해 새 시안을 점검할 수 있습니다. 첫날은 마음에 드는 기준 하나를 저장하는 데까지 해 보세요.
 
 **처음이라면 [GitHub 주소와 설치 문장](#github-주소로-설치하기)을 코덱스에 보내세요.** 학습판 ZIP을 따로 받을 필요가 없습니다. 이미 `Chat`을 연결했다면 [기존 간판 고르기](#기존-간판에서-디자인-규칙-찾기)부터, 스킬을 저장했다면 [첫 시안 확인](#저장한-스킬로-첫-시안-확인하기)부터 보세요.
@@ -27,10 +35,10 @@
 
 ```text
 https://github.com/JYS1025/signage-mcp
-간판 학습판을 설치해 줘. 서브모듈과 함께 받아 README의 chat:setup:learning까지 진행해 줘. 추가 프로그램은 설치 전에 물어봐 줘. 기존 파일과 전역 설정은 그대로 두고 일러스트레이터는 열지 마. 도구 10개를 확인하고 Chat 폴더 위치를 알려 줘.
+간판 학습판을 설치해 줘. 서브모듈과 함께 받아 README의 chat:setup:learning까지 진행해 줘. 추가 프로그램은 설치 전에 물어봐 줘. 기존 파일과 전역 설정은 그대로 두고 일러스트레이터는 열지 마. 도구 11개를 확인하고 Chat 폴더 위치를 알려 줘.
 ```
 
-4. **도구 10개**를 확인했다는 답이 나오면 같은 단축키를 누르세요. `간판연습` 안의 **`SignageMCP → Chat`**을 [새 작업 폴더](https://learn.chatgpt.com/docs/projects)로 여세요. 폴더와 도구 이름 `signage-illustrator`를 확인하고 허용하세요.
+4. **도구 11개**를 확인했다는 답이 나오면 같은 단축키를 누르세요. `간판연습` 안의 **`SignageMCP → Chat`**을 [새 작업 폴더](https://learn.chatgpt.com/docs/projects)로 여세요. 폴더와 도구 이름 `signage-illustrator`를 확인하고 허용하세요.
 5. `Chat`에서 **새 채팅**을 누르고 아래 한 줄을 보내세요. [FIRST.txt](docs/guides/FIRST.txt)에도 같은 문장이 있습니다.
 
 > 내 간판으로 디자인 스킬을 먼저 만들고 싶어. 파일은 열지 말고 준비할 일부터 하나씩 알려 줘.
@@ -39,16 +47,18 @@ https://github.com/JYS1025/signage-mcp
 
 ### 배포 ZIP을 받은 경우
 
+처음 설치할 때 [Mac Apple Silicon](https://github.com/JYS1025/signage-mcp/releases/download/v0.8.0/SignageMCP-0.8.0-mac-arm64.zip) 또는 [Windows x64](https://github.com/JYS1025/signage-mcp/releases/download/v0.8.0/SignageMCP-0.8.0-windows-x64.zip) 중 하나만 받으세요. Windows는 구성 검사까지 마쳤고 Mac 공증과 실제 Illustrator 작업은 미검증입니다.
+
 1. [인쇄용 9쪽](docs/guides/setup.pdf#page=9)이나 [휴대폰용 17~18쪽](docs/guides/setup-mobile.pdf#page=17)을 펴세요. GitHub 주소로 설치했다면 건너뛰세요. 별도로 받은 **SignageMCP** 압축 파일을 새 위치에 모두 푸세요. GitHub의 ‘Download ZIP’에는 연결 프로그램과 서브모듈 내용이 없습니다.
 2. Apple Silicon 맥은 `1-Connect.command`, 윈도우 x64는 `1-Connect.cmd`를 한 번 실행하세요. ‘준비 완료’ 또는 ‘이미 준비’가 나오면 그대로 두세요. 보안 경고가 뜨면 멈추세요.
 3. [컴퓨터용 ChatGPT](https://chatgpt.com/download/)에 로그인하고 왼쪽 위 **Codex**를 누르세요. 윈도우는 Ctrl + O, 맥은 command + O를 누르고 **SignageMCP 안의 `Chat`**을 여세요. 폴더와 도구 이름 `signage-illustrator`를 확인하고 허용하세요.
-4. `Chat`에서 새 채팅을 열고 [첫 질문](docs/guides/FIRST.txt)을 보내세요. 0.7.0은 도구 10개로 AI·PDF·PNG 사본을 검토합니다. 0.6.0도 10개지만 개인 자료 입력은 PNG만 됩니다. 0.5.0은 도구 9개입니다.
+4. `Chat`에서 새 채팅을 열고 [첫 질문](docs/guides/FIRST.txt)을 보내세요. 0.8.0은 업데이트를 포함한 도구 11개입니다. 0.7.0은 AI·PDF·PNG, 0.6.0은 PNG만 검토하며 둘 다 도구 10개입니다. 0.5.0은 도구 9개입니다.
 
 ## 기존 간판에서 디자인 규칙 찾기
 
 [인쇄용 3~5쪽](docs/guides/setup.pdf#page=3) · [휴대폰용 5~9쪽](docs/guides/setup-mobile.pdf#page=5) · [한 줄씩 복사하기](docs/guides/setup-prompts.txt)
 
-**학습판 0.7.0에서는 `.ai` 사본을 바로 넣을 수 있습니다.** 예전에 설치한 폴더는 자동으로 바뀌지 않습니다. 0.7.0을 새 위치에 설치하고 새 `SignageMCP/Chat`을 여세요. 기존 설치와 스킬은 원래 위치에 보관하세요.
+**학습판 0.7.0부터 PDF 호환 `.ai` 사본을 바로 넣을 수 있습니다.** PNG만 된다는 답을 받았다면 [사용 중인 Chat에서 업데이트](docs/UPDATE.md)하세요.
 
 1. **한 업종, 한 종류의 완성본을 고르세요.** 가로세로 비율이 비슷한 치과 벽면 간판 6~10건이면 좋습니다. 한 주문당 한 파일씩 고르세요. 사용 허가를 받은 사본에서 상호와 로고를 가상으로 바꾸고 전화번호와 주소를 지우세요. 파일명, 숨긴 레이어와 다른 면에 남은 고객 정보도 확인하세요.
 2. **`SignageMCP/References/치과`에 사본을 넣으세요.** 원본은 그대로 둡니다. 각 업종 폴더 바로 아래에서 한 번에 한 형식만 읽습니다. 채팅에 파일을 올리지 마세요.
@@ -71,7 +81,7 @@ https://github.com/JYS1025/signage-mcp
 
 ### 저장한 스킬로 첫 시안 확인하기
 
-**0.7.0 학습판**에서 저장한 기준을 읽고 이번 간판에 쓸 특징을 직접 말해 주세요. 아래는 밝은 바탕을 골랐을 때의 가상 예입니다. 아래 문장으로 시안을 먼저 받아 보세요.
+**0.8.0 학습판**에서 저장한 기준을 읽고 이번 간판에 쓸 특징을 직접 말해 주세요. 아래는 밝은 바탕을 골랐을 때의 가상 예입니다. 아래 문장으로 시안을 먼저 받아 보세요.
 
 > 가을연습치과 벽면 간판, 가로 4m 세로 90cm. 흰 바탕에 남색 글씨, 상호 크기 설정 80%로 시안 그림만 보여 줘. 적용하지 마.
 
@@ -85,13 +95,13 @@ https://github.com/JYS1025/signage-mcp
 
 ## 고친 경험을 다음 주문에 쓰기
 
-**0.7.0 학습판**은 이 컴퓨터에서 CLIP으로 그림과 설명을 비교합니다. 상호 너비와 여백 같은 측정값에 장식 밀도, 정보 위계, 색감과 색의 수를 더해 살펴봅니다. 직접 고른 항목만 다음 시안과 비교할 수 있습니다.
+**0.8.0 학습판**은 이 컴퓨터에서 CLIP으로 그림과 설명을 비교합니다. 상호 너비와 여백 같은 측정값에 장식 밀도, 정보 위계, 색감과 색의 수를 더해 살펴봅니다. 직접 고른 항목만 다음 시안과 비교할 수 있습니다.
 
 > 이전 안보다 로고를 줄인 쪽이 균형이 좋아서 채택했어. 이 치과 벽면 간판의 수정 기록표를 만들어 줘.
 
 열 번째 도구 `signage_memory`는 기록표를 보여 주고 확인을 기다립니다. 다음 주문에서 비교를 요청하면 채택한 사례와 반례를 찾습니다. 두 안 중 하나를 직접 고른 기록이 충분하면 로컬에서 후보의 순서도 다시 계산합니다. 제안을 고르는 단계와 Illustrator에 실제 적용하는 단계는 분리했습니다.
 
-[채팅에 쓸 문장](docs/LEARN.txt) · [전후 그림과 학습 원리](docs/LEARNING.md) · [학습판 빌드](docs/DEVELOPMENT.md#학습판-070) · [검증한 ZIP의 해시](docs/evidence/chat/packages-0.7.0.json)
+[채팅에 쓸 문장](docs/LEARN.txt) · [전후 그림과 학습 원리](docs/LEARNING.md) · [학습판 빌드](docs/DEVELOPMENT.md#학습판-080) · [검증한 ZIP의 해시](docs/evidence/chat/packages-0.8.0.json)
 
 ## 내장 예제로 연습하기
 
@@ -125,8 +135,8 @@ corepack pnpm run chat:setup:learning
 
 이미 복제했다면 저장소 안에서 `git submodule update --init --recursive`로 고정 커밋을 준비합니다. Corepack 대신 설치되어 있는 pnpm 10.18.0을 써도 됩니다. 첫 실행 때 [고정된 공개 모델과 런타임](scripts/prepare-vision.mjs)을 다운로드해 해시를 확인합니다. 고객 자료를 받을 필요가 없습니다. 설치기는 Illustrator를 실행하지 않고 MCP 도구 이름과 도면 입력 형식을 확인합니다.
 
-- **완료** 시 10개가 확인된 경우에만 `SignageMCP/Chat`의 절대 경로와 [첫 질문](docs/guides/FIRST.txt)을 알려 주세요. 사용자에게 폴더 신뢰와 도구 연결 승인을 맡깁니다.
-- **충돌** 시 기존 `SignageMCP`, 연결 파일과 자료를 덮어쓰지 마세요. 새 빈 폴더에서 설치합니다. 재설치 시 이전 스킬과 기록은 자동 이전되지 않습니다.
+- **완료** 시 11개가 확인된 경우에만 `SignageMCP/Chat`의 절대 경로와 [첫 질문](docs/guides/FIRST.txt)을 알려 주세요. 사용자에게 폴더 신뢰와 도구 연결 승인을 맡깁니다.
+- **충돌** 시 기존 `SignageMCP`, 연결 파일과 자료를 덮어쓰지 마세요. 이미 설치한 경우 [같은 Chat에서 업데이트](docs/UPDATE.md)하세요. 별도 새 설치에는 기존 기록이 자동으로 복사되지 않습니다.
 - **기존 8개 도구만 쓰는 개발용 연결**은 마지막 명령 대신 `corepack pnpm run chat:setup`을 실행하고 저장소 루트를 엽니다. 이 경로는 개인 스킬을 저장하지 않습니다.
 
 [도구별 연결 확인](docs/CHAT.md) · [빌드와 테스트](docs/DEVELOPMENT.md) · [GitHub 설치 검증](docs/TEST_REPORT.md#github-설치와-안내서)

@@ -1,8 +1,10 @@
 // Only the host handles login and chat. No panel, account relay, user-selected path or network listener.
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { readFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+import { z } from "zod";
+import { DeskError } from "../errors.js";
 import { chatHost, illustratorServer, toolResult } from "./mcp.js";
 import { referenceInput, references, studyInput, studyExamples } from "../catalog/chat.js";
 import { LocalSkillSession, localInput, learningInput } from "../catalog/local-study.js";
@@ -14,7 +16,8 @@ const base = fileURLToPath(new URL("../../../", import.meta.url));
 const portable =
   process.argv.length === 3 &&
   ["--references", "--learning"].includes(process.argv[2]!) &&
-  basename(base) === "engine";
+  (basename(base) === "engine" ||
+    (process.argv[2] === "--learning" && /^engine-\d+\.\d+\.\d+$/.test(basename(base))));
 const source =
   process.argv.length === 3 && process.argv[2] === "--source-learning" ? connectedSource(base) : undefined;
 if (process.argv.length !== 2 && !portable && !source)
@@ -22,7 +25,8 @@ if (process.argv.length !== 2 && !portable && !source)
 const pkg = portable || source ? JSON.parse(readFileSync(join(base, "package.json"), "utf8")) : undefined;
 const version = source ? pkg.learningVersion : pkg?.version;
 const learning = !!source || (portable && process.argv[2] === "--learning");
-if (learning && version !== "0.7.0") throw Error("학습판 버전을 확인하세요.");
+if (learning && (version !== "0.8.0" || (portable && !["engine", "engine-" + version].includes(basename(base)))))
+  throw Error("학습판 버전을 확인하세요.");
 const root = join(source?.app ?? dirname(base), "References");
 const vision = learning ? offlineVision(source?.model ?? join(base, "vision")) : undefined;
 const host = chatHost();
@@ -60,6 +64,27 @@ mcp.registerTool(
   },
   (args) => toolResult(() => studyExamples(args))
 );
+if (learning) {
+  // Maintenance is opt-in. No network requests on startup, in design tools or while studying private examples.
+  const updater = await import(pathToFileURL(join(base, source ? "scripts/update.mjs" : "update.mjs")).href);
+  mcp.registerTool(
+    "signage_update",
+    {
+      description:
+        "간판 프로그램 유지보수 전용. status는 현재 버전만 로컬에서 확인한다. 새 버전을 확인해 달라는 요청은 check, 사용자가 직접 업데이트를 요청한 경우에만 install을 쓴다. 공식 GitHub 배포본만 검사한다. 개인 자료와 Illustrator를 열지 않는다. restart가 true이면 같은 Chat으로 다시 연결하도록 안내하고 멈춘다.",
+      inputSchema: z.object({ action: z.enum(["status", "check", "install"]) }).strict(),
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
+    },
+    ({ action }) =>
+      toolResult(async () => {
+        try {
+          return await updater.update(join(dirname(root), "Chat"), action, resolve(base));
+        } catch (e) {
+          throw new DeskError(updater.publicError(e));
+        }
+      })
+  );
+}
 if (portable || source) {
   const session = new LocalSkillSession(root, vision, learning ? host.readDrawings : undefined);
   mcp.registerTool(

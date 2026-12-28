@@ -6,16 +6,21 @@
 
 | 받은 자료 | 설치 후 여는 폴더 | 도구 | 설치 안내 |
 | --- | --- | --- | --- |
-| [GitHub 주소](#github-주소로-시작하기) | `SignageMCP/Chat` | 10개. AI·PDF·PNG 규칙 저장, 첫 시안 비교, 수정 경험 기록 | [A4 2쪽](guides/setup.pdf#page=2), [휴대폰 3쪽](guides/setup-mobile.pdf#page=3) |
-| [학습용 ZIP 0.7.0](#배포판으로-시작하기) | `SignageMCP/Chat` | 10개. 위와 동일 | [A4 9쪽](guides/setup.pdf#page=9), [휴대폰 17쪽](guides/setup-mobile.pdf#page=17) |
+| [GitHub 주소](#github-주소로-시작하기) | `SignageMCP/Chat` | 11개. AI·PDF·PNG 검토, 수정 기록과 업데이트 | [A4 2쪽](guides/setup.pdf#page=2), [휴대폰 3쪽](guides/setup-mobile.pdf#page=3) |
+| [학습용 ZIP 0.8.0](#배포판으로-시작하기) | `SignageMCP/Chat` | 11개. 위와 동일 | [A4 9쪽](guides/setup.pdf#page=9), [휴대폰 17쪽](guides/setup-mobile.pdf#page=17) |
+| [이전 학습판 0.7.0](evidence/chat/packages-0.7.0.json) | `SignageMCP/Chat` | 10개. AI·PDF·PNG 검토, 수정 기록 | [처음 업데이트](UPDATE.md) |
 | [이전 학습판 0.6.0](evidence/chat/packages-0.6.0.json) | `SignageMCP/Chat` | 10개. 개인 자료 입력은 PNG만 지원 | 설치본에 포함된 안내서 |
 | [기존 ZIP 0.5.0](#배포판으로-시작하기) | `SignageMCP/Chat` | 9개. PNG 측정과 규칙 저장 | [A4 9쪽](guides/setup.pdf#page=9), [휴대폰 17쪽](guides/setup-mobile.pdf#page=17) |
 
-이미 연결했다면 [내 간판으로 규칙 찾기](#내-간판으로-규칙-찾기)로 가세요. 0.7.0에서 저장을 마쳤다면 [첫 시안과 비교](#저장한-규칙으로-첫-시안-확인하기)부터 보세요.
+이미 연결했다면 [내 간판으로 규칙 찾기](#내-간판으로-규칙-찾기)로 가세요. 0.8.0에서 저장을 마쳤다면 [첫 시안과 비교](#저장한-규칙으로-첫-시안-확인하기)부터 보세요.
 
 [컴퓨터용 ChatGPT에 로그인](https://learn.chatgpt.com/docs/quickstart)한 뒤 Codex에서 위 표의 [프로젝트 폴더](https://learn.chatgpt.com/docs/projects)를 고른다. [작업 위치](https://learn.chatgpt.com/docs/environments/modes)는 이 컴퓨터로 둔다.
 
 **대화는 Codex, Claude Code, Antigravity(agy) 중 한 곳에서 한다. 도면은 Illustrator에서 본다.** 이 프로젝트가 제공하는 것은 로컬 MCP 서버다. 대화 도구가 필요할 때 프로세스를 시작하고 표준 입출력으로 작업을 호출한다. 별도 앱, Adobe 패널, 자체 로그인 화면, 웹 서버와 API 키가 필요 없다. Illustrator가 없어도 합성 연습과 새 간판의 로컬 시안을 시험할 수 있다.
+
+## 지금 쓰는 Chat에서 업데이트하기
+
+검토 중인 일이 있으면 마치고 “간판 프로그램 업데이트해 줘.”라고 보낸다. 0.8.0의 `signage_update`가 이 PC에 맞는 버전을 확인한다. 새 버전을 설치했다면 코덱스를 완전히 종료했다가 기존 Chat을 열어 새 채팅에서 “지금 연결된 간판 프로그램 버전만 알려 줘.”라고 한다. 자료와 수정 이력은 같은 위치에 남는다. 이전 설치는 처음 한 번만 [연결 문장](UPDATE.md)을 쓴다. 프로그램 변경과 간판 수정은 별도 요청으로 처리한다.
 
 ## GitHub 주소로 시작하기
 
@@ -23,7 +28,7 @@
 
 1. ‘다운로드’에 `간판연습`이라는 빈 폴더를 만든다. 코덱스에서 [윈도우는 Ctrl + O](https://learn.chatgpt.com/docs/windows/windows-app), [맥은 command + O](https://learn.chatgpt.com/docs/reference/troubleshooting)를 눌러 이 폴더를 연다. O는 영문자다.
 2. 이 폴더 안에서 ‘새 채팅’을 누른다. [설치문장.txt](guides/설치문장.txt)의 전체 내용 또는 [README](../README.md#github-주소로-설치하기)에서 [저장소 주소](https://github.com/JYS1025/signage-mcp)부터 ‘알려 줘.’까지 복사해 보낸다. 설치가 필요한 프로그램이 있으면 먼저 확인한다.
-3. `chat:setup:learning`이 도구 10개와 경로를 확인해 주면 같은 키로 `간판연습 → SignageMCP → Chat`을 연다. 폴더와 `signage-illustrator`를 확인하고 허용한 뒤 새 대화를 연다.
+3. `chat:setup:learning`이 도구 11개와 경로를 확인해 주면 같은 키로 `간판연습 → SignageMCP → Chat`을 연다. 폴더와 `signage-illustrator`를 확인하고 허용한 뒤 새 대화를 연다.
 
 ```text
 간판연습/
@@ -44,12 +49,12 @@
 
 ## 배포판으로 시작하기
 
-[ZIP 설치 안내](guides/setup.pdf#page=9) · [0.7.0 ZIP과 SHA-256](evidence/chat/packages-0.7.0.json) · [0.5.0 ZIP과 SHA-256](evidence/chat/packages-0.5.0.json)
+[ZIP 설치 안내](guides/setup.pdf#page=9) · [0.8.0 ZIP과 SHA-256](evidence/chat/packages-0.8.0.json) · [0.5.0 ZIP과 SHA-256](evidence/chat/packages-0.5.0.json)
 
-- 0.7.0 학습판의 Apple Silicon Mac용은 `SignageMCP-0.7.0-mac-arm64.zip`, Windows x64용은 `SignageMCP-0.7.0-windows-x64.zip`이다. 기존 0.5.0도 설치 순서가 같다. [배포 빌드](DEVELOPMENT.md#학습판-070)에서 별도로 만든 파일을 새 위치에 푼다. 기존 설치와 자료는 그대로 둔다. Windows 실기와 Mac 배포 공증은 확인 전이다.
+- 0.8.0 학습판의 Apple Silicon Mac용은 `SignageMCP-0.8.0-mac-arm64.zip`, Windows x64용은 `SignageMCP-0.8.0-windows-x64.zip`이다. 기존 0.5.0도 설치 순서가 같다. [배포 빌드](DEVELOPMENT.md#학습판-080)에서 별도로 만든 파일을 새 위치에 푼다. 기존 설치는 [같은 Chat에서 업데이트한다](UPDATE.md). Windows 실기와 Mac 배포 공증은 확인 전이다.
 - `SignageMCP` 폴더를 보관할 곳에 두고 Mac은 `1-Connect.command`, Windows는 `1-Connect.cmd`를 한 번 실행한다. 이 명령은 `Chat` 안에 연결 정보 세 개, 옆 `References`에는 네 업종 폴더를 준비한다. 동봉한 `START.txt`와 `GUIDE.pdf`, `PHRASES.txt`를 참고한다. 개정판에는 `GUIDE-mobile.pdf`와 첫 질문만 담은 `FIRST.txt`도 있다. 다른 설정 파일이 있으면 보존하고 멈춘다. 시스템 보호나 실행 정책을 해제하지 않는다.
 - 평소 쓰는 AI 도구에서 **압축을 푼 폴더 안의 Chat**을 연다. 최초 승인 후 이 폴더에서 계속 대화한다. 로그인은 그 도구에서만 한다. `engine` 폴더는 함께 둔다. 설치 파일을 다른 경로로 옮겼다면 새 위치에 ZIP을 다시 풀고 연결 정보를 만든다.
-- 필요한 실행 환경과 시험 글꼴을 동봉한다. 0.7.0은 로컬 이미지 비교 모델도 포함한다. 별도 Node, pnpm, Git, Electron이나 간판공방 설치는 필요 없다. 사용하는 채팅 서비스와 Adobe Illustrator는 각자 준비한다.
+- 필요한 실행 환경과 시험 글꼴을 동봉한다. 0.8.0은 로컬 이미지 비교 모델도 포함한다. 별도 Node, pnpm, Git, Electron이나 간판공방 설치는 필요 없다. 사용하는 채팅 서비스와 Adobe Illustrator는 각자 준비한다.
 
 `Chat` 폴더에서 ‘새 채팅’을 누른다. [첫 질문](guides/FIRST.txt) 전체를 복사해 화면 아래 입력칸에 붙여넣고 위쪽 화살표를 한 번 누른다.
 
@@ -57,12 +62,12 @@
 
 ## 내 간판으로 규칙 찾기
 
-0.7.0은 AI·PDF·PNG를 지원한다. 이전 두 버전은 PNG만 읽는다. [A4 3~5쪽](guides/setup.pdf#page=3) 또는 [휴대폰 5~9쪽](guides/setup-mobile.pdf#page=5)에서 그림과 검토표 예시를 볼 수 있다.
+0.8.0은 AI·PDF·PNG를 지원한다. 0.7.0도 같은 입력을 지원한다. 0.5.0과 0.6.0은 PNG만 읽는다. [A4 3~5쪽](guides/setup.pdf#page=3) 또는 [휴대폰 5~9쪽](guides/setup-mobile.pdf#page=5)에서 그림과 검토표 예시를 볼 수 있다.
 
 1. 허락받은 사본에서 상호와 로고는 가상으로 바꾸고 전화번호와 주소, 숨긴 고객 정보도 삭제한다. 한 업종·종류로 비율이 비슷한 완성본 6~10건을 고른다. 한 주문당 한 파일씩 `SignageMCP/References/치과` 등 업종 폴더 바로 아래에 둔다. 원본은 두고 첨부 파일은 보내지 않는다.
 2. 원하는 형식으로 한 문장만 보낸다. 업종과 간판 종류를 함께 적는다. **“치과 폴더의 .ai 사본으로 벽면 간판 검토표만 만들어 줘.”**는 PDF 호환 출력면을 읽는다. PDF나 PNG는 `.ai` 대신 그 형식을 말한다. Illustrator 레이어와 자간을 보려면 [객체 검토](AI_REFERENCES.md)의 다른 문장을 보낸다. 이때는 사용자가 미리 열어 둔 사본과 Illustrator 승인창이 필요하다.
 3. 코덱스가 알려 준 `References/검토-…` 폴더의 검토표 PNG를 모두 연다. 그림 번호, 업종, 초록색 상호 테두리, 로고와 색상 설명, 글꼴을 확인한다. 같은 파일은 한 면만 고른다. 제외 내역은 목록.txt에서 본다. 상호를 잘못 짚은 그림은 빼고, 서로 다른 작업 5건 이상을 골라 “검토번호 [여섯 자리]. [고른 그림 번호]번만 분석해서 규칙 후보를 만들어 줘.”라고 한다. 대괄호까지 바꾼다.
-4. 같은 폴더의 후보.txt에서 첫 분석과 별도 확인, 예외를 본다. “저장번호 [여섯 자리]. [고른 항목 이름]만 내 디자인 스킬로 저장해 줘.”라고 한다. 선택 가능한 항목만 허용한다. `내-디자인-스킬.txt`에서 고른 항목을 확인하고 `검토-`로 시작하는 폴더 이름을 적어 둔다. 첫날은 여기까지 해도 된다. 코드와 실행 기록은 [자료 처리 규칙](REFERENCE_PIPELINE.md)과 [학습판 시험](evidence/chat/codex-0.7.0.json)을 본다.
+4. 같은 폴더의 후보.txt에서 첫 분석과 별도 확인, 예외를 본다. “저장번호 [여섯 자리]. [고른 항목 이름]만 내 디자인 스킬로 저장해 줘.”라고 한다. 선택 가능한 항목만 허용한다. `내-디자인-스킬.txt`에서 고른 항목을 확인하고 `검토-`로 시작하는 폴더 이름을 적어 둔다. 첫날은 여기까지 해도 된다. 코드와 실행 기록은 [자료 처리 규칙](REFERENCE_PIPELINE.md)과 [학습판 시험](evidence/chat/codex-0.8.0.json)을 본다.
 
 검토표의 번호와 후보의 번호는 **서로 다르다.** 모델이 읽거나 추측하도록 맡기지 않는다. 검토를 그만둘 때는 “지금 진행 중인 내 자료 검토를 취소해 줘.”라고 한다. 채팅 도구를 다시 열어 연결이 바뀌면 이전 번호는 무효다. 새 검토 폴더에서 다시 시작하되 이전 결과는 그대로 둔다. 자료 검토에는 도면 변경권의 5분 제한이 적용되지 않는다.
 
@@ -70,7 +75,7 @@
 
 ## 저장한 규칙으로 첫 시안 확인하기
 
-0.7.0에서 [A4 5~6쪽](guides/setup.pdf#page=5)이나 [휴대폰 9~12쪽](guides/setup-mobile.pdf#page=9)을 편다. `내-디자인-스킬.txt`를 직접 읽고 이번에도 쓸 특징을 골라 말한다. 다음은 밝은 바탕을 고른 경우의 연습 문장이다.
+0.8.0에서 [A4 5~6쪽](guides/setup.pdf#page=5)이나 [휴대폰 9~12쪽](guides/setup-mobile.pdf#page=9)을 편다. `내-디자인-스킬.txt`를 직접 읽고 이번에도 쓸 특징을 골라 말한다. 다음은 밝은 바탕을 고른 경우의 연습 문장이다.
 
 > 가을연습치과 벽면 간판, 가로 4m 세로 90cm. 흰 바탕에 남색 글씨, 상호 크기 설정 80%로 시안 그림만 보여 줘. 적용하지 마.
 
@@ -89,7 +94,7 @@
 2. 다음 주문의 시안을 먼저 만든 뒤, 필요하면 검토 폴더 이름을 지정해 이전 규칙과 수정 경험을 비교한다. `추천.txt`에서 확인한 제안번호로 변경안을 요청한다. 도면에 적용하려면 별도 확인이 필요하다.
 3. 제외하려면 이력표를 요청한 뒤 `이력.txt`의 철회번호와 행 번호를 전한다. 기록·제안·철회 번호는 같은 대화에서 5분 안에 한 번만 사용한다. 파일이 자동으로 삭제되거나 새 설치로 옮겨지지 않는다.
 
-[복사할 예문](LEARN.txt) · [보존·철회 범위](LEARNING.md) · [실행 기록](evidence/chat/codex-0.7.0.json)
+[복사할 예문](LEARN.txt) · [보존·철회 범위](LEARNING.md) · [실행 기록](evidence/chat/codex-0.8.0.json)
 
 ## 소스에서 시작하기
 
@@ -158,6 +163,6 @@ Illustrator에서 선택 정보 제공 여부를 확인한다. 대화에서 수�
 
 ## 개발과 확인
 
-[설정 생성기](../scripts/chat-workspace.mjs) · [기본 8개와 배포판의 추가 도구](../src/illustrator/chat.ts) · [회귀 시험](../tests/chat.test.mjs) · [실행 기록](TEST_REPORT.md) · [0.5.0 응답](evidence/chat/codex-0.5.0.json) · [0.7.0 응답](evidence/chat/codex-0.7.0.json)
+[설정 생성기](../scripts/chat-workspace.mjs) · [기본 8개와 배포판의 추가 도구](../src/illustrator/chat.ts) · [회귀 시험](../tests/chat.test.mjs) · [실행 기록](TEST_REPORT.md) · [0.5.0 응답](evidence/chat/codex-0.5.0.json) · [0.8.0 응답](evidence/chat/codex-0.8.0.json)
 
-소스에서 시작할 때는 [개발 환경 준비](DEVELOPMENT.md#개발-환경-준비)를 따른다. `corepack pnpm run chat:setup:learning`은 10개 도구를 연결한다. [GitHub 경로 검증](evidence/chat/codex-github.json)은 `corepack pnpm run verify:github`로 재현한다. 개발용 `corepack pnpm run chat:setup`은 기본 8개 도구만 연결한다. `corepack pnpm run verify:codex`는 실제 Codex CLI의 임시 프로필에 합성 응답을 연결해 두 차례 대화와 도구 호출을 시험한다. 실제 모델·계정은 사용하지 않는다. `corepack pnpm run verify:chat`은 Mac 배포본에서 두 차례 편집 연습 뒤 세 차례의 합성 자료 검토를 수행하고 Windows 배포본을 정적으로 확인한다. Illustrator 연결과 실제 .ai 저장은 이 Mac에서 미검증이다.
+소스에서 시작할 때는 [개발 환경 준비](DEVELOPMENT.md#개발-환경-준비)를 따른다. `corepack pnpm run chat:setup:learning`은 11개 도구를 연결한다. [GitHub 경로 검증](evidence/chat/codex-github.json)은 `corepack pnpm run verify:github`로 재현한다. 개발용 `corepack pnpm run chat:setup`은 기본 8개 도구만 연결한다. `corepack pnpm run verify:codex`는 실제 Codex CLI의 임시 프로필에 합성 응답을 연결해 두 차례 대화와 도구 호출을 시험한다. 실제 모델·계정은 사용하지 않는다. `corepack pnpm run verify:chat`은 Mac 배포본에서 두 차례 편집 연습 뒤 세 차례의 합성 자료 검토를 수행하고 Windows 배포본을 정적으로 확인한다. Illustrator 연결과 실제 .ai 저장은 이 Mac에서 미검증이다.

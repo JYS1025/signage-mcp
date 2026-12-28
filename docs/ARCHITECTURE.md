@@ -2,6 +2,12 @@
 
 현재는 TypeScript 패키지 하나, 고정된 원본 서브모듈과 ES3 파일을 조합한다. 계약은 [치과 의뢰서](../fixtures/dental.json), [첫 버전](../examples/dental/v001/plan.json), [수정 내역](../examples/dental/v002/revision.json), [선택 결과](../examples/dental/comparison.json)에서 볼 수 있다.
 
+## 같은 Chat에서의 프로그램 교체
+
+[업데이트](UPDATE.md)는 디자인 생성 및 자료 처리와 별도 요청이다. [학습판 MCP](../src/illustrator/chat.ts)는 `signage_update`에 상태, 확인, 설치 동작만 받는다. 현재 버전 확인은 로컬이다. 확인과 설치에만 [전용 모듈](../scripts/update.mjs)이 GitHub의 고정 저장소를 조회한다. 사용자가 입력한 URL, 경로, 실행 명령이나 토큰을 받지 않는다. 초기 설치와 이전 버전의 1회 갱신 절차를 구분한다.
+
+승인된 설치는 GitHub 또는 ZIP에서 쓰던 같은 Chat을 유지한다. 배포받은 프로그램을 별도 경로에 검증하고 로컬 안내 파일과 세 프로젝트 연결 설정을 바꾼다. 교체 전후 검사는 MCP 초기화와 도구 목록만 읽는다. 원래 프로그램과 연결 백업을 남긴다. `References`는 폴더 유형만 확인한다. [교체 시험](../tests/update.test.mjs)은 충돌, 장애, 복구와 정리 경계를 다룬다.
+
 ## 주 사용 경로
 
 ```mermaid

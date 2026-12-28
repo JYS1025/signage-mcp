@@ -6,6 +6,7 @@ import { join, resolve, basename, dirname } from "node:path";
 import { fileHash, root, unchanged } from "./workspace.mjs";
 import { chatDocuments, chatRelease, instructions, nodeVersion, kitDocs } from "./chat-release.mjs";
 import { chatConfigs } from "./chat-workspace.mjs";
+import { managedStamp } from "./update.mjs";
 
 // The original 0.5.0 archives predate the two installation paths and the mobile guide.
 const publishedGuides050 = {
@@ -104,6 +105,12 @@ export function inspectChat(home, windows, argument, learning = false) {
   assert(!paths.some((p) => p.includes("/References/")));
   for (const file of instructions) assert.equal(readFileSync(join(chat, file), "utf8"), rules);
   if (learning) {
+    assert.equal(fileHash(join(base, "update.mjs")), fileHash(join(root, "scripts/update.mjs")));
+    assert.equal(
+      readFileSync(join(app, ".signage-managed"), "utf8"),
+      managedStamp(version, (n) => readFileSync(join(app, n)))
+    );
+    assert.match(rules, /signage_update/);
     for (const p of [
       "dist/src/catalog/artwork-reader.js",
       "dist/src/catalog/decode.js",

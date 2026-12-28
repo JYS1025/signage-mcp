@@ -169,7 +169,7 @@ test("인쇄·휴대폰 안내서의 스킬 우선 순서와 세 PDF의 설치�
   const guide = (name) => join(root, "docs/guides", name);
   const prompts = readFileSync(guide("setup-prompts.txt"), "utf8").replaceAll("\r\n", "\n");
   const install = normalize(prompts.split("\n\n").find((block) => block.startsWith(url + "\n")) ?? "");
-  assert.match(install, /서브모듈.*chat:setup:learning.*도구 10개/);
+  assert.match(install, /서브모듈.*chat:setup:learning.*도구 11개/);
   // 파일 전체를 복사해도 안내 문구가 채팅에 들어가지 않아야 한다.
   assert.equal(normalize(readFileSync(guide("설치문장.txt"), "utf8")), install);
   for (const path of [join(root, "README.md"), guide("editing-prompts.txt")])
@@ -247,6 +247,7 @@ test("인쇄·휴대폰 안내서의 스킬 우선 순서와 세 PDF의 설치�
           "65.5%",
           "수정 기록표를 만들어",
           "치과 벽면 간판 연습 예제 두 장",
+          "간판 프로그램을 새 버전으로 바꿔 줘.",
         ]) {
           const at = all.indexOf(label);
           assert(at > prev, file + " · " + label);

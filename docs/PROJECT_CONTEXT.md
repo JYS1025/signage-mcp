@@ -10,9 +10,11 @@
 
 [채팅 MCP](../src/illustrator/chat.ts)는 기존 선택·시안 도구 6개와 합성 예제 검색·스킬 분석 2개를 제공한다. [Codex 대화 검증](evidence/chat/codex.json)은 임시 프로필의 실제 실행기와 로컬 모의 응답을 썼다. 실계정 호출과 Adobe 동작은 미검증이다. 프로젝트 설정은 각 복제본에서 `corepack pnpm run chat:setup`으로 생성한다. 사용자 전역 설정은 그대로 둔다. 폴더 신뢰와 도구 허용은 사용자 몫이다.
 
-**처음에는 기존 작업에서 디자인 스킬을 뽑는다.** GitHub 또는 ZIP으로 설치한 0.7.0 학습판의 `SignageMCP/Chat`에서 [첫 질문](guides/FIRST.txt)을 보낸다. 이미 연결했다면 [인쇄용 3쪽](guides/setup.pdf#page=3) 또는 [휴대폰용 5쪽](guides/setup-mobile.pdf#page=5)에서 기존 간판을 고르고 검토해 규칙을 저장한다. 이미 스킬이 있다면 인쇄용 5쪽이나 휴대폰용 9쪽의 첫 시안 비교부터 시작한다. 규칙이 도면에 자동 적용되지는 않는다.
+**기존 사용자는 [쓰던 Chat에서 업데이트](UPDATE.md)한다.** 0.8.0부터 `signage_update`가 요청할 때만 배포를 조회한다. 0.6.0·0.7.0 소스판이나 0.5.0~0.7.0 ZIP에서는 [첫 업데이트](guides/업데이트문장.txt)가 한 번 필요하다. Chat과 References를 유지하며 연결을 바꾼 뒤 사용자가 같은 Chat에서 재시작한다. [설치 간 검증](evidence/chat/update-0.8.0.json)은 개인 정보가 없는 합성 시험이다.
 
-**[GitHub 주소와 요청 문장](../README.md#github-주소로-설치하기)으로 시작한다.** `chat:setup:learning`이 새 저장소 옆에 `SignageMCP/Chat`과 `References`를 준비한다. 전자는 채팅용, 후자는 개인 자료 보관용이다. 인쇄용 2쪽과 휴대폰용 3~4쪽을 본다. 별도로 받은 0.7.0 ZIP도 같은 10개 도구를 쓴다. 기존 0.5.0 ZIP은 9개다. 개발용 `chat:setup`은 저장소 안에 기본 8개 도구만 연결한다.
+**처음에는 기존 작업에서 디자인 스킬을 뽑는다.** GitHub 또는 ZIP으로 설치한 0.8.0 학습판의 `SignageMCP/Chat`에서 [첫 질문](guides/FIRST.txt)을 보낸다. 이미 연결했다면 [인쇄용 3쪽](guides/setup.pdf#page=3) 또는 [휴대폰용 5쪽](guides/setup-mobile.pdf#page=5)에서 기존 간판을 고르고 검토해 규칙을 저장한다. 이미 스킬이 있다면 인쇄용 5쪽이나 휴대폰용 9쪽의 첫 시안 비교부터 시작한다. 규칙이 도면에 자동 적용되지는 않는다.
+
+**[GitHub 주소와 요청 문장](../README.md#github-주소로-설치하기)으로 시작한다.** `chat:setup:learning`이 새 저장소 옆에 `SignageMCP/Chat`과 `References`를 준비한다. 전자는 채팅용, 후자는 개인 자료 보관용이다. 인쇄용 2쪽과 휴대폰용 3~4쪽을 본다. 별도로 받은 0.8.0 ZIP도 같은 11개 도구를 쓴다. 기존 0.5.0 ZIP은 9개다. 개발용 `chat:setup`은 저장소 안에 기본 8개 도구만 연결한다.
 
 [내 자료 검토](REFERENCE_PIPELINE.md)는 설치 폴더의 `References`에서 사용자가 고른 비식별 [AI·PDF·PNG 사본](AI_REFERENCES.md)을 대상으로 한다. 0.7.0의 `format=ai`는 PDF 호환 출력면, `format=illustrator`는 사용자가 직접 열고 승인한 사본의 활성 아트보드만 다룬다. 이전 0.6.0은 도구 수가 같지만 PNG 전용이다. [시각 규칙과 수정 기록](LEARN.txt)은 0.6.0 이상 학습판에서 제공한다. [Mac 압축본 검증](evidence/chat/codex-0.7.0.json)은 합성 그림, 실제 Codex 실행기와 모의 채팅 응답을 사용했다. [별도 .ai 호환 시험](evidence/chat/ai-inputs-0.7.0.json)에서 공개 시험 도면 2개의 출력면 3장을 읽었고 PDF 미포함 도면 4개를 제외했다. 부모님 자료와 실계정은 아직 쓰지 않았다.
 

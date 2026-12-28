@@ -53,7 +53,13 @@ export function kitDocs(learning) {
     throw Error("학습판 안내서의 단락 구성을 확인하세요.");
   return {
     start:
-      setup.replaceAll(pkg.chatVersion, pkg.learningVersion) +
+      setup
+        .replaceAll(pkg.chatVersion, pkg.learningVersion)
+        .replace(
+          "이전 버전이 있다면 새 위치에 풀어 주세요. 고객 폴더와 분리하세요.",
+          "기존 설치는 쓰던 Chat에서 업데이트하세요. 원래 폴더에 압축을 풀지 마세요."
+        ) +
+      "다음 업데이트는 같은 Chat에서 ‘간판 프로그램 업데이트해 줘.’라고 하세요.\n설치 후 코덱스를 완전히 종료하고 같은 Chat을 다시 여세요. 스킬과 수정 기록은 그대로예요.\n\n" +
       intro +
       practice
         .replace(

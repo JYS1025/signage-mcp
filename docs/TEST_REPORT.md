@@ -2,9 +2,19 @@
 
 2026-12-15~28, macOS 15.2 (24C101) arm64. **Phase 0 완료. Phase 1의 로컬 모의 경로 통과. Adobe Illustrator 실기 경로는 Blocked.** 업무 문서, 실제 고객 사례, 외부 모델은 사용하지 않았다. 이 보고서는 생성 결과에 대한 인쇄 승인이 아니다.
 
+## 2026-12-28 · 0.8.0의 기존 Chat 업데이트
+
+[업데이트 안내](UPDATE.md) · [합성 설치 시험](../tests/update.test.mjs) · [설치본 전환 기록](evidence/chat/update-0.8.0.json) · [Mac·Windows 배포 해시](evidence/chat/packages-0.8.0.json)
+
+- **실제 로컬 MCP**. Apple Silicon Mac에서 GitHub 0.6.0·0.7.0의 고정 커밋 두 개를 각각 빌드했다. 보관 중인 Mac ZIP 0.5.0·0.6.0·0.7.0 세 개도 검증 후 임시 설치했다. 다섯 경우 모두 새 ZIP의 실제 실행 파일로 교체 전후 MCP 검사를 마쳤다. 설치가 같은 Chat을 사용하고 References 폴더 식별자와 파일 경로·내용·권한의 해시가 전환 전후 동일했다. 재설치 요청은 변경 없이 끝났다. 이 시험은 GitHub 응답 대신 로컬에 검증한 ZIP을 전달한다.
+- **저장된 학습 결과**. 0.6.0 소스판과 0.7.0 ZIP에서 각각 합성 PNG 6장으로 상호 너비, 배경 밝기, 시각 기준 1개를 저장했다. 수정 채택 3건 뒤 반려와 철회도 기록했다. 업데이트 후 새 합성 주문에서 이전 폴더의 측정·시각 비교와 로고 크기 91% 추천을 확인했다. 추천은 적용하지 않았다.
+- **모의 장애**. 설치 검증 전후 강제 실패, 다운로드 중단, 체크섬과 실행 파일 불일치, 사용자 파일 변경, 동시 설치, 중단 복구와 이전 실행 폴더 정리를 시험했다. 임의의 URL, 잘못된 리디렉션, 중복 경로와 경로 이탈을 거부했다. HTTP 응답은 합성했다.
+- **Codex CLI 0.180.0**. [GitHub 설치](evidence/chat/codex-github.json)와 [Mac ZIP](evidence/chat/codex-0.8.0.json)에서 도구 11개, 오프라인 상태 조회, URL 인수 거부, 30턴의 모의 대화, PNG·PDF 학습과 첫 시안 대조를 검사했다. 실제 계정, 고객 파일과 외부 모델을 쓰지 않았다. Windows x64 ZIP은 구조와 PE 검증만 완료했다. 실제 Illustrator, Windows 실행과 Mac 공증은 미검증이다.
+- `corepack pnpm run verify`의 프로젝트 시험 212건과 격리한 upstream 시험 140건이 통과했다. 인쇄용 10쪽·휴대폰용 20쪽·편집용 3쪽 안내서의 설치 문장과 링크를 검사하고 바뀐 6쪽은 Poppler로 렌더링해 확인했다.
+
 ## 2026-12-28 · 학습판 0.7.0의 AI·PDF 사본 검토
 
-[사용 순서](AI_REFERENCES.md) · [도면 보관 범위](REFERENCE_PIPELINE.md) · [소스 설치 검증](evidence/chat/codex-github.json) · [압축본 검증](evidence/chat/codex-0.7.0.json) · [두 ZIP의 SHA-256](evidence/chat/packages-0.7.0.json)
+[사용 순서](AI_REFERENCES.md) · [도면 보관 범위](REFERENCE_PIPELINE.md) · [소스 설치 검증](evidence/chat/codex-github-0.7.0.json) · [압축본 검증](evidence/chat/codex-0.7.0.json) · [두 ZIP의 SHA-256](evidence/chat/packages-0.7.0.json)
 
 **실제 .ai 파일 호환성**과 **Illustrator를 실행하는 객체 검사**를 구분했다. 첫 번째는 [공개 시험 도면 6개](evidence/chat/ai-inputs-0.7.0.json)의 복사본으로 시험했다. 이 Mac에 Illustrator가 없어 두 번째는 모의 DOM에서만 실행했다. 개인 자료, 제작용 도면, 실제 고객이나 외부 모델 호출은 없었다.
 
@@ -37,7 +47,7 @@
 
 ## 학습판 0.6.0
 
-2026-12-18 · [학습 절차와 전후 그림](LEARNING.md) · [재현 명령](DEVELOPMENT.md#학습판-070) · [플랫폼별 파일과 SHA-256](evidence/chat/packages-0.6.0.json)
+2026-12-18 · [학습 절차와 전후 그림](LEARNING.md) · [재현 명령](DEVELOPMENT.md#학습판-080) · [플랫폼별 파일과 SHA-256](evidence/chat/packages-0.6.0.json)
 
 | 확인한 범위 | 결과 |
 | --- | --- |

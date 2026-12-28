@@ -1,6 +1,7 @@
 // Minimal external MCP server for the local desktop clients. No editor, account store or hosted API.
 import { execFileSync } from "node:child_process";
-import { closeSync, copyFileSync, mkdirSync, openSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, copyFileSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { managedStamp } from "./update.mjs";
 import { join, resolve } from "node:path";
 import { archiveRelease, exec, file, installFiles, licenses, pkg, stageBuild, verifyTree } from "./release.mjs";
 import { chatDocuments, chatRelease, instructions, nodeVersion, kitDocs } from "./chat-release.mjs";
@@ -131,6 +132,13 @@ file(join(app, "START.txt"), "\ufeff" + start);
 if (learn) file(join(app, "LEARN.txt"), "\ufeff" + learn);
 for (const [file, source] of Object.entries(chatDocuments)) copyFileSync(source, join(app, file));
 for (const filename of instructions) file(join(chat, filename), rules);
+if (learning) {
+  copyFileSync("scripts/update.mjs", join(base, "update.mjs"));
+  file(
+    join(app, ".signage-managed"),
+    managedStamp(version, (n) => readFileSync(join(app, n)))
+  );
+}
 if (windows) {
   file(
     join(app, "1-Connect.cmd"),

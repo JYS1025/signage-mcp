@@ -1,6 +1,8 @@
 # 참고 자료에서 디자인 스킬까지
 
-**[내 간판에서 규칙 찾기](CHAT.md#내-간판으로-규칙-찾기)**부터 시작한다. 0.7.0 설치본은 [개인 자료 검토 도구](../src/catalog/local-study.ts) `signage_local_skills`로 사용자가 확인한 비식별 AI·PDF·PNG 사본에서 직접 고른 규칙을 로컬에 저장한다. 기본판의 `signage_references`와 `signage_study`는 합성 20건을 검색·검증한다.
+**[내 간판에서 규칙 찾기](CHAT.md#내-간판으로-규칙-찾기)**부터 시작한다. 0.7.0 이상 설치본은 [개인 자료 검토 도구](../src/catalog/local-study.ts) `signage_local_skills`로 사용자가 확인한 비식별 AI·PDF·PNG 사본에서 직접 고른 규칙을 로컬에 저장한다. 기본판의 `signage_references`와 `signage_study`는 합성 20건을 검색·검증한다.
+
+[프로그램 업데이트](UPDATE.md)는 기존 `References` 디렉터리 자체를 유지한다. 이 단계에서 하위 자료와 `Memory/memory.sqlite` 파일을 읽거나 복사·변환하지 않는다. 같은 사용자 폴더를 가리키는 새 프로그램에서 기존 검토 폴더와 이력을 계속 쓴다. 별도 설치나 다른 PC의 기록을 자동 병합하지 않는다.
 
 ## 도면 사본 검토 · 0.7.0
 

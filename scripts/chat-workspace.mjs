@@ -15,7 +15,7 @@ export const tools = [
   "signage_study",
 ];
 export const kitTools = [...tools, "signage_local_skills"];
-export const learningTools = [...kitTools, "signage_memory"];
+export const learningTools = [...kitTools, "signage_memory", "signage_update"];
 const here = fileURLToPath(import.meta.url);
 const entry = "dist/src/illustrator/chat.js";
 const info = (file) => lstatSync(file, { throwIfNoEntry: false });
@@ -33,6 +33,7 @@ export function chatConfigs(command, base, portable = false, learning = false) {
   };
   const option = portable ? (learning ? "--learning" : "--references") : learning ? "--source-learning" : null;
   const stdio = { command, args: option ? [script, option] : [script], env };
+  const timeout = learning ? 600 : 180;
   const json = (settings) =>
     JSON.stringify({ mcpServers: { [server]: { ...stdio, ...settings } } }, null, 2) + "\n";
   return {
@@ -41,15 +42,15 @@ export function chatConfigs(command, base, portable = false, learning = false) {
       "command = " + JSON.stringify(command),
       "args = " + JSON.stringify(stdio.args),
       "startup_timeout_sec = 20",
-      "tool_timeout_sec = 180",
+      "tool_timeout_sec = " + timeout,
       "enabled_tools = " + JSON.stringify(learning ? learningTools : portable ? kitTools : tools),
       "",
       `[mcp_servers.${server}.env]`,
       ...Object.entries(env).map(([k, v]) => k + " = " + JSON.stringify(v)),
       "",
     ].join("\n"),
-    ".mcp.json": json({ type: "stdio", timeout: 180000 }),
-    ".agents/mcp_config.json": json({ timeoutSeconds: 180 }),
+    ".mcp.json": json({ type: "stdio", timeout: timeout * 1000 }),
+    ".agents/mcp_config.json": json({ timeoutSeconds: timeout }),
   };
 }
 
@@ -100,11 +101,11 @@ if (process.argv[1] && resolve(process.argv[1]) === here) {
     if (process.argv.length !== (portable ? 3 : 2) || name !== "signage-agent")
       throw Error("Illustrator MCP 파일 위치를 확인해 주세요.");
     if (portable) prepareReferences(dirname(base));
-    const learning = portable && ["0.6.0", "0.7.0"].includes(version);
+    const learning = portable && version === "0.8.0";
     const changes = setupChat(folder, chatConfigs(process.execPath, base, portable, learning));
     console.log(changes ? "간판 도구 연결 준비 완료" : "간판 도구가 이미 준비되어 있습니다.");
-    if (learning && version === "0.7.0")
-      console.log("0.7.0 학습판 · AI, PDF, PNG 사본 검토 방법은 LEARN.txt 1번을 보세요.");
+    if (learning)
+      console.log(version + " 학습판 · 다음부터는 같은 Chat에서 ‘간판 프로그램 업데이트해 줘’라고 하세요.");
     console.log("Codex, Claude Code 또는 Antigravity에서 이 폴더를 열어 주세요.\n" + folder);
     console.log(
       portable

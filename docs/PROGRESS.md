@@ -1,10 +1,16 @@
 # 진행 기록
 
+## 2026-12-28 · 기존 Chat에서 0.8.0으로 업데이트
+
+- [업데이트 문장](UPDATE.md)을 기존 Chat에서 사용한다. 이전 설치는 [공식 파일](../scripts/update.mjs)을 한 번 실행해 새 배포본을 연결하고 이후에는 11번째 도구 `signage_update`를 쓴다. 평소 버전 조회는 로컬이며 새 버전 확인이나 설치를 명시적으로 요청할 때만 정해진 GitHub 저장소를 조회한다.
+- [전환 시험](evidence/chat/update-0.8.0.json)에서 Mac의 다섯 설치 조합이 원래 Chat과 개인 폴더를 유지했다. [실행 기록](TEST_REPORT.md)은 모의 장애와 실제 로컬 프로그램 확인을 구분한다. Windows 실기, 실제 Adobe Illustrator, 실계정은 미검증이다.
+- 0.7.0은 `ba899958a595fecec58eeb8f77f1588e714e5627`로 GitHub main에 반영했다. 업데이트는 새 릴리스의 태그와 ZIP을 사용한다. 사용자의 원래 코드 폴더와 개인 자료는 그대로 둔다.
+
 ## 2026-12-28 · AI·PDF 사본으로 디자인 스킬 추출
 
 - [학습판 0.7.0](AI_REFERENCES.md)의 `signage_local_skills`에 `format`을 추가했다. PNG 기본, PDF 호환 .ai와 .pdf, 명시적으로 요청하고 Illustrator에서 직접 승인한 활성 아트보드를 분리했다. 업무 폴더 탐색이나 문서 열기·저장·닫기를 하지 않는다. 기존 설치를 덮어쓰지 않는다.
 - [측정 규칙](../src/catalog/lab.ts)에 상호 글꼴, 글자 크기 비율과 Illustrator 자간을 추가했다. [출력면과 객체 정보](../src/catalog/artwork.ts)를 구분하고 서로 다른 작업 5건 이상, 파일당 한 면, 두 단계 승인과 이전 버전의 PNG 저장 형식을 유지했다. 여러 면 중 중간 것을 골랐을 때도 그 번호가 근거로 남는다.
-- [시험 결과](TEST_REPORT.md)에서 공개 시험 .ai 파일의 읽기와 제외, 한글 합성 간판으로 규칙 저장과 비교, 모의 Illustrator DOM 시험을 구분했다. [GitHub용 설치 절차](evidence/chat/codex-github.json), [Mac 검증과 Windows 구조 검사](evidence/chat/codex-0.7.0.json)를 통과했다. 소스와 ZIP은 로컬 검증 결과다. 원격 게시나 이미 설치한 환경의 갱신을 뜻하지 않는다.
+- [시험 결과](TEST_REPORT.md)에서 공개 시험 .ai 파일의 읽기와 제외, 한글 합성 간판으로 규칙 저장과 비교, 모의 Illustrator DOM 시험을 구분했다. [GitHub용 설치 절차](evidence/chat/codex-github-0.7.0.json), [Mac 검증과 Windows 구조 검사](evidence/chat/codex-0.7.0.json)를 통과했다. 소스와 ZIP은 로컬 검증 결과다. 원격 게시나 이미 설치한 환경의 갱신을 뜻하지 않는다.
 - 다음 순서는 [Illustrator 실기](IMPLEMENTATION_PLAN.md#ai-스킬-추출-실기-순서)다. 한 파일에서 PDF 호환 저장 켜기·끄기와 두 번째 아트보드부터 확인한다. 그 뒤 사본 6개로 글꼴 대체·다중 탭·저장 상태를 비교한다.
 
 ## 2026-12-18 · GitHub 주소 설치와 부모님용 안내서

@@ -1,0 +1,6 @@
+﻿쓰던 Chat에서 간판 프로그램만 업데이트해 줘. 저장한 디자인 스킬과 수정 이력은 그대로 쓸 거야.
+signage_update가 이미 있으면 install로 진행해 줘. 없다면 이번 한 번만 아래 공식 파일을 임시 폴더에 받아서 SHA-256이 일치할 때만 실행해 줘.
+https://raw.githubusercontent.com/JYS1025/signage-mcp/v0.8.0/scripts/update.mjs
+SHA-256 e0d016be28484a111deffea9668315a1b9732d25d003cee35bdc4ae2b631a262
+지금 연 Chat을 작업 위치로 유지하고 기존 Node로 update.mjs --install을 실행해 줘. ZIP 설치라면 상위 engine의 node.exe 또는 node를 써 줘.
+개인 자료를 열거나 옮기지 마. Illustrator와 전역 설정도 건드리지 마. 실패하면 멈추고, 끝나면 새 버전과 다음에 할 일을 쉽게 알려 줘.

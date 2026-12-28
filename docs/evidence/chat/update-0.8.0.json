@@ -1,0 +1,64 @@
+{
+  "to": "0.8.0",
+  "platform": "mac-arm64",
+  "delivery": "verified-local-archives",
+  "realMCP": true,
+  "illustrator": false,
+  "customerData": false,
+  "results": [
+    {
+      "from": "0.6.0",
+      "kind": "source",
+      "sameChat": true,
+      "unchangedReferences": true,
+      "tools": 11,
+      "latestNoop": true,
+      "syntheticDesigns": 6,
+      "savedMetrics": 2,
+      "visualRules": 1,
+      "accepted": 3,
+      "withdrawalPreserved": true,
+      "recheckedLogoPercent": 91,
+      "applied": false
+    },
+    {
+      "from": "0.7.0",
+      "kind": "source",
+      "sameChat": true,
+      "unchangedReferences": true,
+      "tools": 11,
+      "latestNoop": true
+    },
+    {
+      "from": "0.5.0",
+      "kind": "zip",
+      "sameChat": true,
+      "unchangedReferences": true,
+      "tools": 11,
+      "latestNoop": true
+    },
+    {
+      "from": "0.6.0",
+      "kind": "zip",
+      "sameChat": true,
+      "unchangedReferences": true,
+      "tools": 11,
+      "latestNoop": true
+    },
+    {
+      "from": "0.7.0",
+      "kind": "zip",
+      "sameChat": true,
+      "unchangedReferences": true,
+      "tools": 11,
+      "latestNoop": true,
+      "syntheticDesigns": 6,
+      "savedMetrics": 2,
+      "visualRules": 1,
+      "accepted": 3,
+      "withdrawalPreserved": true,
+      "recheckedLogoPercent": 91,
+      "applied": false
+    }
+  ]
+}

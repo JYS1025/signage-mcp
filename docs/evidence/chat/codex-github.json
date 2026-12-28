@@ -2,6 +2,11 @@
   "codex": "signage-proof/0.180.0",
   "installation": "source-learning",
   "isolatedWorkspace": true,
+  "maintenance": {
+    "version": "0.8.0",
+    "offlineStatus": true,
+    "customURLRejected": true
+  },
   "localStudy": {
     "syntheticInputs": 6,
     "heldOut": 2,
@@ -57,7 +62,8 @@
     "signage_references",
     "signage_study",
     "signage_local_skills",
-    "signage_memory"
+    "signage_memory",
+    "signage_update"
   ],
   "status": {
     "available": false,
